@@ -6,7 +6,7 @@ unit LibPhoneNumber.Metadata.Formats;
   Number format tables (national and international) plus the shared leadingDigits pattern pool.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberMetadata.xml
-  Commit:    86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7
+  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
   Generator: tools/generate_metadata.ps1 (metadata-v1)
 
   Regenerate with:
@@ -26,11 +26,11 @@ uses
   LibPhoneNumber.Metadata.Types;
 
 const
-  PhoneMetadataNumberFormatCount = 758;
+  PhoneMetadataNumberFormatCount = 759;
   PhoneMetadataIntlNumberFormatCount = 206;
-  PhoneMetadataLeadingDigitsCount = 569;
+  PhoneMetadataLeadingDigitsCount = 570;
 
-  PhoneMetadataLeadingDigits: array[0..568] of string = (
+  PhoneMetadataLeadingDigits: array[0..569] of string = (
     '[135-9]',
     '1',
     '6',
@@ -291,8 +291,8 @@ const
     '15',
     '[27]',
     '[5-8]',
-    '[369]|4[3-8]|5(?:[0-2]|5[0-478]|6[45])|7[1-9]|88',
-    '[369]|4[3-8]|5(?:[02]|1(?:[0-8]|95)|5[0-478]|6(?:4[0-4]|5[1-589]))|7[1-9]|88',
+    '[369]|4[3-8]|5(?:[0-2]|4[67]|5[0-478]|6[45])|7[1-9]|88',
+    '[369]|4[3-8]|5(?:[02]|1(?:[0-8]|95)|4[67]0|5[0-478]|6(?:4[0-4]|5[1-589]))|7[1-9]|88',
     '[45]|8(?:00|[1-49])',
     '[45]|8(?:00[1-9]|[1-49])',
     '1[35]|[4-6]|8[2468]|9[235-7]',
@@ -545,6 +545,8 @@ const
     '66',
     '1[16-8]|2[259]|3[124]|4[17-9]|5[124679]',
     '[1-578]|91',
+    '[489]',
+    '[235-7]',
     '1[2-6]',
     '1[01]|[2-8]|9(?:[1-59]|[67][2-6])',
     '8[1-79]',
@@ -552,7 +554,7 @@ const
     '50(?:[0367]|88)|8|90',
     '24|[346]|7[2-57-9]|9[2-9]',
     '2(?:10|74)|[589]',
-    '1|2[028]',
+    '2[028]',
     '2(?:[169]|7[0-35-9])|7',
     '[179]',
     '[4-8]',
@@ -698,7 +700,6 @@ const
     '[579]',
     '29[013-9]',
     '[256]|39|8[13-59]',
-    '[235-7]',
     '[0-37-9]',
     '16|342',
     '49',
@@ -713,7 +714,7 @@ const
     '[1359]'
   );
 
-  PhoneMetadataNumberFormats: array[0..757] of TNumberFormatRec = (
+  PhoneMetadataNumberFormats: array[0..758] of TNumberFormatRec = (
     { AD }
     (Pattern: '(\d{3})(\d{3})';
      Format: '$1 $2';
@@ -1971,7 +1972,7 @@ const
      LeadingDigitsOffset: 131; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
-     DomesticCarrierCodeFormattingRule: '$CC$1';
+     DomesticCarrierCodeFormattingRule: '$CC $1';
      IntlFormatKind: ifkInheritedFromNational;
      IntlFormat: ''),
     { CN }
@@ -5226,7 +5227,7 @@ const
     { NO }
     (Pattern: '(\d{3})(\d{2})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 33; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 409; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5235,7 +5236,7 @@ const
     { NO }
     (Pattern: '(\d{2})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 257; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 410; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5244,7 +5245,7 @@ const
     { NP }
     (Pattern: '(\d)(\d{7})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 409; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 411; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5253,7 +5254,7 @@ const
     { NP }
     (Pattern: '(\d{2})(\d{6})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 410; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 412; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5298,7 +5299,7 @@ const
     { NZ }
     (Pattern: '(\d{2})(\d{3,8})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 411; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 413; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5307,7 +5308,7 @@ const
     { NZ }
     (Pattern: '(\d{3})(\d{2})(\d{2,3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 412; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 414; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5316,7 +5317,7 @@ const
     { NZ }
     (Pattern: '(\d)(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 414; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 416; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5325,7 +5326,7 @@ const
     { NZ }
     (Pattern: '(\d{3})(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 415; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 417; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5334,7 +5335,16 @@ const
     { NZ }
     (Pattern: '(\d{2})(\d{3,4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 416; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 418; LeadingDigitsCount: 1;
+     NationalPrefixFormattingRule: '0$1';
+     NationalPrefixOptionalWhenFormatting: False;
+     DomesticCarrierCodeFormattingRule: '';
+     IntlFormatKind: ifkInheritedFromNational;
+     IntlFormat: ''),
+    { NZ }
+    (Pattern: '(\d{2})(\d{3})(\d{3})(\d{2,6})';
+     Format: '$1 $2 $3 $4';
+     LeadingDigitsOffset: 1; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5343,7 +5353,7 @@ const
     { NZ }
     (Pattern: '(\d{2})(\d{3})(\d{3,5})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 417; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 419; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5370,7 +5380,7 @@ const
     { OM }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 418; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 420; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5424,7 +5434,7 @@ const
     { PE }
     (Pattern: '(\d{2})(\d{6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 419; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 421; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5451,7 +5461,7 @@ const
     { PF }
     (Pattern: '(\d{2})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 420; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 422; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5469,7 +5479,7 @@ const
     { PG }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 421; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 423; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5496,7 +5506,7 @@ const
     { PH }
     (Pattern: '(\d{4})(\d{4,6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 422; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 424; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5505,7 +5515,7 @@ const
     { PH }
     (Pattern: '(\d{5})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 424; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 426; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5523,7 +5533,7 @@ const
     { PH }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 426; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 428; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5577,7 +5587,7 @@ const
     { PK }
     (Pattern: '(\d{3})(\d{6,7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 427; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 429; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5586,7 +5596,7 @@ const
     { PK }
     (Pattern: '(\d{2})(\d{7,8})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 429; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 431; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5595,7 +5605,7 @@ const
     { PK }
     (Pattern: '(\d{5})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 430; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 432; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5613,7 +5623,7 @@ const
     { PK }
     (Pattern: '(\d{2})(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 431; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 433; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5640,7 +5650,7 @@ const
     { PL }
     (Pattern: '(\d{3})(\d{3})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 432; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 434; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5649,7 +5659,7 @@ const
     { PL }
     (Pattern: '(\d{2})(\d{2})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 433; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 435; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5658,7 +5668,7 @@ const
     { PL }
     (Pattern: '(\d{3})(\d{2})(\d{2,3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 435; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 437; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5667,7 +5677,7 @@ const
     { PL }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 436; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 438; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5676,7 +5686,7 @@ const
     { PL }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 437; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 439; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5721,7 +5731,7 @@ const
     { PS }
     (Pattern: '(\d)(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 438; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 440; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5748,7 +5758,7 @@ const
     { PT }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 439; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 441; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5757,7 +5767,7 @@ const
     { PT }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 440; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 442; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5775,7 +5785,7 @@ const
     { PY }
     (Pattern: '(\d{6,7})';
      Format: '$1';
-     LeadingDigitsOffset: 441; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 443; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5784,7 +5794,7 @@ const
     { PY }
     (Pattern: '(\d{3})(\d{3,6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 442; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 444; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5793,7 +5803,7 @@ const
     { PY }
     (Pattern: '(\d{2})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 443; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 445; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5802,7 +5812,7 @@ const
     { PY }
     (Pattern: '(\d{3})(\d{4,5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 444; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 446; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5811,7 +5821,7 @@ const
     { PY }
     (Pattern: '(\d{2})(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 445; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 447; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5829,7 +5839,7 @@ const
     { PY }
     (Pattern: '(\d{3})(\d{6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 446; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 448; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5856,7 +5866,7 @@ const
     { QA }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 447; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 449; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5865,7 +5875,7 @@ const
     { QA }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 448; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 450; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5874,7 +5884,7 @@ const
     { RE }
     (Pattern: '(\d{3})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 449; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 451; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5883,7 +5893,7 @@ const
     { RO }
     (Pattern: '(\d{3})(\d{3})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 450; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 452; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5892,7 +5902,7 @@ const
     { RO }
     (Pattern: '(\d{2})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 452; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 454; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5901,7 +5911,7 @@ const
     { RO }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 453; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 455; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5919,7 +5929,7 @@ const
     { RS }
     (Pattern: '(\d{3})(\d{3,9})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 454; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 456; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5928,7 +5938,7 @@ const
     { RS }
     (Pattern: '(\d{2})(\d{5,10})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 455; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 457; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5937,7 +5947,7 @@ const
     { RU }
     (Pattern: '(\d{3})(\d{2})(\d{2})';
      Format: '$1-$2-$3';
-     LeadingDigitsOffset: 456; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 458; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -5946,7 +5956,7 @@ const
     { RU }
     (Pattern: '(\d{4})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 457; LeadingDigitsCount: 3;
+     LeadingDigitsOffset: 459; LeadingDigitsCount: 3;
      NationalPrefixFormattingRule: '8 ($1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -5955,7 +5965,7 @@ const
     { RU }
     (Pattern: '(\d{5})(\d)(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 460; LeadingDigitsCount: 3;
+     LeadingDigitsOffset: 462; LeadingDigitsCount: 3;
      NationalPrefixFormattingRule: '8 ($1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -5973,7 +5983,7 @@ const
     { RU }
     (Pattern: '(\d{3})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2-$3-$4';
-     LeadingDigitsOffset: 463; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 465; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '8 ($1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6054,7 +6064,7 @@ const
     { SB }
     (Pattern: '(\d{2})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 464; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 466; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6063,7 +6073,7 @@ const
     { SC }
     (Pattern: '(\d)(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 465; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 467; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6072,7 +6082,7 @@ const
     { SD }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 466; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 468; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6090,7 +6100,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 467; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 469; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6099,7 +6109,7 @@ const
     { SE }
     (Pattern: '(\d{2})(\d{3})(\d{2})';
      Format: '$1-$2 $3';
-     LeadingDigitsOffset: 468; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 470; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6117,7 +6127,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2,3})(\d{2})';
      Format: '$1-$2 $3';
-     LeadingDigitsOffset: 469; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 471; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6126,7 +6136,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2,3})(\d{3})';
      Format: '$1-$2 $3';
-     LeadingDigitsOffset: 470; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 472; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6135,7 +6145,7 @@ const
     { SE }
     (Pattern: '(\d{2})(\d{2,3})(\d{2})(\d{2})';
      Format: '$1-$2 $3 $4';
-     LeadingDigitsOffset: 471; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 473; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6144,7 +6154,7 @@ const
     { SE }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1-$2 $3 $4';
-     LeadingDigitsOffset: 472; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 474; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6162,7 +6172,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2})(\d{2})(\d{2})';
      Format: '$1-$2 $3 $4';
-     LeadingDigitsOffset: 473; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 475; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6180,7 +6190,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1-$2 $3 $4 $5';
-     LeadingDigitsOffset: 474; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 476; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6189,7 +6199,7 @@ const
     { SG }
     (Pattern: '(\d{4,5})';
      Format: '$1';
-     LeadingDigitsOffset: 475; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 477; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6198,7 +6208,7 @@ const
     { SG }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 477; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 479; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6234,7 +6244,7 @@ const
     { SI }
     (Pattern: '(\d{2})(\d{3,6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 478; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 480; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6243,7 +6253,7 @@ const
     { SI }
     (Pattern: '(\d{3})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 479; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 481; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6252,7 +6262,7 @@ const
     { SI }
     (Pattern: '(\d{2})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 480; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 482; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6261,7 +6271,7 @@ const
     { SI }
     (Pattern: '(\d)(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 481; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 483; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6270,7 +6280,7 @@ const
     { SK }
     (Pattern: '(\d)(\d{2})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 482; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 484; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6279,7 +6289,7 @@ const
     { SK }
     (Pattern: '(\d{2})(\d{2})(\d{2,3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 483; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 485; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6288,7 +6298,7 @@ const
     { SK }
     (Pattern: '(\d{4})(\d{3})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 485; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 487; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6306,7 +6316,7 @@ const
     { SK }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 487; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 489; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6315,7 +6325,7 @@ const
     { SK }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 488; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 490; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6369,7 +6379,7 @@ const
     { SN }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 489; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 491; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6378,7 +6388,7 @@ const
     { SO }
     (Pattern: '(\d{2})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 490; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 492; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6387,7 +6397,7 @@ const
     { SO }
     (Pattern: '(\d{6})';
      Format: '$1';
-     LeadingDigitsOffset: 491; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 493; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6396,7 +6406,7 @@ const
     { SO }
     (Pattern: '(\d)(\d{6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 492; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 494; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6405,7 +6415,7 @@ const
     { SO }
     (Pattern: '(\d{2})(\d{5,7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 493; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 495; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6414,7 +6424,7 @@ const
     { SO }
     (Pattern: '(\d)(\d{7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 494; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 496; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6423,7 +6433,7 @@ const
     { SO }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 495; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 497; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6432,7 +6442,7 @@ const
     { SR }
     (Pattern: '(\d{2})(\d{2})(\d{2})';
      Format: '$1-$2-$3';
-     LeadingDigitsOffset: 496; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 498; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6441,7 +6451,7 @@ const
     { SR }
     (Pattern: '(\d{3})(\d{3})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 497; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 499; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6450,7 +6460,7 @@ const
     { SR }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 498; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 500; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6459,7 +6469,7 @@ const
     { SS }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 466; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 468; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6504,7 +6514,7 @@ const
     { SY }
     (Pattern: '(\d{2})(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 499; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 501; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6513,7 +6523,7 @@ const
     { SY }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 500; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 502; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6522,7 +6532,7 @@ const
     { SZ }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 501; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 503; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6549,7 +6559,7 @@ const
     { TG }
     (Pattern: '(\d{2})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 502; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 504; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6585,7 +6595,7 @@ const
     { TJ }
     (Pattern: '(\d{6})(\d)(\d{2})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 503; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 505; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6594,7 +6604,7 @@ const
     { TJ }
     (Pattern: '(\d{3})(\d{2})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 505; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 507; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6603,7 +6613,7 @@ const
     { TJ }
     (Pattern: '(\d{4})(\d)(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 506; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 508; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6612,7 +6622,7 @@ const
     { TJ }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 507; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 509; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6621,7 +6631,7 @@ const
     { TL }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 508; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 510; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6648,7 +6658,7 @@ const
     { TM }
     (Pattern: '(\d{3})(\d)(\d{2})(\d{2})';
      Format: '$1 $2-$3-$4';
-     LeadingDigitsOffset: 509; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 511; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(8 $1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6666,7 +6676,7 @@ const
     { TN }
     (Pattern: '(\d{2})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 510; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 512; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6675,7 +6685,7 @@ const
     { TO }
     (Pattern: '(\d{2})(\d{3})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 511; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 513; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6702,7 +6712,7 @@ const
     { TR }
     (Pattern: '(\d{3})(\d)(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 512; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 514; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6711,7 +6721,7 @@ const
     { TR }
     (Pattern: '(\d{3})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 513; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 515; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6729,7 +6739,7 @@ const
     { TR }
     (Pattern: '(\d{3})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 514; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 516; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6774,7 +6784,7 @@ const
     { TW }
     (Pattern: '(\d{2})(\d)(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 515; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 517; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6783,7 +6793,7 @@ const
     { TW }
     (Pattern: '(\d{3})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 516; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 518; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6792,7 +6802,7 @@ const
     { TW }
     (Pattern: '(\d{3})(\d{2})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 517; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 519; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6801,7 +6811,7 @@ const
     { TW }
     (Pattern: '(\d{2})(\d{2})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 518; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 520; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6810,7 +6820,7 @@ const
     { TW }
     (Pattern: '(\d{2})(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 519; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 521; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6819,7 +6829,7 @@ const
     { TW }
     (Pattern: '(\d)(\d{3,4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 520; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 522; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6855,7 +6865,7 @@ const
     { TZ }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 522; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 524; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6882,7 +6892,7 @@ const
     { UA }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 523; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 525; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6891,7 +6901,7 @@ const
     { UA }
     (Pattern: '(\d{4})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 525; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 527; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6900,7 +6910,7 @@ const
     { UA }
     (Pattern: '(\d{2})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 527; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 529; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6918,7 +6928,7 @@ const
     { UG }
     (Pattern: '(\d{4})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 528; LeadingDigitsCount: 3;
+     LeadingDigitsOffset: 530; LeadingDigitsCount: 3;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6927,7 +6937,7 @@ const
     { UG }
     (Pattern: '(\d{3})(\d{6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 531; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 533; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6936,7 +6946,7 @@ const
     { UG }
     (Pattern: '(\d{2})(\d{7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 533; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 535; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6945,7 +6955,7 @@ const
     { US }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 534; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 536; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -6954,7 +6964,7 @@ const
     { US }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 535; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 537; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6972,7 +6982,7 @@ const
     { UY }
     (Pattern: '(\d{4,5})';
      Format: '$1';
-     LeadingDigitsOffset: 482; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 484; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -6990,7 +7000,7 @@ const
     { UY }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 536; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 538; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7008,7 +7018,7 @@ const
     { UY }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 537; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 539; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7035,7 +7045,7 @@ const
     { UZ }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 538; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 540; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7044,7 +7054,7 @@ const
     { VE }
     (Pattern: '(\d{3})(\d{7})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 539; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 541; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '$CC $1';
@@ -7053,7 +7063,7 @@ const
     { VN }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 540; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 542; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -7071,7 +7081,7 @@ const
     { VN }
     (Pattern: '(\d{4})(\d{4,6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 541; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 543; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -7080,7 +7090,7 @@ const
     { VN }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 542; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 544; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -7089,7 +7099,7 @@ const
     { VN }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 543; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 545; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -7098,7 +7108,7 @@ const
     { VN }
     (Pattern: '(\d{2})(\d{4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 544; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 546; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -7116,7 +7126,7 @@ const
     { VU }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 545; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 547; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7125,7 +7135,7 @@ const
     { WF }
     (Pattern: '(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 546; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 548; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7143,7 +7153,7 @@ const
     { WS }
     (Pattern: '(\d{5})';
      Format: '$1';
-     LeadingDigitsOffset: 547; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 549; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7179,7 +7189,7 @@ const
     { XK }
     (Pattern: '(\d{2})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 533; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 535; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7188,7 +7198,7 @@ const
     { XK }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 548; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 550; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7206,7 +7216,7 @@ const
     { YE }
     (Pattern: '(\d)(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 549; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 551; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7224,7 +7234,7 @@ const
     { ZA }
     (Pattern: '(\d{2})(\d{3,4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 550; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 552; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7233,7 +7243,7 @@ const
     { ZA }
     (Pattern: '(\d{2})(\d{3})(\d{2,3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 550; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 552; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7242,7 +7252,7 @@ const
     { ZA }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 551; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 553; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7278,7 +7288,7 @@ const
     { ZM }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 552; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 554; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7287,7 +7297,7 @@ const
     { ZM }
     (Pattern: '(\d{2})(\d{7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 553; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 555; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7305,7 +7315,7 @@ const
     { ZW }
     (Pattern: '(\d{2})(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 554; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 556; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7314,7 +7324,7 @@ const
     { ZW }
     (Pattern: '(\d{2})(\d{7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 555; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 557; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7350,7 +7360,7 @@ const
     { 001 }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 507; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 509; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7368,7 +7378,7 @@ const
     { 001 }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 556; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 410; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7386,7 +7396,7 @@ const
     { 001 }
     (Pattern: '(\d)(\d{3})(\d{5})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 557; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 558; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7404,7 +7414,7 @@ const
     { 001 }
     (Pattern: '(\d{2})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 558; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 559; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7413,7 +7423,7 @@ const
     { 001 }
     (Pattern: '(\d{2})(\d{6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 559; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 560; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7422,7 +7432,7 @@ const
     { 001 }
     (Pattern: '(\d{2})(\d{2})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 560; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 561; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7431,7 +7441,7 @@ const
     { 001 }
     (Pattern: '(\d{2})(\d{4})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 561; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 562; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7449,7 +7459,7 @@ const
     { 001 }
     (Pattern: '(\d{2})(\d{4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 562; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 563; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7458,7 +7468,7 @@ const
     { 001 }
     (Pattern: '(\d{3})(\d{4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 563; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 564; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7467,7 +7477,7 @@ const
     { 001 }
     (Pattern: '(\d{2})(\d{4,5})(\d{5})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 564; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 565; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7476,7 +7486,7 @@ const
     { 001 }
     (Pattern: '(\d{3})(\d{3})(\d{2,8})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 565; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 566; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7485,7 +7495,7 @@ const
     { 001 }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 566; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 567; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7494,7 +7504,7 @@ const
     { 001 }
     (Pattern: '(\d{3})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 482; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 484; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7503,7 +7513,7 @@ const
     { 001 }
     (Pattern: '(\d{4})(\d{4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 567; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 568; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -7530,7 +7540,7 @@ const
     { 001 }
     (Pattern: '(\d)(\d{4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 568; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 569; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -8013,7 +8023,7 @@ const
      LeadingDigitsOffset: 131; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
-     DomesticCarrierCodeFormattingRule: '$CC$1';
+     DomesticCarrierCodeFormattingRule: '$CC $1';
      IntlFormatKind: ifkInheritedFromNational;
      IntlFormat: ''),
     { CN }
@@ -8928,7 +8938,7 @@ const
     { NP }
     (Pattern: '(\d)(\d{7})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 409; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 411; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -8937,7 +8947,7 @@ const
     { NP }
     (Pattern: '(\d{2})(\d{6})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 410; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 412; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -8955,7 +8965,7 @@ const
     { PY }
     (Pattern: '(\d{3})(\d{3,6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 442; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 444; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -8964,7 +8974,7 @@ const
     { PY }
     (Pattern: '(\d{2})(\d{5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 443; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 445; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -8973,7 +8983,7 @@ const
     { PY }
     (Pattern: '(\d{3})(\d{4,5})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 444; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 446; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -8982,7 +8992,7 @@ const
     { PY }
     (Pattern: '(\d{2})(\d{3})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 445; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 447; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9000,7 +9010,7 @@ const
     { PY }
     (Pattern: '(\d{3})(\d{6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 446; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 448; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9027,7 +9037,7 @@ const
     { RU }
     (Pattern: '(\d{4})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 457; LeadingDigitsCount: 3;
+     LeadingDigitsOffset: 459; LeadingDigitsCount: 3;
      NationalPrefixFormattingRule: '8 ($1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9036,7 +9046,7 @@ const
     { RU }
     (Pattern: '(\d{5})(\d)(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 460; LeadingDigitsCount: 3;
+     LeadingDigitsOffset: 462; LeadingDigitsCount: 3;
      NationalPrefixFormattingRule: '8 ($1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9054,7 +9064,7 @@ const
     { RU }
     (Pattern: '(\d{3})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2-$3-$4';
-     LeadingDigitsOffset: 463; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 465; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '8 ($1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9081,7 +9091,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 467; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 469; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9090,7 +9100,7 @@ const
     { SE }
     (Pattern: '(\d{2})(\d{3})(\d{2})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 468; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 470; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9108,7 +9118,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2,3})(\d{2})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 469; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 471; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9117,7 +9127,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2,3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 470; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 472; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9126,7 +9136,7 @@ const
     { SE }
     (Pattern: '(\d{2})(\d{2,3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 471; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 473; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9135,7 +9145,7 @@ const
     { SE }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 472; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 474; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9153,7 +9163,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 473; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 475; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9171,7 +9181,7 @@ const
     { SE }
     (Pattern: '(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4 $5';
-     LeadingDigitsOffset: 474; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 476; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9180,7 +9190,7 @@ const
     { SG }
     (Pattern: '(\d{4})(\d{4})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 477; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 479; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9216,7 +9226,7 @@ const
     { SK }
     (Pattern: '(\d)(\d{2})(\d{3,4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 482; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 484; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9225,7 +9235,7 @@ const
     { SK }
     (Pattern: '(\d{2})(\d{2})(\d{2,3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 483; LeadingDigitsCount: 2;
+     LeadingDigitsOffset: 485; LeadingDigitsCount: 2;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9243,7 +9253,7 @@ const
     { SK }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 487; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 489; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9252,7 +9262,7 @@ const
     { SK }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 488; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 490; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9279,7 +9289,7 @@ const
     { TR }
     (Pattern: '(\d{3})(\d{3})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 513; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 515; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9297,7 +9307,7 @@ const
     { TR }
     (Pattern: '(\d{3})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 514; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 516; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '(0$1)';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9315,7 +9325,7 @@ const
     { US }
     (Pattern: '(\d{3})(\d{4})';
      Format: '$1-$2';
-     LeadingDigitsOffset: 534; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 536; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9333,7 +9343,7 @@ const
     { VN }
     (Pattern: '(\d{4})(\d{4,6})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 541; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 543; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9342,7 +9352,7 @@ const
     { VN }
     (Pattern: '(\d{2})(\d{3})(\d{2})(\d{2})';
      Format: '$1 $2 $3 $4';
-     LeadingDigitsOffset: 542; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 544; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9351,7 +9361,7 @@ const
     { VN }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 543; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 545; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9360,7 +9370,7 @@ const
     { VN }
     (Pattern: '(\d{2})(\d{4})(\d{4})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 544; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 546; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: True;
      DomesticCarrierCodeFormattingRule: '';
@@ -9378,7 +9388,7 @@ const
     { ZM }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 552; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 554; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
@@ -9387,7 +9397,7 @@ const
     { ZM }
     (Pattern: '(\d{2})(\d{7})';
      Format: '$1 $2';
-     LeadingDigitsOffset: 553; LeadingDigitsCount: 1;
+     LeadingDigitsOffset: 555; LeadingDigitsCount: 1;
      NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';

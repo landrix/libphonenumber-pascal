@@ -30,7 +30,8 @@ unit LibPhoneNumber.ShortNumberInfo;
     isCarrierSpecific                  -> IsCarrierSpecific
     isCarrierSpecificForRegion         -> IsCarrierSpecificForRegion
     isSmsServiceForRegion              -> IsSmsServiceForRegion
-    getNationalSignificantNumber       -> (the caller's ANationalNumber, see
+    getNationalSignificantNumber       -> NationalSignificantNumber (on the
+                                          caller's ANationalNumber, see
                                           deviation 1 below)
     matchesPossibleNumberAndNationalNumber
                                        -> MatchesPossibleNumberAndNationalNumber
@@ -51,7 +52,12 @@ unit LibPhoneNumber.ShortNumberInfo;
      number INCLUDING a significant leading zero. The parser in
      LibPhoneNumber.PhoneNumberUtil produces exactly that as
      TPhoneNumber.NationalNumberDigits, so the caller passes
-     (Parsed.CountryCode, Parsed.NationalNumberDigits). The two emergency
+     (Parsed.CountryCode, Parsed.NationalNumberDigits). The leading zeros of
+     ANationalNumber are upstream's numberOfLeadingZeros; the cap upstream
+     applies to that count (v9.0.44: at most ten zeros) is applied here, by
+     NationalSignificantNumber, at every entry point where upstream calls
+     getNationalSignificantNumber. The guard against a count <= 0 has no
+     counterpart, a digit string cannot carry one. The two emergency
      number methods keep their upstream signature, because upstream declares
      them on a raw string on purpose (they must be able to tell "+1 911" from
      "911").
@@ -279,6 +285,36 @@ begin
     end;
 end;
 
+{ Upstream ShortNumberInfo.getNationalSignificantNumber. ANationalNumber
+  already carries the national significant number as digits, leading zeros
+  included; what is left of the upstream method is its cap (v9.0.44):
+  "Defensively cap the number of leading zeros to avoid OOM from malicious
+  input" - Math.min(number.getNumberOfLeadingZeros(), 10). The leading zeros
+  are counted the way the parser counts numberOfLeadingZeros (never the last
+  digit), as TPhoneNumberUtil.GetNationalSignificantNumber does for the
+  PhoneNumberUtil method of the same name. A count <= 0, the other upstream
+  guard, cannot be expressed in a digit string. }
+function NationalSignificantNumber(const ANationalNumber: string): string;
+const
+  MaxLeadingZeros = 10;
+var
+  ZeroCount: Integer;
+begin
+  ZeroCount := 0;
+  if (Length(ANationalNumber) > 1) and (ANationalNumber[1] = '0') then
+  begin
+    ZeroCount := 1;
+    while (ZeroCount < Length(ANationalNumber) - 1)
+      and (ANationalNumber[ZeroCount + 1] = '0') do
+      Inc(ZeroCount);
+  end;
+  if ZeroCount > MaxLeadingZeros then
+    Result := StringOfChar('0', MaxLeadingZeros)
+      + Copy(ANationalNumber, ZeroCount + 1, MaxInt)
+  else
+    Result := ANationalNumber;
+end;
+
 { Upstream getRegionCodeForShortNumberFromRegionList: the first region of the
   list in which the number matches the shortCode description. Java returns null
   when there is none; here that is the empty string.
@@ -289,6 +325,7 @@ end;
 function GetRegionCodeForShortNumberFromRegionList(const ANationalNumber: string;
   const ARegionCodes: TMetadataStringArray): string;
 var
+  ShortNumber: string;
   I: Integer;
   Metadata: PShortMetadataRec;
 begin
@@ -302,9 +339,10 @@ begin
     Result := ARegionCodes[0];
     Exit;
   end;
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
   for I := 0 to Length(ARegionCodes) - 1 do
     if TryGetShortMetadataForRegion(ARegionCodes[I], Metadata)
-      and MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+      and MatchesPossibleNumberAndNationalNumber(ShortNumber,
         GetShortDesc(Metadata, sdkShortCode)) then
     begin
       Result := ARegionCodes[I];
@@ -316,6 +354,7 @@ end;
 function IsPossibleShortNumberForRegion(ACountryCode: Integer;
   const ANationalNumber, ARegionDialingFrom: string): Boolean;
 var
+  ShortNumber: string;
   Metadata: PShortMetadataRec;
   Region: string;
 begin
@@ -330,25 +369,28 @@ begin
     Result := False;
     Exit;
   end;
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
   Result := ShortDescHasPossibleLength(GetShortDesc(Metadata, sdkGeneralDesc),
-    Length(ANationalNumber));
+    Length(ShortNumber));
 end;
 
 function IsPossibleShortNumber(ACountryCode: Integer;
   const ANationalNumber: string): Boolean;
 var
+  ShortNumber: string;
   Regions: TMetadataStringArray;
   I: Integer;
   Metadata: PShortMetadataRec;
 begin
   Result := False;
   Regions := GetRegionCodesForCountryCode(ACountryCode);
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
   for I := 0 to Length(Regions) - 1 do
   begin
     if not TryGetShortMetadataForRegion(Regions[I], Metadata) then
       Continue;
     if ShortDescHasPossibleLength(GetShortDesc(Metadata, sdkGeneralDesc),
-      Length(ANationalNumber)) then
+      Length(ShortNumber)) then
     begin
       Result := True;
       Exit;
@@ -359,6 +401,7 @@ end;
 function IsValidShortNumberForRegion(ACountryCode: Integer;
   const ANationalNumber, ARegionDialingFrom: string): Boolean;
 var
+  ShortNumber: string;
   Metadata: PShortMetadataRec;
   Region: string;
 begin
@@ -373,13 +416,14 @@ begin
     Result := False;
     Exit;
   end;
-  if not MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
+  if not MatchesPossibleNumberAndNationalNumber(ShortNumber,
     GetShortDesc(Metadata, sdkGeneralDesc)) then
   begin
     Result := False;
     Exit;
   end;
-  Result := MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+  Result := MatchesPossibleNumberAndNationalNumber(ShortNumber,
     GetShortDesc(Metadata, sdkShortCode));
 end;
 
@@ -404,6 +448,7 @@ end;
 function GetExpectedCostForRegion(ACountryCode: Integer;
   const ANationalNumber, ARegionDialingFrom: string): TShortNumberCost;
 var
+  ShortNumber: string;
   Metadata: PShortMetadataRec;
   Region: string;
 begin
@@ -418,12 +463,13 @@ begin
     Result := sncUnknownCost;
     Exit;
   end;
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
 
   { The possible lengths are absent on a sub type whose lengths equal the
     general description's, so the general description is checked first - an
     early exit upstream takes for the same reason. }
   if not ShortDescHasPossibleLength(GetShortDesc(Metadata, sdkGeneralDesc),
-    Length(ANationalNumber)) then
+    Length(ShortNumber)) then
   begin
     Result := sncUnknownCost;
     Exit;
@@ -431,25 +477,25 @@ begin
 
   { Tested in order of DECREASING expense: should the patterns overlap, the
     most expensive matching category wins. }
-  if MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+  if MatchesPossibleNumberAndNationalNumber(ShortNumber,
     GetShortDesc(Metadata, sdkPremiumRate)) then
   begin
     Result := sncPremiumRate;
     Exit;
   end;
-  if MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+  if MatchesPossibleNumberAndNationalNumber(ShortNumber,
     GetShortDesc(Metadata, sdkStandardRate)) then
   begin
     Result := sncStandardRate;
     Exit;
   end;
-  if MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+  if MatchesPossibleNumberAndNationalNumber(ShortNumber,
     GetShortDesc(Metadata, sdkTollFree)) then
   begin
     Result := sncTollFree;
     Exit;
   end;
-  if IsEmergencyNumber(ANationalNumber, ARegionDialingFrom) then
+  if IsEmergencyNumber(ShortNumber, ARegionDialingFrom) then
   begin
     { Emergency numbers are implicitly toll free. }
     Result := sncTollFree;
@@ -561,20 +607,23 @@ end;
 function IsCarrierSpecific(ACountryCode: Integer;
   const ANationalNumber: string): Boolean;
 var
+  ShortNumber: string;
   Regions: TMetadataStringArray;
   RegionCode: string;
   Metadata: PShortMetadataRec;
 begin
   Regions := GetRegionCodesForCountryCode(ACountryCode);
   RegionCode := GetRegionCodeForShortNumberFromRegionList(ANationalNumber, Regions);
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
   Result := TryGetShortMetadataForRegion(RegionCode, Metadata)
-    and MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+    and MatchesPossibleNumberAndNationalNumber(ShortNumber,
       GetShortDesc(Metadata, sdkCarrierSpecific));
 end;
 
 function IsCarrierSpecificForRegion(ACountryCode: Integer;
   const ANationalNumber, ARegionDialingFrom: string): Boolean;
 var
+  ShortNumber: string;
   Metadata: PShortMetadataRec;
   Region: string;
 begin
@@ -584,8 +633,9 @@ begin
     Result := False;
     Exit;
   end;
+  ShortNumber := NationalSignificantNumber(ANationalNumber);
   Result := TryGetShortMetadataForRegion(Region, Metadata)
-    and MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+    and MatchesPossibleNumberAndNationalNumber(ShortNumber,
       GetShortDesc(Metadata, sdkCarrierSpecific));
 end;
 
@@ -602,7 +652,8 @@ begin
     Exit;
   end;
   Result := TryGetShortMetadataForRegion(Region, Metadata)
-    and MatchesPossibleNumberAndNationalNumber(ANationalNumber,
+    and MatchesPossibleNumberAndNationalNumber(
+      NationalSignificantNumber(ANationalNumber),
       GetShortDesc(Metadata, sdkSmsServices));
 end;
 

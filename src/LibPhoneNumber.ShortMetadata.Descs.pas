@@ -6,7 +6,7 @@ unit LibPhoneNumber.ShortMetadata.Descs;
   Short number descriptions (patterns, example numbers, possible length slices) for every territory and short number desc kind.
 
   Source:    vendor/libphonenumber/resources/ShortNumberMetadata.xml
-  Commit:    86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7
+  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
   Generator: tools/generate_metadata.ps1 (short-metadata-v1)
 
   Regenerate with:
@@ -2358,7 +2358,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR generalDesc }
     (HasData: True;
-     NationalNumberPattern: '[1359]\d{2,3}';
+     NationalNumberPattern: '[19]\d{2,3}';
      ExampleNumber: '';
      LengthOffset: 2; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -2370,9 +2370,9 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR shortCode }
     (HasData: True;
-     NationalNumberPattern: '1(?:0(?:00|15|2[2-4679])|1(?:1[0-35-9]|2|37|[46]6|7[57]|8[79]|9[0-379])|2(?:00|[12]2|34|55)|3(?:' +
-       '21|33)|4(?:0[06]|1[4-6])|5(?:15|5[15])|693|7(?:00|1[7-9]|2[02]|[67]7)|975)|3855|5(?:0(?:30|49)|5' +
-       '10)|911';
+     NationalNumberPattern: '1(?:0(?:0[0-2]|1[015]|2[0-46-8]|4[08])|1(?:0[015]|1[135-9]|2[125]?|3[2-4]|4[6-9]|55|6[1569]|7[67' +
+       ']|8[07]|9[0-49])|2(?:00|1[235]|2[12]|34)|3(?:11|2[12]|33)|4(?:1[14-6]|21)|5(?:15|20|5[05])|693|7' +
+       '(?:00|1[79]|2[02]|34|67)|818|975)|911';
      ExampleNumber: '112';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -2384,15 +2384,15 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR emergency }
     (HasData: True;
-     NationalNumberPattern: '112|911';
+     NationalNumberPattern: '1(?:02|1)2|911';
      ExampleNumber: '112';
-     LengthOffset: 0; LengthCount: 1;
+     LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR tollFree }
     (HasData: True;
-     NationalNumberPattern: '112|911';
+     NationalNumberPattern: '1(?:02|1)2|911';
      ExampleNumber: '112';
-     LengthOffset: 0; LengthCount: 1;
+     LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR premiumRate }
     (HasData: False;
@@ -2401,10 +2401,10 @@ const
      LengthOffset: 1; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR smsServices }
-    (HasData: True;
-     NationalNumberPattern: '(?:385|5(?:0[34]|51))\d';
-     ExampleNumber: '3850';
-     LengthOffset: 4; LengthCount: 1;
+    (HasData: False;
+     NationalNumberPattern: '';
+     ExampleNumber: '';
+     LengthOffset: 1; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CU generalDesc }
     (HasData: True;
@@ -5678,8 +5678,8 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { KR shortCode }
     (HasData: True;
-     NationalNumberPattern: '1(?:[01679]114|3(?:0[01]|2|3[0-35-9]|45?|5[057]|6[569]|7[79]|8[2589]|9[0189])|55[15]\d{4}|8(?:(?' +
-       ':11|44|66)\d{4}|[28]))|1(?:0[015]|1\d|2[01357-9]|41|8114)';
+     NationalNumberPattern: '1(?:0[015]|1\d|2[01357-9]|3(?:0[01]|2|3[0-35-9]|45?|5[057]|6[569]|7[79]|8[2589]|9[0189])|41|[6-9' +
+       ']114)|18[28]|1811\d{4}|1[01]114';
      ExampleNumber: '100';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -5709,8 +5709,8 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { KR smsServices }
     (HasData: True;
-     NationalNumberPattern: '1(?:55|8[146])\d{5}';
-     ExampleNumber: '15500000';
+     NationalNumberPattern: '181\d{5}';
+     ExampleNumber: '18100000';
      LengthOffset: 68; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { KW generalDesc }
@@ -8037,7 +8037,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ shortCode }
     (HasData: True;
-     NationalNumberPattern: '018|1(?:(?:1|37)1|(?:23|94)4|7[03]7)|[2-57-9]\d{2,3}|6(?:161|26[0-3]|742)';
+     NationalNumberPattern: '018|1(?:11|(?:23|94)4|3\d\d|7[03]7)|[2-57-9]\d{2,3}|6(?:161|26[0-3]|742)';
      ExampleNumber: '018';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -8067,7 +8067,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ smsServices }
     (HasData: True;
-     NationalNumberPattern: '018|(?:1(?:23|37|7[03]|94)|6(?:[12]6|74))\d|[2-57-9]\d{2,3}';
+     NationalNumberPattern: '018|(?:1(?:23|3\d|7[03]|94)|6(?:[12]6|74))\d|[2-57-9]\d{2,3}';
      ExampleNumber: '018';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -10640,13 +10640,13 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TW standardRate }
     (HasData: True;
-     NationalNumberPattern: '1(?:65|9(?:1\d|50|85|98))';
+     NationalNumberPattern: '1(?:65|9(?:19|50|85|98))';
      ExampleNumber: '165';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TW shortCode }
     (HasData: True;
-     NationalNumberPattern: '1(?:0[04-6]|1[0237-9]|3[389]|6[05-8]|7[07]|8(?:0|11)|9(?:19|22|5[057]|68|8[05]|9[15689]))';
+     NationalNumberPattern: '1(?:0[04-6]|1[0237-9]|3[389]|6[05-8]|7[07]|8(?:0|11)|9(?:1[019]|2[25]|5[057]|68|8[05]|9[15689]))';
      ExampleNumber: '100';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -10664,7 +10664,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TW tollFree }
     (HasData: True;
-     NationalNumberPattern: '11[0289]|1(?:81|92)\d';
+     NationalNumberPattern: '1(?:1[0289]|81\d|9(?:1[01]|2\d))';
      ExampleNumber: '110';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),

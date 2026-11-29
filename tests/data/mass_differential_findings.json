@@ -1,13 +1,13 @@
 {
   "summary": {
-    "generatedAt": "2026-11-09T06:55:02+01:00",
-    "oracle": "libphonenumber-csharp 9.0.43 (9.0.43.0)",
+    "generatedAt": "2026-11-29T10:31:37+01:00",
+    "oracle": "libphonenumber-csharp 9.0.44 (9.0.44.0)",
     "metadataVersion": "metadata-v1",
     "metadataSourceFile": "resources/PhoneNumberMetadata.xml",
-    "metadataSourceCommit": "86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7",
-    "caseCount": 1141,
-    "expectedCaseCount": 1141,
-    "comparedFields": 10269,
+    "metadataSourceCommit": "2a2aee91ebd03897a1d3894692b3e553bff35944",
+    "caseCount": 1140,
+    "expectedCaseCount": 1140,
+    "comparedFields": 10260,
     "fieldsPerCase": 9,
     "parseFailures": 0,
     "findingCount": 0

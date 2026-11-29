@@ -2801,10 +2801,19 @@ begin
     or IsUnicodeDecimalDigitAt(AWide, AIndex);
 end;
 
-{ RFC3966_DOMAINLABEL and RFC3966_TOPLABEL. Both describe a non empty string
-  over ALPHANUM and the hyphen that ENDS in an ALPHANUM; the only difference is
-  that a top label must START with a letter while a domain label may also start
-  with a digit. }
+{ RFC3966_DOMAINLABEL and RFC3966_TOPLABEL. Upstream (since v9.0.44) spells
+  them "[ALPHANUM]+(\-+[ALPHANUM]+)*" and
+  "[VALID_ALPHA][ALPHANUM]*(\-+[ALPHANUM]+)*"; before, they were
+  "[ALPHANUM]+((\-)*[ALPHANUM])*" and "[VALID_ALPHA]+((\-)*[ALPHANUM])*". The
+  rewrite removed catastrophic backtracking, the language is the same: both
+  forms describe a non empty string over ALPHANUM and the hyphen that STARTS
+  and ENDS in an ALPHANUM; the only difference between the two labels is that
+  a top label must START with a letter while a domain label may also start
+  with a digit. That language is checked here with one linear pass, so no
+  input can backtrack. The equivalence holds for the locale independent ASCII
+  VALID_ALPHA this port uses; Java builds the lower case half of VALID_ALPHA
+  with the default locale's toLowerCase(), so under a Turkish default locale
+  its class (and with it the accepted language) differs. }
 function IsRfc3966Label(const AWide: UnicodeString; AFrom, ATo: Integer;
   ARequireAlphaStart: Boolean): Boolean;
 var

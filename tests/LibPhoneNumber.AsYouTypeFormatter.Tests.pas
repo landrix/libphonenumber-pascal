@@ -673,12 +673,12 @@ begin
       [Total, Eligible]));
     ReportList('Distinct rejected formats', Rejected);
 
-    { Baseline 86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7: 758 national plus 206
+    { Baseline 2a2aee91ebd03897a1d3894692b3e553bff35944: 759 national plus 206
       international formats. }
-    Assert.AreEqual(964, Total,
+    Assert.AreEqual(965, Total,
       'The baseline format inventory changed; re-check the numbers below '
       + 'against the new metadata before touching them.');
-    Assert.AreEqual(961, Eligible,
+    Assert.AreEqual(962, Eligible,
       'The number of formats the AsYouTypeFormatter can use changed.');
     Assert.AreEqual(3, Total - Eligible,
       'The number of rejected format OCCURRENCES changed.');

@@ -2137,12 +2137,12 @@
     "country": "NO",
     "javaE164": "+4740612345",
     "csharpE164": "+4740612345",
-    "csharpInternational": "+47 40 61 23 45",
-    "csharpNational": "40 61 23 45",
-    "csharpRfc3966": "tel:+47-40-61-23-45",
-    "javaInternational": "+47 40 61 23 45",
-    "javaNational": "40 61 23 45",
-    "javaRfc3966": "tel:+47-40-61-23-45"
+    "csharpInternational": "+47 406 12 345",
+    "csharpNational": "406 12 345",
+    "csharpRfc3966": "tel:+47-406-12-345",
+    "javaInternational": "+47 406 12 345",
+    "javaNational": "406 12 345",
+    "javaRfc3966": "tel:+47-406-12-345"
   },
   {
     "name": "NP auto example",
@@ -2566,12 +2566,12 @@
     "country": "SJ",
     "javaE164": "+4741234567",
     "csharpE164": "+4741234567",
-    "csharpInternational": "+47 41 23 45 67",
-    "csharpNational": "41 23 45 67",
-    "csharpRfc3966": "tel:+47-41-23-45-67",
-    "javaInternational": "+47 41 23 45 67",
-    "javaNational": "41 23 45 67",
-    "javaRfc3966": "tel:+47-41-23-45-67"
+    "csharpInternational": "+47 412 34 567",
+    "csharpNational": "412 34 567",
+    "csharpRfc3966": "tel:+47-412-34-567",
+    "javaInternational": "+47 412 34 567",
+    "javaNational": "412 34 567",
+    "javaRfc3966": "tel:+47-412-34-567"
   },
   {
     "name": "SK auto example",

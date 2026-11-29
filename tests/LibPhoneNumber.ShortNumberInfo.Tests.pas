@@ -105,6 +105,8 @@ type
 
     procedure ShortNumbers_AreOnlyPossibleInTheirOwnCallingCode;
 
+    procedure LeadingZeros_AreCappedAtTen;
+
     procedure GetExpectedCostForRegion_CoversAllFourCostCategories;
 
     procedure GetExpectedCostForRegion_TreatsEmergencyNumbersAsTollFree;
@@ -136,12 +138,12 @@ const
   { Pinned baseline of the generated tables, see the generator summary of
     tools/generate_metadata.ps1:
       241 territories x 8 description kinds = 1928 descriptions,
-      961 of them with an example number.
-    961 is 1062 exampleNumber elements in the XML minus the 101 that belong to
+      960 of them with an example number.
+    960 is 1063 exampleNumber elements in the XML minus the 103 that belong to
     expandedEmergency, which upstream BuildMetadataFromXml does not read. }
   ExpectedShortTerritoryCount = 241;
   ExpectedShortDescCount = 1928;
-  ExpectedShortExampleCount = 961;
+  ExpectedShortExampleCount = 960;
   ExpectedShortPossibleLengthCount = 149;
 
 function TShortNumberInfoTests.CostName(ACost: TShortNumberCost): string;
@@ -429,12 +431,12 @@ begin
   end;
 
   { 241 generalDesc + 241 shortCode + 240 tollFree + 240 emergency +
-    91 smsServices + 85 carrierSpecific + 36 premiumRate + 28 standardRate
-    = 1202 present descriptions, which is exactly the number of patterns the
-    regex dialect gate compiles; the remaining 726 are absent. }
-  Assert.AreEqual(1202, Present,
+    90 smsServices + 85 carrierSpecific + 36 premiumRate + 28 standardRate
+    = 1201 present descriptions, which is exactly the number of patterns the
+    regex dialect gate compiles; the remaining 727 are absent. }
+  Assert.AreEqual(1201, Present,
     'Number of present short number descriptions changed.');
-  Assert.AreEqual(ShortMetadataDescCount - 1202, Absent);
+  Assert.AreEqual(ShortMetadataDescCount - 1201, Absent);
 end;
 
 procedure TShortNumberInfoTests.ShortNumberPatterns_CompileWithTheDelphiEngine;
@@ -455,7 +457,7 @@ begin
       Format('Short number pattern %d does not compile: %s', [I, Error]));
     Inc(Compiled);
   end;
-  Assert.AreEqual(1202, Compiled,
+  Assert.AreEqual(1201, Compiled,
     'Number of short number patterns changed.');
 end;
 
@@ -618,6 +620,48 @@ begin
   Assert.IsTrue(IsValidShortNumberForRegion(49, '115', 'DE'));
   Assert.IsTrue(IsPossibleShortNumber(49, '115'));
   Assert.IsTrue(IsValidShortNumber(49, '115'));
+end;
+
+procedure TShortNumberInfoTests.LeadingZeros_AreCappedAtTen;
+var
+  ElevenZeros, TenZeros: string;
+begin
+  { Upstream v9.0.44 ShortNumberInfo.getNationalSignificantNumber: "Defensively
+    cap the number of leading zeros to avoid OOM from malicious input" -
+    Math.min(number.getNumberOfLeadingZeros(), 10). The leading zeros of
+    ANationalNumber are that count, so a run of more than ten is cut to ten
+    before the length and the patterns are looked at. A PARSED number can
+    carry such a run: the parser accepts up to 17 digits.
+
+    Oracle 9.0.44: Parse("+86 00000000000012", "ZZ") -> cc 86, nationalNumber
+    12, numberOfLeadingZeros 11 (CN strips one national prefix 0 of the 12
+    typed). The capped NSN "000000000012" has 12 digits, a possible length of
+    CN (3-6, 8, 11, 12): isPossibleShortNumber = True,
+    isPossibleShortNumberForRegion(CN) = True, isValidShortNumber = False,
+    isValidShortNumberForRegion(CN) = False, getExpectedCost = UNKNOWN_COST,
+    getExpectedCostForRegion(CN) = UNKNOWN_COST. Uncapped the NSN would have
+    13 digits and not be possible.
+    Control, Parse("+86 00000000000123", "ZZ") -> nationalNumber 123,
+    numberOfLeadingZeros 10: exactly ten zeros are not cut, 13 digits, not
+    possible. }
+  ElevenZeros := StringOfChar('0', 11) + '12';
+  Assert.IsTrue(IsPossibleShortNumber(86, ElevenZeros));
+  Assert.IsTrue(IsPossibleShortNumberForRegion(86, ElevenZeros, 'CN'));
+  Assert.IsFalse(IsValidShortNumber(86, ElevenZeros));
+  Assert.IsFalse(IsValidShortNumberForRegion(86, ElevenZeros, 'CN'));
+  Assert.AreEqual('UNKNOWN_COST',
+    ShortNumberCostToString(GetExpectedCost(86, ElevenZeros)));
+  Assert.AreEqual('UNKNOWN_COST',
+    ShortNumberCostToString(GetExpectedCostForRegion(86, ElevenZeros, 'CN')));
+
+  TenZeros := StringOfChar('0', 10) + '123';
+  Assert.IsFalse(IsPossibleShortNumber(86, TenZeros));
+  Assert.IsFalse(IsPossibleShortNumberForRegion(86, TenZeros, 'CN'));
+
+  { A run far beyond anything the parser produces is cut the same way
+    (oracle 9.0.44: a hand built number, nationalNumber 12,
+    numberOfLeadingZeros 200 -> isPossibleShortNumber = True). }
+  Assert.IsTrue(IsPossibleShortNumber(86, StringOfChar('0', 200) + '12'));
 end;
 
 procedure TShortNumberInfoTests.IsPossibleShortNumber_IsTheUnionOverAllRegionsOfTheCallingCode;
@@ -830,7 +874,7 @@ var
   ShortCode: PPhoneNumberDescRec;
   Example: string;
 begin
-  { Mass gate, the short number counterpart of the 1141 example number gate of
+  { Mass gate, the short number counterpart of the 1140 example number gate of
     the phone metadata: the shortCode example number of every territory must be
     a valid short number in that very territory.
 

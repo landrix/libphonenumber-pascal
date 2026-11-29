@@ -6,7 +6,7 @@ unit LibPhoneNumber.Metadata.Data;
   Territory table, possible length pool and the region / country calling code indices.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberMetadata.xml
-  Commit:    86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7
+  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
   Generator: tools/generate_metadata.ps1 (metadata-v1)
 
   Regenerate with:
@@ -28,15 +28,15 @@ uses
 const
   MetadataGeneratorVersion = 'metadata-v1';
   MetadataSourceFile = 'resources/PhoneNumberMetadata.xml';
-  MetadataSourceCommit = '86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7';
+  MetadataSourceCommit = '2a2aee91ebd03897a1d3894692b3e553bff35944';
 
   PhoneMetadataTerritoryCount = 254;
   PhoneMetadataRegionCount = 245;
   PhoneMetadataNonGeoCount = 9;
   PhoneMetadataCountryCodeCount = 215;
-  PhoneMetadataPossibleLengthCount = 486;
+  PhoneMetadataPossibleLengthCount = 496;
 
-  PhoneMetadataPossibleLengths: array[0..485] of SmallInt = (
+  PhoneMetadataPossibleLengths: array[0..495] of SmallInt = (
     5, 6, 5, -1, 6, 6, 8, 9, 6, 9, 8, 5, 6, 7, 8, 9, 10, 11, 12, 7, 9, 10, 6, 7,
     8, 9, 5, 6, 7, 10, 11, 6, 7, 8, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 3, 7, 8, 9,
     10, 11, 12, 13, 9, 10, 11, 12, 13, 8, 9, 10, 11, 12, 13, 5, 6, 7, 8, 9, 10, 11, 12, 13,
@@ -53,11 +53,11 @@ const
     4, 5, 6, 7, 10, 6, 7, 10, 4, 5, 8, 4, 5, 10, 6, 7, 8, 9, 10, 11, 12, 6, 8, 9,
     10, 5, 8, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 3, 4, 7, 5, 6, 8, 9, 10, 9, 11, 12,
     13, 14, 11, 12, 13, 14, 10, 14, 4, 5, 6, 7, 8, 9, 10, 11, 4, 5, 6, 7, 8, 9, 10, 4,
-    5, 6, 10, 11, 12, 13, 14, 5, 6, 7, 8, 9, 10, 11, 5, 6, 9, 5, 6, 7, 8, 9, 10, 7,
-    8, 10, 11, 6, 8, 9, 10, 11, 12, 13, 4, 5, 7, 11, 12, 13, 8, 9, 10, 11, 12, 5, 6, 7,
-    8, 7, 8, 9, 11, 7, 9, 11, 5, 7, 6, 7, 9, 7, 8, 11, 8, 9, 10, 13, 10, 13, 3, 5,
-    6, 7, 4, 5, 6, 7, 7, 10, 12, 13, 10, 12, 13, 6, 7, 8, 9, 10, 11, 12, 13, 5, 6, 7,
-    10, 7, 8, 9, 10, 12
+    5, 6, 10, 11, 12, 13, 14, 5, 6, 7, 8, 9, 10, 11, 5, 6, 9, 5, 6, 7, 8, 9, 10, 11,
+    12, 13, 14, 5, 6, 7, 8, 9, 10, 7, 8, 10, 11, 6, 8, 9, 10, 11, 12, 13, 4, 5, 7, 11,
+    12, 13, 8, 9, 10, 11, 12, 5, 6, 7, 8, 7, 8, 9, 11, 7, 9, 11, 5, 7, 6, 7, 9, 7,
+    8, 11, 8, 9, 10, 13, 10, 13, 3, 5, 6, 7, 4, 5, 6, 7, 7, 10, 12, 13, 10, 12, 13, 6,
+    7, 8, 9, 10, 11, 12, 13, 5, 6, 7, 10, 7, 8, 9, 10, 12
   );
 
   PhoneMetadataTerritories: array[0..253] of TPhoneMetadataRec = (
@@ -2752,7 +2752,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2004;
-     FormatOffset: 509; FormatCount: 6;
+     FormatOffset: 509; FormatCount: 7;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { OM cc=968 }
     (Id: 'OM';
@@ -2768,7 +2768,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2016;
-     FormatOffset: 515; FormatCount: 3;
+     FormatOffset: 516; FormatCount: 3;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PA cc=507 }
     (Id: 'PA';
@@ -2784,7 +2784,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2028;
-     FormatOffset: 518; FormatCount: 3;
+     FormatOffset: 519; FormatCount: 3;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PE cc=51 }
     (Id: 'PE';
@@ -2800,7 +2800,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2040;
-     FormatOffset: 521; FormatCount: 4;
+     FormatOffset: 522; FormatCount: 4;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PF cc=689 }
     (Id: 'PF';
@@ -2816,7 +2816,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2052;
-     FormatOffset: 525; FormatCount: 3;
+     FormatOffset: 526; FormatCount: 3;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PG cc=675 }
     (Id: 'PG';
@@ -2832,7 +2832,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2064;
-     FormatOffset: 528; FormatCount: 2;
+     FormatOffset: 529; FormatCount: 2;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PH cc=63 }
     (Id: 'PH';
@@ -2848,7 +2848,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2076;
-     FormatOffset: 530; FormatCount: 8;
+     FormatOffset: 531; FormatCount: 8;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PK cc=92 }
     (Id: 'PK';
@@ -2864,7 +2864,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2088;
-     FormatOffset: 538; FormatCount: 8;
+     FormatOffset: 539; FormatCount: 8;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PL cc=48 }
     (Id: 'PL';
@@ -2880,7 +2880,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2100;
-     FormatOffset: 546; FormatCount: 7;
+     FormatOffset: 547; FormatCount: 7;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PM cc=508 }
     (Id: 'PM';
@@ -2896,7 +2896,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2112;
-     FormatOffset: 553; FormatCount: 3;
+     FormatOffset: 554; FormatCount: 3;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PR cc=1 }
     (Id: 'PR';
@@ -2912,7 +2912,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 2124;
-     FormatOffset: 556; FormatCount: 0;
+     FormatOffset: 557; FormatCount: 0;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PS cc=970 }
     (Id: 'PS';
@@ -2928,7 +2928,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2136;
-     FormatOffset: 556; FormatCount: 3;
+     FormatOffset: 557; FormatCount: 3;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PT cc=351 }
     (Id: 'PT';
@@ -2944,7 +2944,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2148;
-     FormatOffset: 559; FormatCount: 2;
+     FormatOffset: 560; FormatCount: 2;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PW cc=680 }
     (Id: 'PW';
@@ -2960,7 +2960,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2160;
-     FormatOffset: 561; FormatCount: 1;
+     FormatOffset: 562; FormatCount: 1;
      IntlFormatOffset: 157; IntlFormatCount: 0),
     { PY cc=595 }
     (Id: 'PY';
@@ -2976,7 +2976,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2172;
-     FormatOffset: 562; FormatCount: 9;
+     FormatOffset: 563; FormatCount: 9;
      IntlFormatOffset: 157; IntlFormatCount: 8),
     { QA cc=974 }
     (Id: 'QA';
@@ -2992,7 +2992,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2184;
-     FormatOffset: 571; FormatCount: 2;
+     FormatOffset: 572; FormatCount: 2;
      IntlFormatOffset: 165; IntlFormatCount: 0),
     { RE cc=262 }
     (Id: 'RE';
@@ -3008,7 +3008,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2196;
-     FormatOffset: 573; FormatCount: 1;
+     FormatOffset: 574; FormatCount: 1;
      IntlFormatOffset: 165; IntlFormatCount: 0),
     { RO cc=40 }
     (Id: 'RO';
@@ -3024,7 +3024,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2208;
-     FormatOffset: 574; FormatCount: 4;
+     FormatOffset: 575; FormatCount: 4;
      IntlFormatOffset: 165; IntlFormatCount: 0),
     { RS cc=381 }
     (Id: 'RS';
@@ -3040,7 +3040,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2220;
-     FormatOffset: 578; FormatCount: 2;
+     FormatOffset: 579; FormatCount: 2;
      IntlFormatOffset: 165; IntlFormatCount: 0),
     { RU cc=7 }
     (Id: 'RU';
@@ -3056,7 +3056,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2232;
-     FormatOffset: 580; FormatCount: 6;
+     FormatOffset: 581; FormatCount: 6;
      IntlFormatOffset: 165; IntlFormatCount: 5),
     { RW cc=250 }
     (Id: 'RW';
@@ -3072,7 +3072,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2244;
-     FormatOffset: 586; FormatCount: 3;
+     FormatOffset: 587; FormatCount: 3;
      IntlFormatOffset: 170; IntlFormatCount: 0),
     { SA cc=966 }
     (Id: 'SA';
@@ -3088,7 +3088,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2256;
-     FormatOffset: 589; FormatCount: 4;
+     FormatOffset: 590; FormatCount: 4;
      IntlFormatOffset: 170; IntlFormatCount: 0),
     { SB cc=677 }
     (Id: 'SB';
@@ -3104,7 +3104,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2268;
-     FormatOffset: 593; FormatCount: 1;
+     FormatOffset: 594; FormatCount: 1;
      IntlFormatOffset: 170; IntlFormatCount: 0),
     { SC cc=248 }
     (Id: 'SC';
@@ -3120,7 +3120,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2280;
-     FormatOffset: 594; FormatCount: 1;
+     FormatOffset: 595; FormatCount: 1;
      IntlFormatOffset: 170; IntlFormatCount: 0),
     { SD cc=249 }
     (Id: 'SD';
@@ -3136,7 +3136,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2292;
-     FormatOffset: 595; FormatCount: 1;
+     FormatOffset: 596; FormatCount: 1;
      IntlFormatOffset: 170; IntlFormatCount: 0),
     { SE cc=46 }
     (Id: 'SE';
@@ -3152,7 +3152,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2304;
-     FormatOffset: 596; FormatCount: 12;
+     FormatOffset: 597; FormatCount: 12;
      IntlFormatOffset: 170; IntlFormatCount: 12),
     { SG cc=65 }
     (Id: 'SG';
@@ -3168,7 +3168,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2316;
-     FormatOffset: 608; FormatCount: 5;
+     FormatOffset: 609; FormatCount: 5;
      IntlFormatOffset: 182; IntlFormatCount: 4),
     { SH cc=290 }
     (Id: 'SH';
@@ -3184,7 +3184,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2328;
-     FormatOffset: 613; FormatCount: 0;
+     FormatOffset: 614; FormatCount: 0;
      IntlFormatOffset: 186; IntlFormatCount: 0),
     { SI cc=386 }
     (Id: 'SI';
@@ -3200,7 +3200,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2340;
-     FormatOffset: 613; FormatCount: 4;
+     FormatOffset: 614; FormatCount: 4;
      IntlFormatOffset: 186; IntlFormatCount: 0),
     { SJ cc=47 }
     (Id: 'SJ';
@@ -3216,7 +3216,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2352;
-     FormatOffset: 617; FormatCount: 0;
+     FormatOffset: 618; FormatCount: 0;
      IntlFormatOffset: 186; IntlFormatCount: 0),
     { SK cc=421 }
     (Id: 'SK';
@@ -3232,7 +3232,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2364;
-     FormatOffset: 617; FormatCount: 6;
+     FormatOffset: 618; FormatCount: 6;
      IntlFormatOffset: 186; IntlFormatCount: 5),
     { SL cc=232 }
     (Id: 'SL';
@@ -3248,7 +3248,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2376;
-     FormatOffset: 623; FormatCount: 1;
+     FormatOffset: 624; FormatCount: 1;
      IntlFormatOffset: 191; IntlFormatCount: 0),
     { SM cc=378 }
     (Id: 'SM';
@@ -3264,7 +3264,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2388;
-     FormatOffset: 624; FormatCount: 3;
+     FormatOffset: 625; FormatCount: 3;
      IntlFormatOffset: 191; IntlFormatCount: 2),
     { SN cc=221 }
     (Id: 'SN';
@@ -3280,7 +3280,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2400;
-     FormatOffset: 627; FormatCount: 2;
+     FormatOffset: 628; FormatCount: 2;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SO cc=252 }
     (Id: 'SO';
@@ -3296,7 +3296,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2412;
-     FormatOffset: 629; FormatCount: 6;
+     FormatOffset: 630; FormatCount: 6;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SR cc=597 }
     (Id: 'SR';
@@ -3312,7 +3312,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2424;
-     FormatOffset: 635; FormatCount: 3;
+     FormatOffset: 636; FormatCount: 3;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SS cc=211 }
     (Id: 'SS';
@@ -3328,7 +3328,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2436;
-     FormatOffset: 638; FormatCount: 1;
+     FormatOffset: 639; FormatCount: 1;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { ST cc=239 }
     (Id: 'ST';
@@ -3344,7 +3344,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2448;
-     FormatOffset: 639; FormatCount: 1;
+     FormatOffset: 640; FormatCount: 1;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SV cc=503 }
     (Id: 'SV';
@@ -3360,7 +3360,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2460;
-     FormatOffset: 640; FormatCount: 3;
+     FormatOffset: 641; FormatCount: 3;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SX cc=1 }
     (Id: 'SX';
@@ -3376,7 +3376,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2472;
-     FormatOffset: 643; FormatCount: 0;
+     FormatOffset: 644; FormatCount: 0;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SY cc=963 }
     (Id: 'SY';
@@ -3392,7 +3392,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2484;
-     FormatOffset: 643; FormatCount: 2;
+     FormatOffset: 644; FormatCount: 2;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { SZ cc=268 }
     (Id: 'SZ';
@@ -3408,7 +3408,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2496;
-     FormatOffset: 645; FormatCount: 2;
+     FormatOffset: 646; FormatCount: 2;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TA cc=290 }
     (Id: 'TA';
@@ -3424,7 +3424,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2508;
-     FormatOffset: 647; FormatCount: 0;
+     FormatOffset: 648; FormatCount: 0;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TC cc=1 }
     (Id: 'TC';
@@ -3440,7 +3440,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2520;
-     FormatOffset: 647; FormatCount: 0;
+     FormatOffset: 648; FormatCount: 0;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TD cc=235 }
     (Id: 'TD';
@@ -3456,7 +3456,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2532;
-     FormatOffset: 647; FormatCount: 1;
+     FormatOffset: 648; FormatCount: 1;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TG cc=228 }
     (Id: 'TG';
@@ -3472,7 +3472,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2544;
-     FormatOffset: 648; FormatCount: 1;
+     FormatOffset: 649; FormatCount: 1;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TH cc=66 }
     (Id: 'TH';
@@ -3488,7 +3488,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2556;
-     FormatOffset: 649; FormatCount: 3;
+     FormatOffset: 650; FormatCount: 3;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TJ cc=992 }
     (Id: 'TJ';
@@ -3504,7 +3504,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2568;
-     FormatOffset: 652; FormatCount: 4;
+     FormatOffset: 653; FormatCount: 4;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TK cc=690 }
     (Id: 'TK';
@@ -3520,7 +3520,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2580;
-     FormatOffset: 656; FormatCount: 0;
+     FormatOffset: 657; FormatCount: 0;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TL cc=670 }
     (Id: 'TL';
@@ -3536,7 +3536,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2592;
-     FormatOffset: 656; FormatCount: 2;
+     FormatOffset: 657; FormatCount: 2;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TM cc=993 }
     (Id: 'TM';
@@ -3552,7 +3552,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2604;
-     FormatOffset: 658; FormatCount: 3;
+     FormatOffset: 659; FormatCount: 3;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TN cc=216 }
     (Id: 'TN';
@@ -3568,7 +3568,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2616;
-     FormatOffset: 661; FormatCount: 1;
+     FormatOffset: 662; FormatCount: 1;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TO cc=676 }
     (Id: 'TO';
@@ -3584,7 +3584,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2628;
-     FormatOffset: 662; FormatCount: 3;
+     FormatOffset: 663; FormatCount: 3;
      IntlFormatOffset: 193; IntlFormatCount: 0),
     { TR cc=90 }
     (Id: 'TR';
@@ -3600,7 +3600,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2640;
-     FormatOffset: 665; FormatCount: 5;
+     FormatOffset: 666; FormatCount: 5;
      IntlFormatOffset: 193; IntlFormatCount: 4),
     { TT cc=1 }
     (Id: 'TT';
@@ -3616,7 +3616,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2652;
-     FormatOffset: 670; FormatCount: 0;
+     FormatOffset: 671; FormatCount: 0;
      IntlFormatOffset: 197; IntlFormatCount: 0),
     { TV cc=688 }
     (Id: 'TV';
@@ -3632,7 +3632,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2664;
-     FormatOffset: 670; FormatCount: 3;
+     FormatOffset: 671; FormatCount: 3;
      IntlFormatOffset: 197; IntlFormatCount: 0),
     { TW cc=886 }
     (Id: 'TW';
@@ -3648,7 +3648,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2676;
-     FormatOffset: 673; FormatCount: 8;
+     FormatOffset: 674; FormatCount: 8;
      IntlFormatOffset: 197; IntlFormatCount: 0),
     { TZ cc=255 }
     (Id: 'TZ';
@@ -3664,7 +3664,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2688;
-     FormatOffset: 681; FormatCount: 4;
+     FormatOffset: 682; FormatCount: 4;
      IntlFormatOffset: 197; IntlFormatCount: 0),
     { UA cc=380 }
     (Id: 'UA';
@@ -3680,7 +3680,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2700;
-     FormatOffset: 685; FormatCount: 4;
+     FormatOffset: 686; FormatCount: 4;
      IntlFormatOffset: 197; IntlFormatCount: 0),
     { UG cc=256 }
     (Id: 'UG';
@@ -3696,7 +3696,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2712;
-     FormatOffset: 689; FormatCount: 3;
+     FormatOffset: 690; FormatCount: 3;
      IntlFormatOffset: 197; IntlFormatCount: 0),
     { US cc=1 }
     (Id: 'US';
@@ -3712,7 +3712,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 2724;
-     FormatOffset: 692; FormatCount: 3;
+     FormatOffset: 693; FormatCount: 3;
      IntlFormatOffset: 197; IntlFormatCount: 2),
     { UY cc=598 }
     (Id: 'UY';
@@ -3728,7 +3728,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2736;
-     FormatOffset: 695; FormatCount: 7;
+     FormatOffset: 696; FormatCount: 7;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { UZ cc=998 }
     (Id: 'UZ';
@@ -3744,7 +3744,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2748;
-     FormatOffset: 702; FormatCount: 1;
+     FormatOffset: 703; FormatCount: 1;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { VA cc=39 }
     (Id: 'VA';
@@ -3760,7 +3760,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2760;
-     FormatOffset: 703; FormatCount: 0;
+     FormatOffset: 704; FormatCount: 0;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { VC cc=1 }
     (Id: 'VC';
@@ -3776,7 +3776,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2772;
-     FormatOffset: 703; FormatCount: 0;
+     FormatOffset: 704; FormatCount: 0;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { VE cc=58 }
     (Id: 'VE';
@@ -3792,7 +3792,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2784;
-     FormatOffset: 703; FormatCount: 1;
+     FormatOffset: 704; FormatCount: 1;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { VG cc=1 }
     (Id: 'VG';
@@ -3808,7 +3808,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2796;
-     FormatOffset: 704; FormatCount: 0;
+     FormatOffset: 705; FormatCount: 0;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { VI cc=1 }
     (Id: 'VI';
@@ -3824,7 +3824,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 2808;
-     FormatOffset: 704; FormatCount: 0;
+     FormatOffset: 705; FormatCount: 0;
      IntlFormatOffset: 199; IntlFormatCount: 0),
     { VN cc=84 }
     (Id: 'VN';
@@ -3840,7 +3840,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2820;
-     FormatOffset: 704; FormatCount: 7;
+     FormatOffset: 705; FormatCount: 7;
      IntlFormatOffset: 199; IntlFormatCount: 5),
     { VU cc=678 }
     (Id: 'VU';
@@ -3856,7 +3856,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2832;
-     FormatOffset: 711; FormatCount: 1;
+     FormatOffset: 712; FormatCount: 1;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { WF cc=681 }
     (Id: 'WF';
@@ -3872,7 +3872,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2844;
-     FormatOffset: 712; FormatCount: 2;
+     FormatOffset: 713; FormatCount: 2;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { WS cc=685 }
     (Id: 'WS';
@@ -3888,7 +3888,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2856;
-     FormatOffset: 714; FormatCount: 3;
+     FormatOffset: 715; FormatCount: 3;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { XK cc=383 }
     (Id: 'XK';
@@ -3904,7 +3904,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2868;
-     FormatOffset: 717; FormatCount: 4;
+     FormatOffset: 718; FormatCount: 4;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { YE cc=967 }
     (Id: 'YE';
@@ -3920,7 +3920,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2880;
-     FormatOffset: 721; FormatCount: 2;
+     FormatOffset: 722; FormatCount: 2;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { YT cc=262 }
     (Id: 'YT';
@@ -3936,7 +3936,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2892;
-     FormatOffset: 723; FormatCount: 0;
+     FormatOffset: 724; FormatCount: 0;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { ZA cc=27 }
     (Id: 'ZA';
@@ -3952,7 +3952,7 @@ const
      MobileNumberPortableRegion: True;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2904;
-     FormatOffset: 723; FormatCount: 5;
+     FormatOffset: 724; FormatCount: 5;
      IntlFormatOffset: 204; IntlFormatCount: 0),
     { ZM cc=260 }
     (Id: 'ZM';
@@ -3968,7 +3968,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2916;
-     FormatOffset: 728; FormatCount: 3;
+     FormatOffset: 729; FormatCount: 3;
      IntlFormatOffset: 204; IntlFormatCount: 2),
     { ZW cc=263 }
     (Id: 'ZW';
@@ -3984,7 +3984,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2928;
-     FormatOffset: 731; FormatCount: 6;
+     FormatOffset: 732; FormatCount: 6;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=800 }
     (Id: '001';
@@ -4000,7 +4000,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 2940;
-     FormatOffset: 737; FormatCount: 1;
+     FormatOffset: 738; FormatCount: 1;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=808 }
     (Id: '001';
@@ -4016,7 +4016,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 2952;
-     FormatOffset: 738; FormatCount: 1;
+     FormatOffset: 739; FormatCount: 1;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=870 }
     (Id: '001';
@@ -4032,7 +4032,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2964;
-     FormatOffset: 739; FormatCount: 1;
+     FormatOffset: 740; FormatCount: 1;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=878 }
     (Id: '001';
@@ -4048,7 +4048,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 2976;
-     FormatOffset: 740; FormatCount: 1;
+     FormatOffset: 741; FormatCount: 1;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=881 }
     (Id: '001';
@@ -4064,7 +4064,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 2988;
-     FormatOffset: 741; FormatCount: 2;
+     FormatOffset: 742; FormatCount: 2;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=882 }
     (Id: '001';
@@ -4080,7 +4080,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: False;
      DescOffset: 3000;
-     FormatOffset: 743; FormatCount: 8;
+     FormatOffset: 744; FormatCount: 8;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=883 }
     (Id: '001';
@@ -4096,7 +4096,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 3012;
-     FormatOffset: 751; FormatCount: 5;
+     FormatOffset: 752; FormatCount: 5;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=888 }
     (Id: '001';
@@ -4112,7 +4112,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 3024;
-     FormatOffset: 756; FormatCount: 1;
+     FormatOffset: 757; FormatCount: 1;
      IntlFormatOffset: 206; IntlFormatCount: 0),
     { 001 cc=979 }
     (Id: '001';
@@ -4128,7 +4128,7 @@ const
      MobileNumberPortableRegion: False;
      SameMobileAndFixedLinePattern: True;
      DescOffset: 3036;
-     FormatOffset: 757; FormatCount: 1;
+     FormatOffset: 758; FormatCount: 1;
      IntlFormatOffset: 206; IntlFormatCount: 0)
   );
 

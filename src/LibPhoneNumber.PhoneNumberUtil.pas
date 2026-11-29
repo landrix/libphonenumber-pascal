@@ -1721,11 +1721,13 @@ begin
     rest is String.valueOf(nationalNumber). The oracle 9.0.41 does the same
     (Parse("+100000000000650", "ZZ") -> "0000000000650").
 
-    Scope: only this public method applies the cap. The other entry points
-    read the record's digits uncapped, so for a number with MORE than ten
-    leading zeros - never a valid number - format/validation see one more
-    zero than Java would. Documented divergence, deliberately not spread
-    into GetNationalNumberDigits. }
+    Scope: of the PhoneNumberUtil port only this public method applies the
+    cap. The other entry points read the record's digits uncapped, so for a
+    number with MORE than ten leading zeros - never a valid number -
+    format/validation see one more zero than Java would. Documented
+    divergence, deliberately not spread into GetNationalNumberDigits.
+    LibPhoneNumber.ShortNumberInfo applies the same cap itself, as its own
+    upstream copy of getNationalSignificantNumber does since v9.0.44. }
   ZeroCount := 0;
   if (Length(Digits) > 1) and (Digits[1] = '0') then
   begin

@@ -154,7 +154,9 @@ facade. Port decisions:
 - `truncateTooLongNumber` works on the digit string: split off the leading
   zeros, drop the last digit of the rest.
 - `getNationalSignificantNumber` caps more than ten leading zeros at ten, like
-  upstream; only this public method caps.
+  upstream; of the `PhoneNumberUtil` methods only this public one caps.
+  `ShortNumberInfo` applies the same cap to its national number argument, as
+  its upstream copy of the method does since v9.0.44.
 - `getExampleNumberForType(type)` walks the supported regions in this port's
   order; upstream walks a `HashSet`, so which region answers is unspecified
   there too.

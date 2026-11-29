@@ -31,7 +31,7 @@ function Get-OraclePin {
   #>
   return [pscustomobject]@{
     PackageId       = "libphonenumber-csharp"
-    PackageVersion  = "9.0.43"
+    PackageVersion  = "9.0.44"
     TargetFramework = "net8.0"
   }
 }

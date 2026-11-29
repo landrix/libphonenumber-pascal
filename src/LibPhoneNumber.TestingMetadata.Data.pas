@@ -6,7 +6,7 @@ unit LibPhoneNumber.TestingMetadata.Data;
   Territory table, possible length pool and the region / country calling code indices.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberMetadataForTesting.xml
-  Commit:    86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7
+  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
   Generator: tools/generate_metadata.ps1 (testing-metadata-v1)
 
   Regenerate with:
@@ -28,7 +28,7 @@ uses
 const
   MetadataGeneratorVersion = 'testing-metadata-v1';
   MetadataSourceFile = 'resources/PhoneNumberMetadataForTesting.xml';
-  MetadataSourceCommit = '86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7';
+  MetadataSourceCommit = '2a2aee91ebd03897a1d3894692b3e553bff35944';
 
   PhoneMetadataTerritoryCount = 36;
   PhoneMetadataRegionCount = 33;

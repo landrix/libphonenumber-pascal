@@ -6,7 +6,7 @@ unit LibPhoneNumber.Metadata.Descs;
   Phone number descriptions (patterns, example numbers, possible length slices) for every territory and number type.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberMetadata.xml
-  Commit:    86ea33cee5c22ab7e23b3de368e7cc7fa439a2b7
+  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
   Generator: tools/generate_metadata.ps1 (metadata-v1)
 
   Regenerate with:
@@ -1537,7 +1537,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { BF fixedLine }
     (HasData: True;
-     NationalNumberPattern: '2(?:0(?:49|5[23]|6[5-7]|9[016-9])|4(?:4[569]|5[4-6]|6[5-7]|7[0179])|5(?:[34]\d|50|6[5-8]))\d{4}';
+     NationalNumberPattern: '2[045]\d{6}';
      ExampleNumber: '20491234';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -4484,7 +4484,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { DZ mobile }
     (HasData: True;
-     NationalNumberPattern: '5(?:4[0-29]|6[0-4])\d{6}|(?:55|6\d|7[7-9])\d{7}';
+     NationalNumberPattern: '5(?:4[0-29]|6[0-5])\d{6}|(?:55|6\d|7[7-9])\d{7}';
      ExampleNumber: '551234567';
      LengthOffset: 20; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -4630,7 +4630,7 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:5\d{5}|8(?:1(?:0(?:0(?:00|[178]\d)|[3-9]\d\d)|(?:1(?:0[2-6]|1\d)|[2-79]\d\d)\d)|2(?:0(?:0(?:0' +
        '0|4\d)|[1-7]\d\d)|(?:(?:[124-69]\d|3[5-9])\d|7(?:[0-79]\d|8[013-9])|8(?:[2-6]\d|7[01]))\d)|[349]' +
-       '\d{4}))\d\d|5(?:(?:[02]\d|5[0-478])\d|1(?:[0-8]\d|95)|6(?:4[0-4]|5[1-589]))\d{3}';
+       '\d{4}))\d\d|5(?:(?:[02]\d|5[0-478])\d|1(?:[0-8]\d|95)|4[67]0|6(?:4[0-4]|5[1-589]))\d{3}';
      ExampleNumber: '51234567';
      LengthOffset: 125; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -6759,13 +6759,13 @@ const
     { GY fixedLine }
     (HasData: True;
      NationalNumberPattern: '(?:2(?:1[6-9]|2[0-35-9]|3[1-4]|5[3-9]|6\d|7[0-79])|3(?:2[25-9]|3\d)|4(?:4[0-24]|5[56])|5(?:0[0-6' +
-       ']|16)|77[1-57])\d{4}';
+       ']|1[0-256])|77[1-57])\d{4}';
      ExampleNumber: '2201234';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { GY mobile }
     (HasData: True;
-     NationalNumberPattern: '(?:51[01]|6\d\d|7(?:[0-6]\d|70|8[0167]))\d{4}';
+     NationalNumberPattern: '(?:6\d\d|7(?:[0-6]\d|70|8[016-9]))\d{4}';
      ExampleNumber: '6091234';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -6794,10 +6794,10 @@ const
      LengthOffset: 3; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { GY voip }
-    (HasData: True;
-     NationalNumberPattern: '515\d{4}';
-     ExampleNumber: '5151234';
-     LengthOffset: 0; LengthCount: 0;
+    (HasData: False;
+     NationalNumberPattern: '';
+     ExampleNumber: '';
+     LengthOffset: 3; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { GY pager }
     (HasData: False;
@@ -6840,9 +6840,9 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:4(?:0(?:6[0-3]|9[3-6])|24[3-6]|44[0-35-9]|6(?:4[0-57-9]|6[0-6])|7(?:4[0-48]|6[0-5]))|5(?:25[3' +
        '-7]|35[4-8]|73[0-6]|95[0-8])|6(?:26[013-8]|(?:66|78)[0-5])|7(?:0(?:7[1-8]|8[0-8])|10[1-4])|84(?:' +
-       '4[0-2]|8[0-35-9])|9(?:29[013-9]|39[014-9]|59[0-467]|899))\d{4}|(?:4(?:4[0-35-9]|6[0-357-9]|7[0-3' +
-       '5])|5(?:[1-59][0-46-9]|6[0-4689]|7[0-246-9])|6(?:0[1-9]|[13-59]\d|[268][0-57-9]|7[0-79])|70[1-59' +
-       ']|84[0-39]|9(?:0[1-9]|1[02-9]|[2358][0-8]|[467]\d))\d{5}';
+       '4[0-2]|5[01]|8[0-35-9])|9(?:29[013-9]|39[014-9]|59[0-467]|899))\d{4}|(?:4(?:4[0-35-9]|6[0-357-9]' +
+       '|7[0-35])|5(?:[1-59][0-46-9]|6[0-4689]|7[0-246-9])|6(?:0[1-9]|[13-59]\d|[268][0-57-9]|7[0-79])|7' +
+       '0[1-59]|84[0-39]|9(?:0[1-9]|1[02-9]|[2358][0-8]|[467]\d))\d{5}';
      ExampleNumber: '51234567';
      LengthOffset: 10; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -8823,7 +8823,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { KR uan }
     (HasData: True;
-     NationalNumberPattern: '1(?:5(?:22|33|44|66|77|88|99)|6(?:[07]0|44|6[0168]|88)|8(?:00|33|55|77|99))\d{4}';
+     NationalNumberPattern: '1(?:5(?:22|33|44|5[15]|66|77|88|99)|6(?:[07]0|44|6[0168]|88)|8(?:00|33|44|55|66|77|99))\d{4}';
      ExampleNumber: '15441234';
      LengthOffset: 10; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -12357,9 +12357,9 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ generalDesc }
     (HasData: True;
-     NationalNumberPattern: '[1289]\d{9}|50\d{5}(?:\d{2,3})?|[27-9]\d{7,8}|(?:[34]\d|6[0-35-9])\d{6}|8\d{4,6}';
+     NationalNumberPattern: '11\d{8,12}|[29]\d{7,9}|(?:[34]\d|6[0-35-9])\d{6}|50\d{5}(?:\d{2,3})?|7\d{7,8}|8\d{4,9}';
      ExampleNumber: '';
-     LengthOffset: 401; LengthCount: 6;
+     LengthOffset: 401; LengthCount: 10;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ fixedLine }
     (HasData: True;
@@ -12381,9 +12381,9 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ premiumRate }
     (HasData: True;
-     NationalNumberPattern: '(?:1[13-57-9]\d{5}|50(?:0[08]|30|66|77|88))\d{3}|90\d{6,8}';
+     NationalNumberPattern: '11\d{8,12}|50(?:0[08]|30|66|77|88)\d{3}|90\d{6,8}';
      ExampleNumber: '900123456';
-     LengthOffset: 145; LengthCount: 4;
+     LengthOffset: 222; LengthCount: 8;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ sharedCost }
     (HasData: False;
@@ -12413,7 +12413,7 @@ const
     (HasData: True;
      NationalNumberPattern: '8(?:1[16-9]|22|3\d|4[045]|5[459]|6[235-9]|7[0-3579]|90)\d{2,7}';
      ExampleNumber: '83012378';
-     LengthOffset: 0; LengthCount: 0;
+     LengthOffset: 411; LengthCount: 6;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { NZ voicemail }
     (HasData: False;
@@ -12503,15 +12503,15 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:00800|8\d{3})\d{6}|[68]\d{7}|[1-57-9]\d{6}';
      ExampleNumber: '';
-     LengthOffset: 407; LengthCount: 4;
+     LengthOffset: 417; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { PA fixedLine }
     (HasData: True;
      NationalNumberPattern: '(?:1(?:0\d|1[0479]|2[37]|3[0137]|4[147]|5[05]|6[058]|7[0167]|8[2358]|9[1389])|2(?:[0235-79]\d|1[' +
-       '0-7]|4[013-9]|8[02-9])|3(?:[0147-9]\d|[25][0-5]|33|6[068])|4(?:00|3[0-579]|4\d|7[0-57-9])|5(?:[0' +
-       '1]\d|2[0-7]|[56]0|79)|7(?:0[09]|2[0-26-8]|3[03]|4[04]|5[05-9]|6[0156]|7[0-24-9]|8[4-9]|90)|8(?:0' +
-       '9|2[89]|3\d|4[0-24-689]|5[014]|8[02])|9(?:0[5-9]|1[0-35-8]|2[036-9]|3[35-79]|40|5[0457-9]|6[05-9' +
-       ']|7[04-9]|8[235-8]|9\d))\d{4}';
+       '0-7]|4[013-9]|8[02-9])|3(?:[0147-9]\d|[25][0-5]|33|6[068])|4(?:00|3[0-79]|4\d|7[0-57-9])|5(?:[01' +
+       ']\d|2[0-7]|[56]0|79)|7(?:0[09]|2[0-26-8]|3[03]|4[04]|5[05-9]|6[0156]|7[0-24-9]|8[4-9]|90)|8(?:09' +
+       '|2[89]|3\d|4[0-24-689]|5[014]|8[02])|9(?:0[5-9]|1[0-35-8]|2[036-9]|3[35-79]|40|5[0457-9]|6[05-9]' +
+       '|7[04-9]|8[235-8]|9\d))\d{4}';
      ExampleNumber: '2001234';
      LengthOffset: 19; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -12796,15 +12796,15 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:[2-7]|9\d)\d{8}|2\d{5}|(?:1800|8)\d{7,9}';
      ExampleNumber: '';
-     LengthOffset: 411; LengthCount: 7;
-     LocalOnlyOffset: 418; LocalOnlyCount: 3),
+     LengthOffset: 421; LengthCount: 7;
+     LocalOnlyOffset: 428; LocalOnlyCount: 3),
     { PH fixedLine }
     (HasData: True;
      NationalNumberPattern: '(?:(?:2[3-8]|3[2-68]|4[2-9]|5[2-6]|6[2-58]|7[24578])\d{3}|88(?:22\d\d|42))\d{4}|(?:2|8[2-8]\d\d)' +
        '\d{5}';
      ExampleNumber: '232345678';
      LengthOffset: 333; LengthCount: 4;
-     LocalOnlyOffset: 418; LocalOnlyCount: 3),
+     LocalOnlyOffset: 428; LocalOnlyCount: 3),
     { PH mobile }
     (HasData: True;
      NationalNumberPattern: '(?:8(?:1[37]|9[5-8])|9(?:0[5-9]|1[0-24-9]|[235-7]\d|4[2-9]|8[135-9]|9[1-9]))\d{7}';
@@ -12815,7 +12815,7 @@ const
     (HasData: True;
      NationalNumberPattern: '1800\d{7,9}';
      ExampleNumber: '180012345678';
-     LengthOffset: 421; LengthCount: 3;
+     LengthOffset: 431; LengthCount: 3;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { PH premiumRate }
     (HasData: False;
@@ -12870,7 +12870,7 @@ const
      NationalNumberPattern: '122\d{6}|[24-8]\d{10,11}|9(?:[013-9]\d{8,10}|2(?:[01]\d\d|2(?:[06-8]\d|1[01]))\d{7})|(?:[2-8]\d{' +
        '3}|92(?:[0-7]\d|8[1-9]))\d{6}|[24-9]\d{8}|[89]\d{7}';
      ExampleNumber: '';
-     LengthOffset: 424; LengthCount: 5;
+     LengthOffset: 434; LengthCount: 5;
      LocalOnlyOffset: 26; LocalOnlyCount: 3),
     { PK fixedLine }
     (HasData: True;
@@ -12879,10 +12879,10 @@ const
        '[2356])|9(?:2[2-8]|3[27-9]|4[2-6]|6[3569]|9[25-8]))[2-9]\d{5,6}';
      ExampleNumber: '2123456789';
      LengthOffset: 118; LengthCount: 2;
-     LocalOnlyOffset: 429; LocalOnlyCount: 4),
+     LocalOnlyOffset: 439; LocalOnlyCount: 4),
     { PK mobile }
     (HasData: True;
-     NationalNumberPattern: '3(?:[0-247]\d|3[0-79]|55|64)\d{7}';
+     NationalNumberPattern: '3(?:[0-2479]\d|3[0-79]|55|64)\d{7}';
      ExampleNumber: '3012345678';
      LengthOffset: 21; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -13456,7 +13456,7 @@ const
     (HasData: True;
      NationalNumberPattern: '800\d{4}|(?:2|800)\d{6}|(?:0080|[3-7])\d{7}';
      ExampleNumber: '';
-     LengthOffset: 433; LengthCount: 4;
+     LengthOffset: 443; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { QA fixedLine }
     (HasData: True;
@@ -13474,7 +13474,7 @@ const
     (HasData: True;
      NationalNumberPattern: '800\d{4}|(?:0080[01]|800)\d{6}';
      ExampleNumber: '8001234';
-     LengthOffset: 437; LengthCount: 3;
+     LengthOffset: 447; LengthCount: 3;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { QA premiumRate }
     (HasData: False;
@@ -13756,7 +13756,7 @@ const
      LocalOnlyOffset: 19; LocalOnlyCount: 1),
     { RU mobile }
     (HasData: True;
-     NationalNumberPattern: '9(?:[0-24-9]\d{4}|3(?:0(?:0(?:05|[124579]\d|3[0-7]|6[0-49]|8[04-9])|[1-9]\d\d)|[1-9]\d{3}))\d{4}';
+     NationalNumberPattern: '9\d{9}';
      ExampleNumber: '9123456789';
      LengthOffset: 21; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -13962,7 +13962,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[6-9]\d{6}|[1-6]\d{4}';
      ExampleNumber: '';
-     LengthOffset: 440; LengthCount: 2;
+     LengthOffset: 450; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { SB fixedLine }
     (HasData: True;
@@ -14398,7 +14398,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[1-7]\d{7}|8\d{4,7}|90\d{4,6}';
      ExampleNumber: '';
-     LengthOffset: 429; LengthCount: 4;
+     LengthOffset: 439; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { SI fixedLine }
     (HasData: True;
@@ -14542,7 +14542,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[2-689]\d{8}|[2-59]\d{6}|[2-5]\d{5}';
      ExampleNumber: '';
-     LengthOffset: 442; LengthCount: 3;
+     LengthOffset: 452; LengthCount: 3;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { SK fixedLine }
     (HasData: True;
@@ -14769,7 +14769,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { SN mobile }
     (HasData: True;
-     NationalNumberPattern: '7(?:[015-8]\d|21|90)\d{6}';
+     NationalNumberPattern: '7(?:[015-9]\d|21)\d{6}';
      ExampleNumber: '701234567';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -15120,7 +15120,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[25-7]\d{7}|(?:80\d|900)\d{4}(?:\d{4})?';
      ExampleNumber: '';
-     LengthOffset: 445; LengthCount: 3;
+     LengthOffset: 455; LengthCount: 3;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { SV fixedLine }
     (HasData: True;
@@ -15700,7 +15700,7 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:001800|[2-57]|[689]\d)\d{7}|1\d{7,9}';
      ExampleNumber: '';
-     LengthOffset: 448; LengthCount: 4;
+     LengthOffset: 458; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TH fixedLine }
     (HasData: True;
@@ -15718,7 +15718,7 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:001800\d|1800)\d{6}';
      ExampleNumber: '1800123456';
-     LengthOffset: 452; LengthCount: 2;
+     LengthOffset: 462; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TH premiumRate }
     (HasData: True;
@@ -15773,13 +15773,13 @@ const
      NationalNumberPattern: '(?:[0-57-9]\d|66)\d{7}';
      ExampleNumber: '';
      LengthOffset: 20; LengthCount: 1;
-     LocalOnlyOffset: 454; LocalOnlyCount: 4),
+     LocalOnlyOffset: 464; LocalOnlyCount: 4),
     { TJ fixedLine }
     (HasData: True;
      NationalNumberPattern: '(?:3(?:1[3-5]|2[245]|3[12]|4[24-7]|5[25]|72)|4(?:46|74|87))\d{6}';
      ExampleNumber: '372123456';
      LengthOffset: 0; LengthCount: 0;
-     LocalOnlyOffset: 454; LocalOnlyCount: 4),
+     LocalOnlyOffset: 464; LocalOnlyCount: 4),
     { TJ mobile }
     (HasData: True;
      NationalNumberPattern: '(?:33[03-9]|4(?:1[18]|4[02-479])|81[1-9])\d{6}|(?:[09]\d|1[0-27-9]|2[0-27]|3[08]|40|5[05]|66|7[0' +
@@ -15845,7 +15845,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[2-47]\d{3,6}';
      ExampleNumber: '';
-     LengthOffset: 458; LengthCount: 4;
+     LengthOffset: 468; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TK fixedLine }
     (HasData: True;
@@ -16134,7 +16134,7 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:0800|(?:[5-8]\d\d|999)\d)\d{3}|[2-8]\d{4}';
      ExampleNumber: '';
-     LengthOffset: 440; LengthCount: 2;
+     LengthOffset: 450; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TO fixedLine }
     (HasData: True;
@@ -16206,7 +16206,7 @@ const
     (HasData: True;
      NationalNumberPattern: '4\d{6}|8\d{11,12}|(?:[2-58]\d\d|900)\d{7}';
      ExampleNumber: '';
-     LengthOffset: 462; LengthCount: 4;
+     LengthOffset: 472; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TR fixedLine }
     (HasData: True;
@@ -16225,7 +16225,7 @@ const
     (HasData: True;
      NationalNumberPattern: '8(?:00\d{7}(?:\d{2,3})?|11\d{7})';
      ExampleNumber: '8001234567';
-     LengthOffset: 466; LengthCount: 3;
+     LengthOffset: 476; LengthCount: 3;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { TR premiumRate }
     (HasData: True;
@@ -16822,7 +16822,7 @@ const
     (HasData: True;
      NationalNumberPattern: '0004\d{2,9}|(?:405|80[05])\d{4}';
      ExampleNumber: '8001234';
-     LengthOffset: 469; LengthCount: 8;
+     LengthOffset: 479; LengthCount: 8;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { UY premiumRate }
     (HasData: True;
@@ -17402,7 +17402,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[57-9]\d{6}|(?:[238]\d|48)\d{3}';
      ExampleNumber: '';
-     LengthOffset: 440; LengthCount: 2;
+     LengthOffset: 450; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { VU fixedLine }
     (HasData: True;
@@ -17546,7 +17546,7 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:[2-6]|8\d{5})\d{4}|[78]\d{6}|[68]\d{5}';
      ExampleNumber: '';
-     LengthOffset: 477; LengthCount: 4;
+     LengthOffset: 487; LengthCount: 4;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { WS fixedLine }
     (HasData: True;
@@ -17618,7 +17618,7 @@ const
     (HasData: True;
      NationalNumberPattern: '2\d{7,8}|3\d{7,11}|(?:4\d\d|[89]00)\d{5}';
      ExampleNumber: '';
-     LengthOffset: 424; LengthCount: 5;
+     LengthOffset: 434; LengthCount: 5;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { XK fixedLine }
     (HasData: True;
@@ -17700,7 +17700,7 @@ const
      LocalOnlyOffset: 4; LocalOnlyCount: 1),
     { YE mobile }
     (HasData: True;
-     NationalNumberPattern: '7[01378]\d{7}';
+     NationalNumberPattern: '7[0-378]\d{7}';
      ExampleNumber: '712345678';
      LengthOffset: 20; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -17834,7 +17834,7 @@ const
     (HasData: True;
      NationalNumberPattern: '[1-79]\d{8}|8\d{4,9}';
      ExampleNumber: '';
-     LengthOffset: 401; LengthCount: 6;
+     LengthOffset: 411; LengthCount: 6;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { ZA fixedLine }
     (HasData: True;
@@ -18425,7 +18425,7 @@ const
     (HasData: True;
      NationalNumberPattern: '342\d{4}|(?:337|49)\d{6}|(?:3(?:2|47|7\d{3})|5(?:0\d{3}|2[0-2]))\d{7}';
      ExampleNumber: '3421234';
-     LengthOffset: 481; LengthCount: 5;
+     LengthOffset: 491; LengthCount: 5;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { 001 tollFree }
     (HasData: False;
@@ -18486,7 +18486,7 @@ const
     (HasData: True;
      NationalNumberPattern: '(?:[1-4]\d|51)\d{6,10}';
      ExampleNumber: '';
-     LengthOffset: 424; LengthCount: 5;
+     LengthOffset: 434; LengthCount: 5;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { 001 fixedLine }
     (HasData: False;

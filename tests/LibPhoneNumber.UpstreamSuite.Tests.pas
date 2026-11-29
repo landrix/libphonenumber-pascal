@@ -53,8 +53,8 @@ unit LibPhoneNumber.UpstreamSuite.Tests;
 
   Coverage
   --------
-  PhoneNumberUtilTest declares 121 test methods. 117 of them are covered here
-  by 115 fixture methods - the three getMetadataFor*_shouldBeNull tests are one
+  PhoneNumberUtilTest declares 122 test methods. 118 of them are covered here
+  by 116 fixture methods - the three getMetadataFor*_shouldBeNull tests are one
   method, because they are one lookup each - plus four fixture methods of
   this port's own: two pin the metadata switch, and the two
   ParseDriverSteps_* methods pin the empty and the malformed international
@@ -361,6 +361,8 @@ type
     procedure Test_ParseNumberWithAlphaCharacters;
 
     procedure Test_ParseMaliciousInput;
+
+    procedure Test_ParseRFC3966PhoneContextDomainname;
 
     procedure Test_ParseWithInternationalPrefixes;
 
@@ -2796,6 +2798,74 @@ begin
     Malicious := Malicious + '200';
   Malicious := Malicious + ' extensiOB 345';
   CheckParseFails(Malicious, RC_US, pnpeTooLongNsn);
+end;
+
+procedure TUpstreamPhoneNumberUtilTests.Test_ParseRFC3966PhoneContextDomainname;
+const
+  ValidDomainNames: array[0..3] of string = (
+    'a.b.c', 'ab-cd.ef', 'a--b.c', 'example.com.');
+  InvalidDomainNames: array[0..3] of string = (
+    'aa.bb-', 'aa..bb', '-aa.bb', 'a-.b');
+  InvalidTopLabels: array[0..3] of string = (
+    'tel:253-0000;phone-context=example.123',
+    'tel:253-0000;phone-context=example.1a',
+    'tel:253-0000;phone-context=example.-c1',
+    'tel:253-0000;phone-context=example.c1-');
+var
+  UsLocalNumber, Parsed: TPhoneNumber;
+  Error: TPhoneNumberParseError;
+  EvilContext: string;
+  I: Integer;
+begin
+  UsLocalNumber := MakeNumber(1, '2530000');
+  { Domain phone-contexts keep parsing, including labels with single or
+    repeated hyphens. }
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=www.google.com', RC_US);
+  CheckParse(UsLocalNumber,
+    'tel:253-0000;phone-context=ex--ample.domain.com', RC_US);
+
+  { A long ambiguous domain is rejected. The old upstream label pattern
+    ([alnum]+((\-)*[alnum])*) made backtracking engines spend minutes on this
+    input; the port checks the domain name with a linear scanner
+    (IsRfc3966DomainName in LibPhoneNumber.MetadataCore), this pins the
+    rejection. Java expects any NumberParseException. }
+  EvilContext := '';
+  for I := 0 to 24 do
+    EvilContext := EvilContext + 'aa.';
+  EvilContext := EvilContext + 'aa!';
+  if TPhoneNumberUtil.Parse('tel:253-0000;phone-context=' + EvilContext,
+    RC_US, Parsed, Error) then
+    Assert.Fail('This should not parse without throwing an exception.');
+
+  { The rewritten label matches alnum runs separated by one or more hyphens,
+    but not labels with leading/trailing hyphens or empty labels. Java asserts
+    these against RFC3966_DOMAINNAME_PATTERN directly. The port has no such
+    pattern; its domain name check is reached through IsPhoneContextValid,
+    which is RFC3966_GLOBAL_NUMBER_DIGITS or RFC3966_DOMAINNAME - and for a
+    value that does not start with a plus sign the first alternative is False,
+    so the answer is the domain name check alone. }
+  for I := Low(ValidDomainNames) to High(ValidDomainNames) do
+    Assert.IsTrue(IsPhoneContextValid(ValidDomainNames[I]),
+      'RFC3966_DOMAINNAME should match ' + ValidDomainNames[I]);
+  for I := Low(InvalidDomainNames) to High(InvalidDomainNames) do
+    Assert.IsFalse(IsPhoneContextValid(InvalidDomainNames[I]),
+      'RFC3966_DOMAINNAME should not match ' + InvalidDomainNames[I]);
+
+  { Valid top-level labels containing digits and hyphens (including Punycode
+    TLDs). }
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=example.c1', RC_US);
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=example.b2b', RC_US);
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=sub.example.a1-b2',
+    RC_US);
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=example.xn--p1ai',
+    RC_US);
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=a.b', RC_US);
+  CheckParse(UsLocalNumber, 'tel:253-0000;phone-context=www.google.com.',
+    RC_US);
+  { Top-level labels starting with or consisting solely of digits must be
+    rejected. }
+  for I := Low(InvalidTopLabels) to High(InvalidTopLabels) do
+    CheckParseFails(InvalidTopLabels[I], RC_US, pnpeNotANumber);
 end;
 
 procedure TUpstreamPhoneNumberUtilTests.Test_ParseWithInternationalPrefixes;

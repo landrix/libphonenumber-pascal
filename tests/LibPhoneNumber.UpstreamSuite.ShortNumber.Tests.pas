@@ -35,7 +35,12 @@ unit LibPhoneNumber.UpstreamSuite.ShortNumber.Tests;
 
   Coverage
   --------
-  All 28 test methods of ShortNumberInfoTest are ported; nothing is left out.
+  All 29 test methods of ShortNumberInfoTest are ported; nothing is left out.
+  testOutOfRangeNumberOfLeadingZeros (upstream v9.0.44) is ported in the
+  record form: TPhoneNumber carries the leading zeros as digits of the
+  national significant number, so the Java count -1 is the number without
+  leading zeros and Integer.MAX_VALUE is a long run of zeros, which
+  ShortNumberInfo caps at ten exactly as upstream does.
 }
 
 {$IFDEF FPC}
@@ -106,6 +111,7 @@ type
     procedure Test_EmergencyNumberForSharedCountryCallingCode;
     procedure Test_OverlappingNANPANumber;
     procedure Test_CountryCallingCodeIsNotIgnored;
+    procedure Test_OutOfRangeNumberOfLeadingZeros;
   end;
 
 implementation
@@ -479,6 +485,28 @@ begin
     Parsed.NationalNumberDigits, RC_US));
   CheckCost(Parsed.CountryCode, Parsed.NationalNumberDigits, RC_US,
     sncUnknownCost);
+end;
+
+procedure TUpstreamShortNumberInfoTests.Test_OutOfRangeNumberOfLeadingZeros;
+var
+  Huge: string;
+begin
+  { "The field has no bounds in the proto, so these values can come straight
+    from the input." Java: countryCode 33, nationalNumber 1010,
+    italianLeadingZero true. }
+
+  { numberOfLeadingZeros -1: upstream ignores a count <= 0, so the national
+    significant number is "1010". The record has no count; the same national
+    significant number is the digits '1010'. }
+  Assert.IsTrue(IsPossibleShortNumber(33, '1010'));
+  Assert.IsTrue(IsValidShortNumber(33, '1010'));
+
+  { numberOfLeadingZeros Integer.MAX_VALUE: upstream caps the count at ten, so
+    the number is "00000000001010" - too long. A digit string cannot hold
+    Integer.MAX_VALUE zeros; ten thousand are cut to the same ten. }
+  Huge := StringOfChar('0', 10000) + '1010';
+  Assert.IsFalse(IsPossibleShortNumber(33, Huge));
+  Assert.IsFalse(IsValidShortNumber(33, Huge));
 end;
 
 initialization
