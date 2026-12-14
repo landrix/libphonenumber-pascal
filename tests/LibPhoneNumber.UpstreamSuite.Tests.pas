@@ -53,8 +53,8 @@ unit LibPhoneNumber.UpstreamSuite.Tests;
 
   Coverage
   --------
-  PhoneNumberUtilTest declares 122 test methods. 118 of them are covered here
-  by 116 fixture methods - the three getMetadataFor*_shouldBeNull tests are one
+  PhoneNumberUtilTest declares 123 test methods. 119 of them are covered here
+  by 117 fixture methods - the three getMetadataFor*_shouldBeNull tests are one
   method, because they are one lookup each - plus four fixture methods of
   this port's own: two pin the metadata switch, and the two
   ParseDriverSteps_* methods pin the empty and the malformed international
@@ -237,6 +237,8 @@ type
     procedure Test_NormaliseReplaceAlphaCharacters;
 
     procedure Test_NormaliseOtherDigits;
+
+    procedure Test_NormaliseLongNumericInputDoesNotThrow;
 
     procedure Test_NormaliseStripAlphaCharacters;
 
@@ -961,6 +963,14 @@ begin
   Assert.AreEqual('520',
     NormalizeAlphaPhoneOrDigits(#$06F5 + '2' + #$06F0),
     'Conversion did not correctly replace non-latin digits');
+end;
+
+procedure TUpstreamPhoneNumberUtilTests.Test_NormaliseLongNumericInputDoesNotThrow;
+begin
+  { Upstream: should not throw StackOverflowError and correctly normalize
+    digits. The input is a plus sign followed by 5000 ones. }
+  Assert.AreEqual(5000,
+    Length(NormalizeAlphaPhoneOrDigits('+' + StringOfChar('1', 5000))));
 end;
 
 procedure TUpstreamPhoneNumberUtilTests.Test_NormaliseStripAlphaCharacters;

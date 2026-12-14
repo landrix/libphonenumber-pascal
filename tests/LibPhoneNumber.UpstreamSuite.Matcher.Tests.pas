@@ -21,7 +21,7 @@ unit LibPhoneNumber.UpstreamSuite.Matcher.Tests;
 
   Coverage
   --------
-  45 of the 46 test methods of PhoneNumberMatcherTest are ported. Not ported:
+  47 of the 48 test methods of PhoneNumberMatcherTest are ported. Not ported:
 
     testRemovalNotSupported  - Iterator.remove() has no counterpart;
                                TPhoneNumberMatcher has HasNext/Next/TryNext and
@@ -80,6 +80,7 @@ uses
   LibPhoneNumber.TestFramework,
   LibPhoneNumber.Types,
   LibPhoneNumber.Metadata,
+  LibPhoneNumber.Metadata.Types,
   LibPhoneNumber.MetadataCore,
   LibPhoneNumber.TestingMetadata,
   LibPhoneNumber.PhoneNumberMatcher,
@@ -143,6 +144,7 @@ type
 
   published
     procedure Test_ContainsMoreThanOneSlashInNationalNumber;
+    procedure Test_AllNumberGroupsRemainGroupedCountryCodeNotInCandidate;
     procedure Test_FindNationalNumber;
     procedure Test_FindWithInternationalPrefixes;
     procedure Test_FindWithLeadingZero;
@@ -187,6 +189,7 @@ type
     procedure Test_EmptyIteration;
     procedure Test_SingleIteration;
     procedure Test_DoubleIteration;
+    procedure Test_TimeStampsSuffixAndLargeInput;
   end;
 
 implementation
@@ -678,6 +681,23 @@ begin
   Number.CountryCode := 49;
   Number.CountryCodeSource := pnccsFromDefaultCountry;
   Assert.IsTrue(ContainsMoreThanOneSlashInNationalNumber(Number, '49/69/2013'));
+end;
+
+procedure TUpstreamPhoneNumberMatcherTests.Test_AllNumberGroupsRemainGroupedCountryCodeNotInCandidate;
+var
+  Number: TPhoneNumber;
+  Groups: TMetadataStringArray;
+begin
+  { Constructed case upstream: the country code source claims the candidate
+    began with an explicit country calling code, but the literal digits of
+    that code ("44") do not occur in the candidate text. The not found index
+    of the country code must not move the start of the group search. }
+  Number := Default(TPhoneNumber);
+  Number.CountryCode := 44;
+  Number.CountryCodeSource := pnccsFromNumberWithPlusSign;
+  Groups := ['020', '7031', '3000'];
+  Assert.IsTrue(AllNumberGroupsRemainGrouped(Number, '020 7031 3000',
+    Groups));
 end;
 
 procedure TUpstreamPhoneNumberMatcherTests.Test_FindNationalNumber;
@@ -1289,6 +1309,54 @@ begin
   finally
     Matcher.Free;
   end;
+end;
+
+procedure TUpstreamPhoneNumberMatcherTests.Test_TimeStampsSuffixAndLargeInput;
+const
+  TextWithTimestampAndNumber =
+    '2014-01-02 08:00 and 2014-01-02 08:59 Call 415-666-7777';
+  RepeatedTimestamp = '2014-01-02 08:00, ';
+  Repetitions = 20000;
+var
+  Matches: TPhoneNumberMatchArray;
+  Match: TPhoneNumberMatch;
+  Found: Boolean;
+  LargeText: string;
+  I, J: Integer;
+begin
+  Matches := FindNumbers(TextWithTimestampAndNumber, RC_US);
+  Assert.AreEqual(Integer(1), Integer(Length(Matches)), 'matches in the time stamp text');
+  AssertMatchProperties(Matches[0], True, TextWithTimestampAndNumber,
+    '415-666-7777', RC_US);
+
+  { Timestamp-like candidates at the end of the input, with fewer than 3
+    trailing chars, or with a non-matching suffix are still returned. }
+  Found := FirstMatch('2012-01-02 08', RC_US, pnlValid, Match);
+  AssertMatchProperties(Match, Found, '2012-01-02 08', '2012-01-02 08',
+    RC_US);
+  Found := FirstMatch('2012-01-02 08:', RC_US, pnlValid, Match);
+  AssertMatchProperties(Match, Found, '2012-01-02 08:', '2012-01-02 08',
+    RC_US);
+  Found := FirstMatch('2012-01-02 08:0', RC_US, pnlValid, Match);
+  AssertMatchProperties(Match, Found, '2012-01-02 08:0', '2012-01-02 08',
+    RC_US);
+  Found := FirstMatch('2012-01-02 08:60', RC_US, pnlValid, Match);
+  AssertMatchProperties(Match, Found, '2012-01-02 08:60', '2012-01-02 08',
+    RC_US);
+  Found := FirstMatch('2012-01-02 08 PM', RC_US, pnlValid, Match);
+  AssertMatchProperties(Match, Found, '2012-01-02 08 PM', '2012-01-02 08',
+    RC_US);
+
+  { Many timestamp-like candidates in a large input (ASCII, so the
+    characters can be filled in place). }
+  LargeText := StringOfChar(' ', Repetitions * Length(RepeatedTimestamp));
+  for I := 0 to Repetitions - 1 do
+    for J := 1 to Length(RepeatedTimestamp) do
+      LargeText[I * Length(RepeatedTimestamp) + J] := RepeatedTimestamp[J];
+  LargeText := LargeText + '415-666-7777';
+  Matches := FindNumbers(LargeText, RC_US);
+  Assert.AreEqual(Integer(1), Integer(Length(Matches)), 'matches in the large text');
+  AssertMatchProperties(Matches[0], True, LargeText, '415-666-7777', RC_US);
 end;
 
 initialization

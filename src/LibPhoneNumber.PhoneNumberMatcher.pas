@@ -421,8 +421,15 @@ const
     + AsciiDigitClass + '[-/]?[0-3]' + AsciiDigitClass + ' +[0-2]'
     + AsciiDigitClass + '$';
 
-  { TIME_STAMPS_SUFFIX, used with lookingAt(). }
+  { TIME_STAMPS_SUFFIX, used with lookingAt() on the region of the text that
+    follows the candidate. }
   TimeStampsSuffixPattern = ':[0-5]' + AsciiDigitClass;
+
+  { The number of UTF-16 code units TimeStampsSuffixPattern can match: it is
+    three single character atoms without a quantifier or a lookaround, so
+    lookingAt() at a position decides on the three code units from there
+    and on nothing else. Keep this in step with the pattern. }
+  TimeStampsSuffixLength = 3;
 
 { ==================================================================
   Character classes that are scanned.
@@ -1141,7 +1148,7 @@ function AllNumberGroupsRemainGrouped(const ANumber: TPhoneNumber;
   const ANormalizedCandidate: string;
   const AFormattedNumberGroups: TMetadataStringArray): Boolean;
 var
-  FromIndex, I: Integer;
+  FromIndex, CountryCodeIndex, I: Integer;
   CountryCodeText, Region, Nsn: string;
   NormalizedWide: UnicodeString;
 begin
@@ -1151,8 +1158,12 @@ begin
   begin
     { First skip the country code if the normalized candidate contained it. }
     CountryCodeText := IntToStr(ANumber.CountryCode);
-    FromIndex := JavaIndexOf(UnicodeString(CountryCodeText), NormalizedWide, 0)
-      + Length(CountryCodeText);
+    CountryCodeIndex := JavaIndexOf(UnicodeString(CountryCodeText),
+      NormalizedWide, 0);
+    { Since 9.0.45 upstream: a country code that is not in the candidate
+      leaves the search at the start (before, -1 plus its length was used). }
+    if CountryCodeIndex >= 0 then
+      FromIndex := CountryCodeIndex + Length(CountryCodeText);
   end;
 
   { Check each group of consecutive digits is not broken into separate
@@ -1554,8 +1565,14 @@ begin
   { Skip potential time stamps. }
   if TryFindFirst(TimeStampsPattern, ACandidate, MatchValue, MatchStart) then
   begin
+    { Upstream (since 9.0.45) matches the suffix IN PLACE, on the region
+      of the text from the end of the candidate, instead of on a substring
+      copy of the whole rest of the text: a copy per candidate made a text
+      of many time stamps quadratic. The window below is the part of that
+      region the pattern can look at (TimeStampsSuffixLength), so the
+      answer is the same and the copy is bounded. }
     FollowingText := string(Copy(FText,
-      AOffset + Length(UnicodeString(ACandidate)), FTextLength));
+      AOffset + Length(UnicodeString(ACandidate)), TimeStampsSuffixLength));
     if TryMatchPrefix(TimeStampsSuffixPattern, FollowingText) then
     begin
       Result := False;

@@ -138,12 +138,12 @@ const
   { Pinned baseline of the generated tables, see the generator summary of
     tools/generate_metadata.ps1:
       241 territories x 8 description kinds = 1928 descriptions,
-      960 of them with an example number.
-    960 is 1063 exampleNumber elements in the XML minus the 103 that belong to
+      961 of them with an example number.
+    961 is 1064 exampleNumber elements in the XML minus the 103 that belong to
     expandedEmergency, which upstream BuildMetadataFromXml does not read. }
   ExpectedShortTerritoryCount = 241;
   ExpectedShortDescCount = 1928;
-  ExpectedShortExampleCount = 960;
+  ExpectedShortExampleCount = 961;
   ExpectedShortPossibleLengthCount = 149;
 
 function TShortNumberInfoTests.CostName(ACost: TShortNumberCost): string;
@@ -431,12 +431,12 @@ begin
   end;
 
   { 241 generalDesc + 241 shortCode + 240 tollFree + 240 emergency +
-    90 smsServices + 85 carrierSpecific + 36 premiumRate + 28 standardRate
-    = 1201 present descriptions, which is exactly the number of patterns the
-    regex dialect gate compiles; the remaining 727 are absent. }
-  Assert.AreEqual(1201, Present,
+    91 smsServices + 85 carrierSpecific + 36 premiumRate + 28 standardRate
+    = 1202 present descriptions, which is exactly the number of patterns the
+    regex dialect gate compiles; the remaining 726 are absent. }
+  Assert.AreEqual(1202, Present,
     'Number of present short number descriptions changed.');
-  Assert.AreEqual(ShortMetadataDescCount - 1201, Absent);
+  Assert.AreEqual(ShortMetadataDescCount - 1202, Absent);
 end;
 
 procedure TShortNumberInfoTests.ShortNumberPatterns_CompileWithTheDelphiEngine;
@@ -457,7 +457,7 @@ begin
       Format('Short number pattern %d does not compile: %s', [I, Error]));
     Inc(Compiled);
   end;
-  Assert.AreEqual(1201, Compiled,
+  Assert.AreEqual(1202, Compiled,
     'Number of short number patterns changed.');
 end;
 

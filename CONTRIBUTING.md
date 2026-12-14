@@ -56,7 +56,8 @@ powershell -ExecutionPolicy Bypass -File tools/run_pr_quick_check.ps1
 
 If you only have one of the two compilers, say so in the pull request. The
 GitHub checks must be green. When a change moves a count or a gate, update the
-manifest in [AGENTS.md](AGENTS.md) and [CHANGELOG.md](CHANGELOG.md).
+manifest in [AGENTS.md](AGENTS.md) and the `Unreleased` section of
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Running the tests and gates
 

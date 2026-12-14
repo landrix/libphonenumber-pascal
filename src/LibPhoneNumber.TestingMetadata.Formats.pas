@@ -6,7 +6,7 @@ unit LibPhoneNumber.TestingMetadata.Formats;
   Number format tables (national and international) plus the shared leadingDigits pattern pool.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberMetadataForTesting.xml
-  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
+  Commit:    d83a966ea2ce860babec9da1693a0aa822f9f441
   Generator: tools/generate_metadata.ps1 (testing-metadata-v1)
 
   Regenerate with:

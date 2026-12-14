@@ -6,7 +6,7 @@ unit LibPhoneNumber.Metadata.Formats;
   Number format tables (national and international) plus the shared leadingDigits pattern pool.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberMetadata.xml
-  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
+  Commit:    d83a966ea2ce860babec9da1693a0aa822f9f441
   Generator: tools/generate_metadata.ps1 (metadata-v1)
 
   Regenerate with:
@@ -26,7 +26,7 @@ uses
   LibPhoneNumber.Metadata.Types;
 
 const
-  PhoneMetadataNumberFormatCount = 759;
+  PhoneMetadataNumberFormatCount = 758;
   PhoneMetadataIntlNumberFormatCount = 206;
   PhoneMetadataLeadingDigitsCount = 570;
 
@@ -365,7 +365,7 @@ const
     '2[24-9]|47|58|6[237-9]|9[35-9]',
     '[45]0',
     '[2569]|4[1-69]|7[14]',
-    '81',
+    '70|81',
     '[78]',
     '125',
     '121',
@@ -520,7 +520,7 @@ const
     '[12](?:27|3[2-8]|4[2-68]|5[1-4689])[0-3]',
     '[268]',
     '[5-79]|8(?:0[6-9]|[36])',
-    '[2-48]',
+    '[2-478]',
     '[2357-9]',
     '[2-46]|8[013]',
     '[34679]',
@@ -714,7 +714,7 @@ const
     '[1359]'
   );
 
-  PhoneMetadataNumberFormats: array[0..758] of TNumberFormatRec = (
+  PhoneMetadataNumberFormats: array[0..757] of TNumberFormatRec = (
     { AD }
     (Pattern: '(\d{3})(\d{3})';
      Format: '$1 $2';
@@ -3400,17 +3400,8 @@ const
     { IE }
     (Pattern: '(\d{3})(\d{3})(\d{3})';
      Format: '$1 $2 $3';
-     LeadingDigitsOffset: 230; LeadingDigitsCount: 1;
-     NationalPrefixFormattingRule: '0$1';
-     NationalPrefixOptionalWhenFormatting: False;
-     DomesticCarrierCodeFormattingRule: '';
-     IntlFormatKind: ifkInheritedFromNational;
-     IntlFormat: ''),
-    { IE }
-    (Pattern: '(\d{3})(\d{3})(\d{3})';
-     Format: '$1 $2 $3';
      LeadingDigitsOffset: 265; LeadingDigitsCount: 1;
-     NationalPrefixFormattingRule: '(0$1)';
+     NationalPrefixFormattingRule: '0$1';
      NationalPrefixOptionalWhenFormatting: False;
      DomesticCarrierCodeFormattingRule: '';
      IntlFormatKind: ifkInheritedFromNational;

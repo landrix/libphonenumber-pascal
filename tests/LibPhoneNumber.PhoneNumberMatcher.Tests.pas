@@ -1210,9 +1210,11 @@ begin
     before parseAndVerify and before any inner match. The remaining "00" is
     no number either.
 
-    ORACLE (9.0.43): 0|2012-01-02  08|+12012010208 under VALID and POSSIBLE.
-    Its TimeStamps pattern has exactly one space before the hour, so the
-    candidate is not taken for a time stamp. }
+    ORACLE (9.0.43, the same with 9.0.45): 0|2012-01-02  08|+12012010208
+    under VALID and POSSIBLE, while it finds nothing in '2012-01-02 08:00'
+    (ONE space) under either leniency: its TimeStamps pattern has exactly one
+    space before the hour, so the two space candidate is not taken for a time
+    stamp. }
   CheckValid('2012-01-02  08:00', 'US', []);
   CheckFind('2012-01-02  08:00', 'US', pnlPossible, UnlimitedTries, []);
 end;

@@ -49,7 +49,7 @@ unit LibPhoneNumber.MetadataCore;
 
     ALPHA_MAPPINGS                     -> MapAlphaCharacterToDigit
     convertAlphaCharactersInNumber     -> ConvertAlphaCharactersInNumber
-    VALID_ALPHA_PHONE_PATTERN          -> IsValidAlphaPhone
+    hasAtLeastThreeAlphaChars          -> IsValidAlphaPhone
     normalize(StringBuilder)           -> NormalizeAlphaPhoneOrDigits
     ALL_PLUS_NUMBER_GROUPING_SYMBOLS   -> NormalizeAllPlusNumberGroupingSymbols
 
@@ -328,11 +328,18 @@ function MapAlphaCharacterToDigit(ACh: WideChar): Char;
   is false every other character is KEPT unchanged. }
 function ConvertAlphaCharactersInNumber(const AValue: string): string;
 
-{ Upstream VALID_ALPHA_PHONE_PATTERN applied with matches(): the value
-  contains at least three ASCII letters. Ported as a counter because that is
-  all the pattern says - it is a non greedy "any run then a letter" repeated
-  three times, followed by anything. The pattern itself is not quoted here
-  because its bounded repetition uses braces, which end a Pascal comment. }
+{ Upstream hasAtLeastThreeAlphaChars: the value contains at least three
+  ASCII letters, counted in one pass. Since 9.0.45 upstream normalize uses
+  this counter; this port always counted.
+
+  Up to 9.0.44 upstream normalize used the regular expression
+  VALID_ALPHA_PHONE_PATTERN under matches() instead, and that was NOT the
+  same predicate for every input: the pattern is compiled without DOTALL,
+  so its dots do not match a line terminator, and a value that contains one
+  failed it whatever its letters ("1-800-FLO" + line feed + "WERS" has
+  seven ASCII letters and failed). Without a line terminator the two agree.
+  The counter answers such a value by its letters alone, as Java 9.0.45
+  does. }
 function IsValidAlphaPhone(const AValue: string): Boolean;
 
 { Upstream normalize(StringBuilder): a number that looks like a vanity number
@@ -447,9 +454,8 @@ function GetCountryMobileToken(ACountryCode: Integer): string;
 
 { Upstream isAlphaNumber: True when the number is a viable phone number that,
   after a trailing extension is removed, carries at least three ASCII
-  letters. Java counts the letters with hasAtLeastThreeAlphaChars, which is
-  the same predicate IsValidAlphaPhone ports (the C# port even calls it
-  IsValidAlphaPhone); the length guard is MAX_INPUT_STRING_LENGTH in UTF-16
+  letters. Java counts the letters with hasAtLeastThreeAlphaChars, which
+  IsValidAlphaPhone ports; the length guard is MAX_INPUT_STRING_LENGTH in UTF-16
   code units, like Java's CharSequence.length(). }
 function IsAlphaNumber(const AValue: string): Boolean;
 

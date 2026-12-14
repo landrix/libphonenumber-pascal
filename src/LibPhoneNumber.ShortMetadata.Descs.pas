@@ -6,7 +6,7 @@ unit LibPhoneNumber.ShortMetadata.Descs;
   Short number descriptions (patterns, example numbers, possible length slices) for every territory and short number desc kind.
 
   Source:    vendor/libphonenumber/resources/ShortNumberMetadata.xml
-  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
+  Commit:    d83a966ea2ce860babec9da1693a0aa822f9f441
   Generator: tools/generate_metadata.ps1 (short-metadata-v1)
 
   Regenerate with:
@@ -2358,7 +2358,7 @@ const
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR generalDesc }
     (HasData: True;
-     NationalNumberPattern: '[19]\d{2,3}';
+     NationalNumberPattern: '[149]\d{2,3}';
      ExampleNumber: '';
      LengthOffset: 2; LengthCount: 2;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -2371,8 +2371,8 @@ const
     { CR shortCode }
     (HasData: True;
      NationalNumberPattern: '1(?:0(?:0[0-2]|1[015]|2[0-46-8]|4[08])|1(?:0[015]|1[135-9]|2[125]?|3[2-4]|4[6-9]|55|6[1569]|7[67' +
-       ']|8[07]|9[0-49])|2(?:00|1[235]|2[12]|34)|3(?:11|2[12]|33)|4(?:1[14-6]|21)|5(?:15|20|5[05])|693|7' +
-       '(?:00|1[79]|2[02]|34|67)|818|975)|911';
+       ']|8[07]|9[0-49])|2(?:00|1[235]|2[12]|34)|3(?:11|2[12]|33)|4(?:1[14-6]|21)|5(?:[02]0|15|5[05]|99)' +
+       '|6(?:00|93)|7(?:00|1[79]|2[02]|34|67|89)|818)|4(?:004|141)|911';
      ExampleNumber: '112';
      LengthOffset: 0; LengthCount: 0;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
@@ -2401,10 +2401,10 @@ const
      LengthOffset: 1; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CR smsServices }
-    (HasData: False;
-     NationalNumberPattern: '';
-     ExampleNumber: '';
-     LengthOffset: 1; LengthCount: 1;
+    (HasData: True;
+     NationalNumberPattern: '4(?:00|14)\d';
+     ExampleNumber: '4000';
+     LengthOffset: 4; LengthCount: 1;
      LocalOnlyOffset: 0; LocalOnlyCount: 0),
     { CU generalDesc }
     (HasData: True;

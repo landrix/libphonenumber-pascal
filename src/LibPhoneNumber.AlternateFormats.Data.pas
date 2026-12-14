@@ -6,7 +6,7 @@ unit LibPhoneNumber.AlternateFormats.Data;
   Alternate number format table plus its own leadingDigits pattern pool, keyed by country calling code.
 
   Source:    vendor/libphonenumber/resources/PhoneNumberAlternateFormats.xml
-  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
+  Commit:    d83a966ea2ce860babec9da1693a0aa822f9f441
   Generator: tools/generate_metadata.ps1 (alternate-formats-v1)
 
   Regenerate with:
@@ -28,7 +28,7 @@ uses
 const
   AlternateFormatsGeneratorVersion = 'alternate-formats-v1';
   AlternateFormatsSourceFile = 'resources/PhoneNumberAlternateFormats.xml';
-  AlternateFormatsSourceCommit = '2a2aee91ebd03897a1d3894692b3e553bff35944';
+  AlternateFormatsSourceCommit = 'd83a966ea2ce860babec9da1693a0aa822f9f441';
 
   AlternateFormatsGroupCount = 46;
   AlternateFormatsNumberFormatCount = 158;

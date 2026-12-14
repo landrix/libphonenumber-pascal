@@ -673,12 +673,12 @@ begin
       [Total, Eligible]));
     ReportList('Distinct rejected formats', Rejected);
 
-    { Baseline 2a2aee91ebd03897a1d3894692b3e553bff35944: 759 national plus 206
+    { Baseline d83a966ea2ce860babec9da1693a0aa822f9f441: 758 national plus 206
       international formats. }
-    Assert.AreEqual(965, Total,
+    Assert.AreEqual(964, Total,
       'The baseline format inventory changed; re-check the numbers below '
       + 'against the new metadata before touching them.');
-    Assert.AreEqual(962, Eligible,
+    Assert.AreEqual(961, Eligible,
       'The number of formats the AsYouTypeFormatter can use changed.');
     Assert.AreEqual(3, Total - Eligible,
       'The number of rejected format OCCURRENCES changed.');
@@ -749,7 +749,7 @@ end;
 procedure TAsYouTypeFormatterTests
   .NormalizeAlphaPhoneOrDigits_NeedsThreeLettersToConvert;
 begin
-  { VALID_ALPHA_PHONE_PATTERN requires three ASCII letters before upstream
+  { hasAtLeastThreeAlphaChars requires three ASCII letters before upstream
     switches to the alpha mapping; below that the number is digits only. }
   Assert.AreEqual('18003569377',
     NormalizeAlphaPhoneOrDigits('1-800-FLOWERS'));

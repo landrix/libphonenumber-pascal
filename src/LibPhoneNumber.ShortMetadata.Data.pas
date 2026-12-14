@@ -6,7 +6,7 @@ unit LibPhoneNumber.ShortMetadata.Data;
   Short number territory table, possible length pool and the region index.
 
   Source:    vendor/libphonenumber/resources/ShortNumberMetadata.xml
-  Commit:    2a2aee91ebd03897a1d3894692b3e553bff35944
+  Commit:    d83a966ea2ce860babec9da1693a0aa822f9f441
   Generator: tools/generate_metadata.ps1 (short-metadata-v1)
 
   Regenerate with:
@@ -28,7 +28,7 @@ uses
 const
   ShortMetadataGeneratorVersion = 'short-metadata-v1';
   ShortMetadataSourceFile = 'resources/ShortNumberMetadata.xml';
-  ShortMetadataSourceCommit = '2a2aee91ebd03897a1d3894692b3e553bff35944';
+  ShortMetadataSourceCommit = 'd83a966ea2ce860babec9da1693a0aa822f9f441';
 
   ShortMetadataTerritoryCount = 241;
   ShortMetadataPossibleLengthCount = 149;

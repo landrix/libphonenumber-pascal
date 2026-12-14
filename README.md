@@ -19,8 +19,8 @@ types, and find them in free text.
   `BuildMetadataFromXml.java`. A metadata update is a regeneration, not a hand
   edit.
 
-The current metadata is built from upstream **libphonenumber 9.0.44**
-(`google/libphonenumber` commit `2a2aee9`); the exact pins are in
+The current metadata is built from upstream **libphonenumber 9.0.45**
+(`google/libphonenumber` commit `d83a966`); the exact pins are in
 [`vendor/versions.md`](vendor/versions.md). The version number follows that
 release: `X.Y.Z.0` is the first release on upstream metadata X.Y.Z,
 `X.Y.Z.1` and later are releases of the port with the same metadata
@@ -150,7 +150,8 @@ reports are UTF-16 code units on both compilers. See
   formatting, as-you-type formatting, short numbers, finding numbers in text,
   a Java/C# to Pascal mapping, FAQ.
 - [Samples](samples/): one small program per task, with their checked output.
-- [Known issues](KNOWN_ISSUES.md) and the [changelog](CHANGELOG.md).
+- [Known issues](KNOWN_ISSUES.md) and the [changelog](CHANGELOG.md) (one file
+  per release under [`docs/changelog/`](docs/changelog/)).
 - For contributors: [CONTRIBUTING.md](CONTRIBUTING.md),
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [AGENTS.md](AGENTS.md).
 
