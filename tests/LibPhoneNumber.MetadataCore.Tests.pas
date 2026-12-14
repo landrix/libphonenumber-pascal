@@ -11,8 +11,9 @@ unit LibPhoneNumber.MetadataCore.Tests;
      a region of its own calling code.
   2. Gate the public parser against the oracle: every reference case must parse
      to the recorded C# E164 output, and every example number must survive an
-     E164 parse/format round trip in its own region and stay valid. Both are
-     oracle anchored, not self referential.
+     E164 parse/format round trip in its own region and stay valid, as it
+     does on the oracle (tools/check_oracle_claims.ps1). Both are oracle
+     anchored, not self referential.
   3. Cover the parsing helpers (extractCountryCode,
      parsePrefixAsIdd, maybeStripNationalPrefixAndCarrierCode) directly,
      including the invariant that the group participation heuristic of
@@ -237,8 +238,9 @@ const
 
     Both are empty on the pinned baseline and are expected to stay that way.
     The tests are anchored on the ORACLE (recorded E164 output of the
-    reference corpus) respectively on an upstream guarantee verified against
-    the oracle (E164 round trip of every example number). }
+    reference corpus) respectively on an upstream guarantee the oracle holds
+    as well (E164 round trip of every example number,
+    tools/check_oracle_claims.ps1). }
   ReferenceCasesWithE164Divergence: array[0..0] of string = (
     ''
   );
@@ -905,8 +907,8 @@ begin
 
   { The reason this matters at run time: FormatByPattern takes format templates
     straight from the caller, and the RFC3966 branch has to rewrite every
-    separator run in them - not just the ASCII ones. Oracle values
-    (libphonenumber-csharp 9.0.38, productive metadata). }
+    separator run in them - not just the ASCII ones. Oracle values on the
+    productive metadata (tools/check_oracle_claims.ps1). }
   SetLength(Formats, 1);
   Formats[0] := MakeUserNumberFormat('(\d{3})(\d{3})(\d{4})',
     '$1' + IdeographicSpace + '$2-$3', [], '', '');
@@ -928,12 +930,17 @@ end;
 { ---------------------------------------------------------------------------
   Extended formatter API
 
-  Every expectation below was produced by the C# NuGet oracle
-  (libphonenumber-csharp 9.0.38, the metadata release of the pinned Java
-  baseline) against the PRODUCTIVE metadata, never copied from
+  The expectations of FormatOutOfCountryCallingNumber,
+  FormatNationalNumberWithCarrierCode and FormatByPattern below are answers
+  of the C# NuGet oracle on the PRODUCTIVE metadata
+  (tools/check_oracle_claims.ps1), never copied from
   PhoneNumberUtilTest.java: that suite runs on
   PhoneNumberMetadataForTesting.xml, whose AR, AU, MX and UZ entries differ
-  from the shipped ones. The test IDEAS are the upstream ones.
+  from the shipped ones. The test IDEAS are the upstream ones. The
+  expectations of IsSingleInternationalPrefix and
+  ChooseFormattingPatternForUserFormats follow from the Java source, those
+  of the uncompilable user patterns from the non throwing contract of the
+  port.
   --------------------------------------------------------------------------- }
 
 procedure TMetadataCoreTests.FormatEngine_SingleInternationalPrefix_MatchesTheUpstreamPattern;
@@ -1627,10 +1634,11 @@ var
   ParseError: TPhoneNumberParseError;
   Divergences: TStringList;
 begin
-  { Upstream guarantee, verified against the C# oracle before this test was
-    written: parsing the E164 form of an example number in its own region and
-    formatting it back as E164 reproduces the input for every example number of
-    the baseline. The parser must therefore neither drop nor add a digit - for
+  { Upstream guarantee, which the C# oracle holds as well
+    (tools/check_oracle_claims.ps1, the same sweep): parsing the E164 form of
+    an example number in its own region and formatting it back as E164
+    reproduces the input for every example number of the baseline, and the
+    number is valid. The parser must therefore neither drop nor add a digit - for
     example the significant leading zero of BJ, BW, BZ, CG, CI, FJ, GA, SM and
     TO numbers, whose calling codes have no national prefix.
 
@@ -2372,8 +2380,9 @@ var
 begin
   { Every run is ten consecutive code points with the values 0..9, and there
     are exactly 370 decimal digits in the BMP. Both facts are read off the
-    oracle runtime (System.Char.IsDigit / GetNumericValue over U+0000..U+FFFF)
-    and are what makes the compact zero table exact. }
+    oracle's NormalizeDigitsOnly over U+0000..U+FFFF
+    (tools/check_oracle_claims.ps1) and are what makes the compact zero table
+    exact. }
   Total := 0;
   for I := 0 to High(ZeroCodePoints) do
     for K := 0 to 9 do
@@ -2455,9 +2464,9 @@ procedure TMetadataCoreTests
 begin
   { A LONE surrogate is a code point of the general category Cs, neither a
     letter nor a number, so UNWANTED_END_CHARS strips it like any other
-    trailing junk. The oracle strips it as well
-    (tools/check_oracle_claims.ps1); the value is not copied from a test
-    suite. The surrogate aware RTL overloads RAISE
+    trailing junk. The oracle answers the three ExtractPossibleNumber calls
+    below the same way (tools/check_oracle_claims.ps1); the values are not
+    copied from a test suite. The surrogate aware RTL overloads RAISE
     on such a code unit, which is what this test pins against: until the
     FreePascal runtime gate's character sweep found it, ExtractPossibleNumber
     threw EArgumentOutOfRangeException here. }
@@ -2498,12 +2507,12 @@ begin
   Assert.IsFalse(IsViablePhoneNumber('+1+1-650-253-0000'),
     'A plus sign in the middle is in no character class of the pattern.');
   { The hash is only reachable through an EXTENSION, and every branch that
-    accepts one needs digits behind the marker. Oracle:
-    Parse('+49 351 8338916#', 'DE') throws NOT_A_NUMBER, because
-    americanStyleExtnWithSuffix caps the digits in front of the hash at six
-    and there are seven. The very similar '650 253 0000#' IS viable for
-    exactly that reason - the oracle parses it to nsn 650253 with the
-    extension '0000'. }
+    accepts one needs digits behind the marker. Oracle
+    (tools/check_oracle_claims.ps1): Parse('+49 351 8338916#', 'DE') throws
+    NOT_A_NUMBER - in the Java source americanStyleExtnWithSuffix caps the
+    digits in front of the hash at six and there are seven. The very similar
+    '650 253 0000#' IS viable for exactly that reason - the oracle parses it
+    in US to nsn 650253 with the extension '0000'. }
   Assert.IsFalse(IsViablePhoneNumber('+49 351 8338916#'));
   Assert.IsTrue(IsViablePhoneNumber('650 253 0000#'));
 

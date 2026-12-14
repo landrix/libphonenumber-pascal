@@ -32,13 +32,36 @@ under the scheme and contains everything since.
   Java-versus-oracle divergences of the matcher and the parser, the formerly
   divergent inner match cases, the other oracle answers quoted in comments
   and release notes, and a few .NET regex class probes - and exits 1 when an
-  answer differs from the recorded one (51 cases on 9.0.45, compared
-  ordinally). `-PackageVersion` runs it against another cached release, which
-  reproduces the history notes. Not covered yet: the hand written test
-  expectations recorded as computed with the oracle. `AGENTS.md` ("Test
+  answer differs from the recorded one (compared ordinally).
+  `-PackageVersion` runs it against another cached release, which reproduces
+  the history notes. `AGENTS.md` ("Test
   Expectations", "Vendor Update Workflow", "Reference Oracle") and
   `tools/README.md` describe it; run it on every refresh, and the refresh
   issue of `tools/check_upstream_release.ps1` lists the step.
+- Every hand written test expectation attributed to the oracle is now
+  re-run on it: `tools/check_oracle_claims.ps1` reads its cases from data
+  files per source in `tools/oracle_claims/` (format:
+  `tools/oracle_claims/README.md`; `-Source` runs matching files) and calls
+  any `PhoneNumberUtil`, `ShortNumberInfo` or `PhoneNumberMatcher` method of
+  the oracle with parsed or hand built numbers, `FindNumbers`, the
+  AsYouTypeFormatter, `TruncateTooLongNumber` and an E164 round trip sweep
+  over all example numbers. The PhoneNumberUtil, MetadataCore,
+  AsYouTypeFormatter, ShortNumberInfo and PhoneNumberMatcher tests are
+  covered - 1017 cases on 9.0.45, 14 of them pinned divergences. The oracle
+  gives the expected value everywhere except the divergences already pinned;
+  no expectation changed. A new hand written expectation quoting the oracle
+  needs a case. The script is strict about its cases: only an exception the
+  oracle code itself throws counts as an answer (a number argument that does
+  not parse, a missing overload or a value that does not convert is a case
+  error and a mismatch), the keys of each case are checked per kind before
+  anything runs, an enum value must be exactly one member name, and a
+  parsed number argument takes no keys besides its text and region. Every
+  value of a hand built number or format is checked for its type (no
+  coercion of `'1e3'`, `''` or `'False'`), `RememberAt` indices must lie
+  inside the input and be distinct, a case file without cases is an error,
+  pattern and text of a `Regex` case use the same `<U+XXXX>` notation, and
+  the script runs under `Set-StrictMode -Version Latest` itself, so an
+  error of the script is a case error whatever the caller set.
 - Three new pinned Java-versus-oracle matcher divergences in
   `tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas` (577 tests, 56 in
   `TPhoneNumberMatcherTests`). Two are `MATCHING_BRACKETS` cases: Java needs a

@@ -3695,7 +3695,8 @@ begin
     zeros are part of NationalNumberDigits, so there is no bad count to pass.
     (The OTHER guard of that method, the cap at ten leading zeros, IS ported
     and is pinned against the oracle in
-    Accessory_NationalSignificantNumberMatchesTheOracle.)
+    Accessory_NationalSignificantNumberMatchesTheOracle, whose oracle answers
+    tools/check_oracle_claims.ps1 reproduces.)
     What is portable is the fallback of a record that carries only the numeric
     field, which cannot hold a leading zero and therefore prints none: }
   Number := Default(TPhoneNumber);

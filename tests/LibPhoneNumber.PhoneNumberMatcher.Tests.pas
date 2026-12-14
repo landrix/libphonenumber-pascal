@@ -9,16 +9,28 @@ unit LibPhoneNumber.PhoneNumberMatcher.Tests;
   java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberMatcherTest.java;
   the expected VALUES do not (that suite runs against
   PhoneNumberMetadataForTesting.xml - see AGENTS.md "Test Expectations").
-  The values below were computed with the NuGet oracle
-  (libphonenumber-csharp 9.0.38, then the metadata release matching the pinned
-  Java baseline); the inner match cases were re-checked with
-  libphonenumber-csharp 9.0.43. The oracle call is
+  The values below are oracle values, reproduced by
+  tools/check_oracle_claims.ps1 on the pinned oracle; the inner match cases
+  were re-checked with libphonenumber-csharp 9.0.43. The oracle call is
 
     [PhoneNumbers.PhoneNumberUtil]::GetInstance().FindNumbers(
       $text, $region, [PhoneNumbers.PhoneNumberUtil+Leniency]::$leniency,
       [long]::MaxValue)
 
   reading PhoneNumberMatch.Start, .RawString and Format(.Number, E164).
+
+  Every expectation of this unit - the FindNumbers results, the parsed and
+  matched extensions, IsLatinLetter / IsInvalidPunctuationSymbol and the
+  example number columns of the mass smoke test - is a case of
+  tools/oracle_claims/PhoneNumberMatcher.Tests.psd1, which
+  tools/check_oracle_claims.ps1 runs on the pinned oracle: the oracle gives
+  the expected value everywhere except the pinned divergences below, whose
+  oracle answers are recorded there. Not oracle values: the iterator protocol
+  of Iterator_HasNextIsIdempotentAndNextAdvances and
+  Iterator_NextRaisesAtTheEnd (HasNext asked twice, the exception from Next
+  after the last match) and Constructor_RejectsNegativeMaxTries follow the
+  Java Iterator contract and the Java constructor; their cases cover only the
+  matches the iteration yields and the oracle's own answer.
 
   THE ORACLE IS ONLY A PARTIAL REFERENCE HERE (important)
   -------------------------------------------------------
@@ -967,6 +979,9 @@ var
   Matcher: TPhoneNumberMatcher;
   First, Second: TPhoneNumberMatch;
 begin
+  { The two matches are the oracle answer (tools/check_oracle_claims.ps1);
+    that HasNext may be asked twice without advancing is the Java Iterator
+    contract, read off the Java source, not an oracle value. }
   Matcher := TPhoneNumberMatcher.Create(
     'My number is 650-253-0000 and my fax is 650-253-0001.', 'US', pnlValid,
     UnlimitedTries);
@@ -993,6 +1008,10 @@ var
   Matcher: TPhoneNumberMatcher;
   Raised: Boolean;
 begin
+  { No match is the oracle answer (tools/check_oracle_claims.ps1); that Next
+    raises after the last match is the Java Iterator contract
+    (NoSuchElementException), read off the Java source, not an oracle
+    value. }
   Matcher := TPhoneNumberMatcher.Create('no numbers here', 'US', pnlValid,
     UnlimitedTries);
   try

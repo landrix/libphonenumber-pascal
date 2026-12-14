@@ -18,18 +18,23 @@ unit LibPhoneNumber.ShortNumberInfo.Tests;
   usable only inside a testing-metadata fixture, which is what
   tests/LibPhoneNumber.UpstreamSuite.ShortNumber.Tests.pas is.
 
-  Every expected value below was therefore recomputed with the NuGet oracle
-  (libphonenumber-csharp 9.0.38, the metadata release matching the pinned Java
-  baseline, see AGENTS.md "Reference Oracle") through
-  [PhoneNumbers.ShortNumberInfo]::GetInstance(), and the oracle answer is
-  recorded next to each group of cases.
+  Every expected value of the ShortNumberInfo tests below is therefore an
+  oracle value (the pinned NuGet oracle, see AGENTS.md "Reference Oracle")
+  from [PhoneNumbers.ShortNumberInfo]::GetInstance(),
+  and the oracle answer is recorded next to each group of cases. Each of them
+  is a case of tools/oracle_claims/ShortNumberInfo.Tests.psd1, which
+  tools/check_oracle_claims.ps1 runs on the pinned oracle; no case differs.
+  The tests of the generated short number metadata at the top check the
+  tables against the generator and the XML, not against the oracle.
 
   Input convention
   ----------------
   LibPhoneNumber.ShortNumberInfo takes the pair
   (country calling code, national significant number) where upstream takes a
-  PhoneNumber, so every case below records the (cc, nsn) the oracle read off
-  its parsed PhoneNumber via GetNationalSignificantNumber.
+  PhoneNumber. The oracle cases build that PhoneNumber from the pair: the
+  digits are the national number, and the leading zeros of the national
+  significant number become ItalianLeadingZero / NumberOfLeadingZeros, which
+  is what GetNationalSignificantNumber reads back.
 }
 
 {$IFDEF FPC}
@@ -540,7 +545,8 @@ begin
     believed to work.
     Oracle: ('+911','US')=False/False, ('911','ZZ')=False/False,
             ('911','XX')=False/False, ('911','')=False/False,
-            ('112','001')=False/False, ('','US') and ('abc','US')=False.
+            ('112','001')=False/False, ('','US') and ('abc','US')
+            False/False.
 
     The lower case spelling ('911','us') is covered by
     RegionArguments_AreCanonicalised. }
@@ -567,7 +573,9 @@ begin
 
     The values are the ORACLE values for the canonical spelling 'US' / 'FR',
     which is the whole point: a non canonical spelling must answer exactly like
-    the canonical one. }
+    the canonical one. The oracle itself answers False for ('911', 'us') in
+    IsEmergencyNumber and ConnectsToEmergencyNumber
+    (tools/check_oracle_claims.ps1). }
   Assert.IsTrue(IsEmergencyNumber('911', 'us'));
   Assert.IsTrue(ConnectsToEmergencyNumber('911', 'us'));
   Assert.IsTrue(IsEmergencyNumber('911', ' US '));
@@ -660,7 +668,9 @@ begin
 
   { A run far beyond anything the parser produces is cut the same way
     (oracle 9.0.44: a hand built number, nationalNumber 12,
-    numberOfLeadingZeros 200 -> isPossibleShortNumber = True). }
+    numberOfLeadingZeros 200 -> isPossibleShortNumber = True). The oracle
+    answers of this test are the same on every release from 9.0.41 to the
+    pinned one (tools/check_oracle_claims.ps1 -PackageVersion). }
   Assert.IsTrue(IsPossibleShortNumber(86, StringOfChar('0', 200) + '12'));
 end;
 
@@ -773,8 +783,9 @@ begin
       '23333': US=STANDARD_RATE, CA=UNKNOWN_COST -> UNKNOWN_COST
       '211'  : US=UNKNOWN_COST, CA=TOLL_FREE     -> UNKNOWN_COST
       '911'  : US=TOLL_FREE, CA=TOLL_FREE        -> UNKNOWN_COST
-               (some other NANPA region answers UNKNOWN_COST)
-      '988'  : TOLL_FREE everywhere              -> TOLL_FREE
+               (SX and TT answer UNKNOWN_COST)
+      '988'  : TOLL_FREE in each of the 25 regions of calling code 1
+                                                 -> TOLL_FREE
     and for a calling code with a single region the merge is a pass through:
       +49 '110' -> TOLL_FREE, +33 '1000' -> PREMIUM_RATE. }
   Assert.AreEqual(CostName(sncPremiumRate), CostName(GetExpectedCost(1, '24280')));
@@ -878,10 +889,12 @@ begin
     the phone metadata: the shortCode example number of every territory must be
     a valid short number in that very territory.
 
-    Oracle result on libphonenumber-csharp 9.0.41: 241 of 241 example numbers
-    answer IsValidShortNumberForRegion = True, and for each one the parsed
-    national significant number equals the example number itself. There is no
-    exception to document. }
+    Oracle result, on libphonenumber-csharp 9.0.41 as on the pinned release
+    (tools/check_oracle_claims.ps1): 241 of 241 example numbers, each parsed
+    in its region, answer IsPossibleShortNumberForRegion = True and
+    IsValidShortNumberForRegion = True, and for each one
+    the parsed national significant number equals the example number itself.
+    There is no exception to document. }
   Checked := 0;
   for I := 0 to ShortMetadataTerritoryCount - 1 do
   begin

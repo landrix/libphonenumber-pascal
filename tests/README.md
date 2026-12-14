@@ -71,7 +71,9 @@ Fixture conventions:
 Where expected values come from: see "Test Expectations" in `AGENTS.md`. In
 short, production tests take the test IDEA from upstream and the VALUE from the
 NuGet oracle or the production XML; only the four `UpstreamSuite` units, which
-run on the testing metadata, copy Java values verbatim.
+run on the testing metadata, copy Java values verbatim. Every hand written
+oracle value is a case of `tools/check_oracle_claims.ps1` (data files per
+test unit in `tools/oracle_claims/`); a new one needs a case there.
 
 Test units:
 
@@ -87,7 +89,8 @@ Test units:
    two oracle anchored parser gates: `ReferenceCases_E164MatchesTheOracle`
    (every reference case parses to the recorded C# E164) and
    `ExampleNumbers_RoundTripThroughTheParser` (every example number survives an
-   E164 round trip in its own region and stays valid). Their divergence
+   E164 round trip in its own region and stays valid, as it does on the
+   oracle - reproduced by `tools/check_oracle_claims.ps1`). Their divergence
    inventories are empty; keep them empty.
 4. `LibPhoneNumber.AsYouTypeFormatter.Tests.pas` - the AsYouTypeFormatter,
    `FormatNumberForMobileDialing` and `FormatOutOfCountryKeepingAlphaChars`,
@@ -99,7 +102,9 @@ Test units:
    there is no `ShortNumberMetadataForTesting.xml` upstream, so that suite reads
    the production short number data, but through a PhoneNumberUtil built on the
    TEST phone metadata, so `getRegionCodesForCountryCode` answers differently
-   there.
+   there. The `ShortNumberInfo` expectations are oracle values, each reproduced
+   by `tools/check_oracle_claims.ps1`
+   (`tools/oracle_claims/ShortNumberInfo.Tests.psd1`).
 6. `LibPhoneNumber.PhoneNumberMatcher.Tests.pas` - `FindNumbers` and the four
    leniency levels; its mass gate builds "Call me at <international> or
    <national>." from the FIXED_LINE example number of a fixed set of regions. READ ITS
@@ -113,7 +118,12 @@ Test units:
    directly in front of an opening one or at the end of the candidate, a
    decimal digit outside the BMP inside the candidate) are pinned as
    Java-versus-oracle divergences; `tools/check_oracle_claims.ps1` reproduces
-   the oracle answers.
+   the oracle answers, and with them every other oracle value of the unit
+   (`tools/oracle_claims/PhoneNumberMatcher.Tests.psd1`). Not oracle values:
+   the iterator protocol (`HasNext` asked twice, the exception from `Next`
+   after the last match) and the rejection of a negative `maxTries` follow
+   the Java Iterator contract and the Java constructor; their cases cover
+   only the matches the iteration yields and the oracle's own answer.
 7. The four ported upstream suites - `LibPhoneNumber.UpstreamSuite.Tests.pas`
    (`PhoneNumberUtilTest`), `.ShortNumber.Tests.pas` (`ShortNumberInfoTest`),
    `.Matcher.Tests.pas` (`PhoneNumberMatcherTest`) and

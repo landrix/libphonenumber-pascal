@@ -22,7 +22,7 @@ nowhere else. `README.md`, `docs/ARCHITECTURE.md`, `tools/README.md` and
 many there are; a number repeated in one of them is a bug in that file. Update
 this block, with its date, in the same change that moves a number.
 
-As of 2026-12-14 (oracle claims: the statements about the oracle's behaviour in comments, docs and release notes are reproduced by the new `tools/check_oracle_claims.ps1` (51 cases) or removed - the hand written test expectations recorded as oracle answers are not re-run yet; the matcher differences read off the C# source without an observable effect are gone, three new pinned matcher divergence tests (two MATCHING_BRACKETS cases, a decimal digit outside the BMP inside the candidate), 577 tests, three more matcher texts in the FreePascal runtime gate; before that, the same day, metadata refresh to upstream 9.0.45: CR gains a short number smsServices description with an example number (short number examples 961) and IE merges two national formats (758 national formats); the upstream matcher changes of 9.0.45 are ported - the country code guard of `allNumberGroupsRemainGrouped` and the in place time stamp suffix check - with three new upstream tests, 574 tests; before that, 2026-11-29, metadata refresh to upstream 9.0.44: the GY voip description and its example number and the CR short number smsServices description and its example number are gone, so the example number corpus is 1140, the short number examples 960, and every count derived from them moved; the upstream code changes of 9.0.44 are ported - the leading zero cap of `ShortNumberInfo` and two new upstream tests, 571 tests; before that, 2026-11-09, README quick start check: `tools/check_readme_quickstart.ps1`, run by `tools/run_samples.ps1`, keeps the README block equal to `samples/QuickStart.dpr`; before that, the same day, matcher documentation follows the oracle 9.0.43, which answers the formerly divergent inner match cases like Java, and a newly found TIME_STAMPS divergence pinned in one new matcher test; before that, the same day, metadata refresh to upstream 9.0.43: the BJ uan and voip descriptions and their two example numbers are gone, so the example number corpus is 1141 and every count derived from it moved; before that, 2026-10-28, the 9.0.42 refresh: the BW voip description and its example number are gone, corpus 1143; before that, 2026-10-19, user documentation: the user guide `docs/GUIDE.md`, the sample programs with golden outputs checked by `tools/run_samples.ps1` on Delphi and every FreePascal toolchain - a step of the workflow, the quick check and the CI FreePascal job -, the README restructured for users; before that: the facade takes a parsed `TPhoneNumber` for every validation, typing and region method upstream offers on a `PhoneNumber`, four tests more; the parse driver steps `maybeStripInternationalPrefixAndNormalize` and `maybeExtractCountryCode` are public, their two upstream tests are ported, and an empty international prefix is a zero length IDD match as upstream - CO of the testing metadata parses differently, production does not; the regex layer validates every pattern unwrapped as well; the workflow and the quick check run the FreePascal runtime gate and test suite on WSL FreePascal 3.2.4 AND 3.2.2 by default):
+As of 2026-12-14 (oracle claims, complete: every hand written test expectation attributed to the oracle - those of the PhoneNumberUtil, MetadataCore and AsYouTypeFormatter tests now as well - is a case of `tools/check_oracle_claims.ps1`, 1017 cases in 9 files of `tools/oracle_claims/`, 14 of them pinned divergences, 0 mismatches on 9.0.45, every case validated per kind and only an exception of the oracle code itself counted as an answer; two new case kinds, `ExampleE164RoundTripSweep` and `TruncateTooLongNumber`; before that, the same day, oracle claims: the statements about the oracle's behaviour in comments, docs and release notes are reproduced by the new `tools/check_oracle_claims.ps1` (419 cases, data in `tools/oracle_claims/`, one file per source) or removed - every hand written expectation of the matcher and ShortNumberInfo tests is such a case; the matcher differences read off the C# source without an observable effect are gone, three new pinned matcher divergence tests (two MATCHING_BRACKETS cases, a decimal digit outside the BMP inside the candidate), 577 tests, three more matcher texts in the FreePascal runtime gate; before that, the same day, metadata refresh to upstream 9.0.45: CR gains a short number smsServices description with an example number (short number examples 961) and IE merges two national formats (758 national formats); the upstream matcher changes of 9.0.45 are ported - the country code guard of `allNumberGroupsRemainGrouped` and the in place time stamp suffix check - with three new upstream tests, 574 tests; before that, 2026-11-29, metadata refresh to upstream 9.0.44: the GY voip description and its example number and the CR short number smsServices description and its example number are gone, so the example number corpus is 1140, the short number examples 960, and every count derived from them moved; the upstream code changes of 9.0.44 are ported - the leading zero cap of `ShortNumberInfo` and two new upstream tests, 571 tests; before that, 2026-11-09, README quick start check: `tools/check_readme_quickstart.ps1`, run by `tools/run_samples.ps1`, keeps the README block equal to `samples/QuickStart.dpr`; before that, the same day, matcher documentation follows the oracle 9.0.43, which answers the formerly divergent inner match cases like Java, and a newly found TIME_STAMPS divergence pinned in one new matcher test; before that, the same day, metadata refresh to upstream 9.0.43: the BJ uan and voip descriptions and their two example numbers are gone, so the example number corpus is 1141 and every count derived from it moved; before that, 2026-10-28, the 9.0.42 refresh: the BW voip description and its example number are gone, corpus 1143; before that, 2026-10-19, user documentation: the user guide `docs/GUIDE.md`, the sample programs with golden outputs checked by `tools/run_samples.ps1` on Delphi and every FreePascal toolchain - a step of the workflow, the quick check and the CI FreePascal job -, the README restructured for users; before that: the facade takes a parsed `TPhoneNumber` for every validation, typing and region method upstream offers on a `PhoneNumber`, four tests more; the parse driver steps `maybeStripInternationalPrefixAndNormalize` and `maybeExtractCountryCode` are public, their two upstream tests are ported, and an empty international prefix is a zero length IDD match as upstream - CO of the testing metadata parses differently, production does not; the regex layer validates every pattern unwrapped as well; the workflow and the quick check run the FreePascal runtime gate and test suite on WSL FreePascal 3.2.4 AND 3.2.2 by default):
 
 | item | value |
 | --- | --- |
@@ -150,9 +150,12 @@ A statement about how the oracle behaves - a recorded oracle answer of a
 pinned divergence, a "the oracle has no such method" - must be reproducible:
 generated expectations and the mass differential are oracle runs of their
 own, everything else goes into `tools/check_oracle_claims.ps1` (input plus
-recorded oracle answer). What cannot be reproduced there is not stated.
-Open: the hand written test expectations that their units record as
-computed with the oracle are not re-run by any script yet.
+recorded oracle answer, as a case in the data file of its source in
+`tools/oracle_claims/`; format in `tools/oracle_claims/README.md`). What
+cannot be reproduced there is not stated. A hand written expectation that a
+test records as computed with the oracle is such a statement too: every one
+in the test units is a case. A new hand written expectation that quotes an
+oracle answer needs a case in `tools/oracle_claims/` in the same change.
 
 ## Metadata Source Switching
 
@@ -218,9 +221,10 @@ clones are never fast-forwarded to a branch. To refresh upstream:
    `tests/data/aytf_reference_cases.json` (`tools/generate_aytf_cases.ps1`) is
    a separate, conscious step. Then run
    `pwsh -NoProfile -File tools/check_oracle_claims.ps1`: it fails when the new
-   oracle answers a pinned input differently (a divergence fixed or changed);
-   update the test comment, the docs naming it and the recorded answer in the
-   script together.
+   oracle answers a recorded input differently (a divergence fixed or
+   changed, or a hand written expectation that no longer holds); update the
+   test, its comment, the docs naming it and the recorded answer in
+   `tools/oracle_claims/` together.
 4. Review the diffs, update the manifest above and write the changes into
    the `## Unreleased` section of `CHANGELOG.md`, commit.
    A metadata refresh is released as `X.Y.Z.0`, X.Y.Z being the new upstream
@@ -347,13 +351,17 @@ built.
    `pwsh` session can hit the `Add-Type` "already loaded" error; use a fresh
    session or the workflow. A stale `pwsh` can keep the cached `PhoneNumbers.dll`
    locked and block `-RefreshOracle`.
-7. `tools/check_oracle_claims.ps1` reproduces, on the pinned package, the
-   pinned Java-versus-oracle divergences and the other oracle and .NET
-   answers quoted in comments, docs and release notes, and exits 1 when one
-   differs; `-PackageVersion` runs it against another cached version
-   (`-NoRestore`, like `generate_aytf_cases.ps1`), which reproduces the
-   history notes. It does not re-run the hand written test expectations
-   recorded as oracle answers; that is open.
+7. `tools/check_oracle_claims.ps1` reproduces, on the pinned package, every
+   hand written test expectation recorded as an oracle answer, the pinned
+   Java-versus-oracle divergences and the other oracle and .NET answers
+   quoted in comments, docs and release notes, and exits 1 when one differs;
+   `-PackageVersion` runs it against another cached version (`-NoRestore`,
+   like `generate_aytf_cases.ps1`), which reproduces the history notes. Its
+   cases are data, one `*.psd1` file per source (a large source split over
+   several with the same `Source`) in `tools/oracle_claims/` (format:
+   `tools/oracle_claims/README.md`; `-Source` runs the matching files). A
+   new hand written expectation that quotes an oracle answer needs a case
+   there.
 
 ## Repository Conventions
 
@@ -375,7 +383,7 @@ built.
 7. `tests/LibPhoneNumber.*.Tests.pas`; the four `tests/LibPhoneNumber.UpstreamSuite.*.Tests.pas` are the ONLY place for Java expected values
 7a. `tests/LibPhoneNumberTests.dpr` (+ `.dproj`), the test program of both compilers, and its test layer `tests/framework/LibPhoneNumber.TestFramework.pas` (fixtures, `Assert`, published method discovery), `LibPhoneNumber.TestRunner.pas` (command line, console report, JUnit) and `LibPhoneNumber.TestJson.pas` (JSON reader, test data lookup)
 8. `tests/data/reference_cases_java_csharp.json`, `tests/data/aytf_reference_cases.json` (generated by `tools/generate_aytf_cases.ps1`), `tests/data/mass_differential_findings.json`
-9. `tools/generate_metadata.ps1`, `tools/oracle_helpers.ps1`, `tools/check_oracle_claims.ps1`
+9. `tools/generate_metadata.ps1`, `tools/oracle_helpers.ps1`, `tools/check_oracle_claims.ps1` + `tools/oracle_claims/*.psd1` (every oracle answer the repository states; a new hand written expectation quoting the oracle gets a case there)
 10. `tools/run_update_workflow.ps1`, `tools/run_pr_quick_check.ps1`, `tools/run_delphi_tests.ps1`, `tools/run_fpc_tests.ps1`
 11. `tools/check_fpc_compile.ps1`, `tools/run_fpc_runtime_check.ps1` + `tools/fpcruntime/PhoneNumbersFpcRuntime.dpr`, `tools/fpc_toolchains.ps1` (the FreePascal toolchain helpers both FreePascal scripts dot-source)
 11a. `.github/workflows/quick-check.yml` (the Windows quick check job and the Ubuntu FreePascal job)

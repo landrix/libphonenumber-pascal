@@ -23,9 +23,12 @@ unit LibPhoneNumber.AsYouTypeFormatter.Tests;
   "+1 650-253-2222"; copying the Java expectation would have produced a test
   that is wrong about the library it tests.
 
-  The hand written tests at the end cover the pieces that have no oracle
-  counterpart: the ported character scanners, and the one deliberate deviation
-  of this port (ASCII digits only).
+  The hand written tests at the end cover the ported character scanners and
+  helpers and the behaviour of the class itself. Most of them are derived from
+  the Java source; the few expectations they record as oracle answers (the
+  non ASCII digit sequences, the parse refusal of "1AEXT234") are reproduced
+  by tools/check_oracle_claims.ps1, cases in
+  tools/oracle_claims/AsYouTypeFormatter.Tests.psd1.
 }
 
 {$IFDEF FPC}
@@ -849,13 +852,16 @@ begin
   { Regression guard for the isViablePhoneNumber part of maybeStripExtension.
 
     The number record is built by hand ON PURPOSE and not parsed. "1AEXT234"
-    is exactly the shape upstream refuses at parse time - verified against the
-    oracle, where ParseAndKeepRawInput("1AEXT234", "US") raises "The string
-    supplied did not seem to be a phone number" - so no oracle expectation for
-    this string can exist. What can be pinned is the behaviour of the METHOD,
-    and there upstream is unambiguous: the extension is stripped only when the
-    part in front of it is a viable phone number. "1A" is not, so nothing is
-    stripped.
+    is exactly the shape upstream refuses at parse time - the oracle's
+    ParseAndKeepRawInput("1AEXT234", "US") throws a NumberParseException of
+    type NOT_A_NUMBER - so no parsed number can carry this raw input. What can
+    be pinned is the behaviour of the METHOD, and there upstream is
+    unambiguous: the extension is stripped only when the part in front of it
+    is a viable phone number. "1A" is not, so nothing is stripped. The oracle
+    agrees on the same hand built number (country code 1, national number
+    8003569377, raw input "1AEXT234"): FormatOutOfCountryKeepingAlphaChars
+    from GB gives "00 1 1AEXT234". Both oracle answers are reproduced by
+    tools/check_oracle_claims.ps1.
 
     The parse gate IS upstream's isViablePhoneNumber, so
     "1AEXT234" can no longer arrive here through Parse - the record is built by
@@ -933,13 +939,14 @@ begin
     Character.isDigit like upstream and normalizeAndAccrueDigitsAndPlusSign
     converts the character to ASCII before it is accrued.
 
-    Both expectations are read off the NuGet oracle
-    (libphonenumber-csharp 9.0.38) rather than off AsYouTypeFormatterTest.java,
-    which runs against the testing metadata. Note what the oracle shows for the
-    first two characters: while fewer than three characters have been accrued
-    the formatter returns accruedInput, i.e. the RAW characters, so a non ASCII
-    digit is still visible there; the normalised form only appears once
-    formatting starts. }
+    Every output asserted below is the answer of the NuGet oracle on the
+    shipped metadata, not a value of AsYouTypeFormatterTest.java (which runs
+    against the testing metadata); tools/check_oracle_claims.ps1 reproduces
+    all three sequences. Java's inputDigitWithOptionToRememberPosition
+    answers the same: while fewer than three digits have been accrued it
+    returns accruedInput, i.e. the RAW characters, so a non ASCII digit is
+    still visible there; the normalised form only appears once formatting
+    starts. }
   Formatter := TAsYouTypeFormatter.Create('US');
   try
     Formatter.InputDigit('6');
@@ -951,8 +958,8 @@ begin
     Formatter.Free;
   end;
 
-  { Oracle, full width 6502530000 typed into a US formatter: the first two
-    outputs are the raw full width characters, the third is already '650'. }
+  { Oracle, full width 6502 typed into a US formatter: the first two outputs
+    are the raw full width characters, the third is already '650'. }
   Formatter := TAsYouTypeFormatter.Create('US');
   try
     Assert.AreEqual(string(WideChar($FF16)),

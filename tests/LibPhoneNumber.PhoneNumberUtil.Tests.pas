@@ -304,7 +304,10 @@ type
     { Accessory API. Every expected value below was read off the NuGet oracle
       libphonenumber-csharp 9.0.41 against the PRODUCTION metadata (the probe
       parses "+<cc><nsn>" in region ZZ, which is what these tests do as
-      well); the one Java only method is checked by its contract. }
+      well); the one Java only method is checked by its contract. Each of
+      them is a case of tools/oracle_claims/PhoneNumberUtil.Tests.Accessory.psd1,
+      which tools/check_oracle_claims.ps1 runs on the pinned oracle; the
+      answers are the same on every release from 9.0.41 to the pinned one. }
     procedure Accessory_ExampleNumbersMatchTheOracle;
 
     procedure Accessory_InvalidExampleNumberKeepsItsContract;
@@ -324,8 +327,9 @@ type
     { The record taking overloads of the validation, typing and region
       methods (upstream: the PhoneNumberUtil methods that take a
       PhoneNumber). Expected values were read off the NuGet oracle
-      libphonenumber-csharp 9.0.41 against the PRODUCTION metadata; every
-      case additionally checks equality with the unit level function of
+      libphonenumber-csharp 9.0.41 against the PRODUCTION metadata (cases of
+      tools/oracle_claims/PhoneNumberUtil.Tests.Accessory.psd1, unchanged up
+      to the pinned oracle); every case additionally checks equality with the unit level function of
       LibPhoneNumber.MetadataCore / MetadataFormat for the same pair. }
     procedure RecordOverloads_MatchTheOracle;
 
@@ -474,8 +478,9 @@ begin
       ShouldParse := CaseObj.GetBoolean('shouldParse');
       ShouldBeValid := CaseObj.GetBoolean('shouldBeValid');
       ExpectedRegion := CaseObj.GetString('expectedRegion');
-      // expectedNationalNumber is the national SIGNIFICANT number exactly as
-      // Java/C# report it, so it is compared as a digit string first. The
+      // expectedNationalNumber is the national SIGNIFICANT number (upstream
+      // getNationalSignificantNumber, leading zeros included), so it is
+      // compared as a digit string first. The
       // numeric comparison alone would silently accept a lost leading zero.
       ExpectedNationalNumberDigits := CaseObj.GetString('expectedNationalNumber');
       ExpectedNationalNumber := StrToUInt64Def(ExpectedNationalNumberDigits, 0);
@@ -1421,9 +1426,9 @@ var
   ParseError: TPhoneNumberParseError;
 begin
   { Of the three markers 'extension:', German 'Durchwahl' and 'dw:' only the
-    first exists in upstream EXTN_PATTERNS_FOR_PARSING. Every expectation below comes from the NuGet oracle
-    (libphonenumber-csharp 9.0.38, productive metadata), never from
-    PhoneNumberUtilTest.java. }
+    first exists in upstream EXTN_PATTERNS_FOR_PARSING. Every expectation below is an oracle value
+    (productive metadata), never from PhoneNumberUtilTest.java;
+    tools/check_oracle_claims.ps1 reproduces them on the pinned oracle. }
 
   { KEPT: 'extension:' is the explicit label branch. Oracle:
     Parse('+49 151 1234567 extension: 42', 'DE') -> nsn 1511234567, ext '42'. }
@@ -1689,10 +1694,10 @@ begin
     extension branch that starts with '#' needs at least one digit after it.
     The string is therefore not a viable phone number at all.
 
-    Oracle (libphonenumber-csharp 9.0.38): Parse('+49 351 8338916#', 'DE')
+    Oracle: Parse('+49 351 8338916#', 'DE')
     throws NOT_A_NUMBER, while Parse('+49 351 8338916', 'DE') and
     Parse('+49 351 8338916#12', 'DE') both succeed - the latter with
-    nsn 3518338916 and extension '12'. }
+    nsn 3518338916 and extension '12' (tools/check_oracle_claims.ps1). }
   Assert.IsFalse(TPhoneNumberUtil.Parse('+49 351 8338916#', 'DE', Parsed, ParseError));
   Assert.AreEqual(Ord(pnpeNotANumber), Ord(ParseError));
 
@@ -1734,7 +1739,8 @@ begin
 
   // An N11 CENTRAL OFFICE code (+1 202 411 0123) is valid: the upstream
   // metadata places no restriction on the second block, and Java/C# report
-  // the number as a valid FIXED_LINE_OR_MOBILE.
+  // the number as a valid FIXED_LINE_OR_MOBILE (the C# answer:
+  // tools/check_oracle_claims.ps1).
   Assert.IsTrue(TPhoneNumberUtil.IsPossibleNumber('+1 202 411 0123', 'US'));
   Assert.IsTrue(TPhoneNumberUtil.IsValidNumber('+1 202 411 0123', 'US'));
 end;
@@ -1758,7 +1764,7 @@ var
   ParseError: TPhoneNumberParseError;
 begin
   // The bound is upstream MAX_LENGTH_FOR_NSN = 17. Java and C# report TOO_LONG from 18 digits on
-  // (the C# answers to the 17 and 18 digit inputs below: tools/check_oracle_claims.ps1).
+  // (the C# answers to the 17, 18 and 19 digit inputs below: tools/check_oracle_claims.ps1).
   Assert.IsTrue(TPhoneNumberUtil.Parse('+49 12345678901234567', 'DE', Parsed, ParseError),
     '17 national digits are still accepted.');
   Assert.AreEqual('12345678901234567', Parsed.NationalNumberDigits);
@@ -1779,7 +1785,8 @@ begin
   // Trunk zero regression test. Benin (229), Congo (242) and Cote
   // d'Ivoire (225) carry no nationalPrefix / nationalPrefixForParsing in
   // PhoneNumberMetadata.xml, so the leading zero belongs to the national
-  // significant number. Expected values are the Java/C# oracle output.
+  // significant number. Expected values are the Java/C# oracle output
+  // (the C# answers: tools/check_oracle_claims.ps1).
   Assert.IsTrue(TPhoneNumberUtil.Parse('+2290195123456', 'BJ', Parsed, ParseError));
   Assert.AreEqual(Ord(pnpeNone), Ord(ParseError));
   Assert.AreEqual(229, Parsed.CountryCode);
@@ -1940,7 +1947,9 @@ begin
   // a seven digit local number is expanded to the full national number - but
   // only when no calling code was extracted. With an explicit +1 the strip
   // runs against US metadata (nationalPrefixForParsing '1'), which leaves the
-  // number alone. Both expectations are the Java/C# oracle output.
+  // number alone. Every expectation of this test (the GG pair below
+  // included) is the Java/C# oracle output; tools/check_oracle_claims.ps1
+  // reproduces the C# answers.
   Assert.IsTrue(TPhoneNumberUtil.Parse('+1 2345678', 'BB', Parsed, ParseError));
   Assert.AreEqual(Ord(pnpeNone), Ord(ParseError));
   Assert.AreEqual('2345678', Parsed.NationalNumberDigits,
@@ -1972,7 +1981,8 @@ begin
   // Length guard of upstream parseHelper: the tentative strip of the NANP
   // trunk prefix '1' would leave nine digits, which is TOO_SHORT for the US
   // numbering plan, so the strip is discarded and the number stays as dialled.
-  // Java/C# report the national number 1234567890 here.
+  // Java/C# report the national number 1234567890 here (the C# answers to
+  // the parse, possible and valid checks: tools/check_oracle_claims.ps1).
   Assert.IsTrue(TPhoneNumberUtil.Parse('+1 1234567890', 'US', Parsed, ParseError));
   Assert.AreEqual(Ord(pnpeNone), Ord(ParseError));
   Assert.AreEqual('1234567890', Parsed.NationalNumberDigits);
@@ -1999,13 +2009,18 @@ end;
 { ---------------------------------------------------------------------------
   Extended formatter API
 
-  Every expectation below comes from the C# NuGet oracle
-  (libphonenumber-csharp 9.0.38, the metadata release of the pinned Java
-  baseline) run against the PRODUCTIVE metadata, or from the oracle values
-  already recorded in tests/data/reference_cases_java_csharp.json. Nothing is
-  copied from PhoneNumberUtilTest.java: that suite runs on
+  Every expectation below is a C# NuGet oracle value on the PRODUCTIVE
+  metadata, or one of the oracle values already recorded in
+  tests/data/reference_cases_java_csharp.json. Nothing is copied from
+  PhoneNumberUtilTest.java: that suite runs on
   PhoneNumberMetadataForTesting.xml, whose AR, AU, MX and UZ entries differ
   from the shipped ones. The test IDEAS are the upstream ones.
+  tools/check_oracle_claims.ps1 reproduces every hand written oracle value of
+  this section on the pinned oracle. Not oracle values: the region spelling
+  of FormatOutOfCountryCallingNumber_NormalizesTheRegionArgument, the
+  pnfInternationalLegacy output of FormatByPattern and the empty string of
+  the port's own Format() for a number without a calling code - port rules
+  without an upstream counterpart.
   --------------------------------------------------------------------------- }
 
 function TPhoneNumberUtilTests.ParsedNumber(const AInput,
@@ -2347,10 +2362,11 @@ end;
   The corpus records the oracle E164/INTERNATIONAL/NATIONAL/RFC3966 strings of
   247 numbers but no out of country or original format values, so the three
   gates below check that the new entry points COMPOSE those recorded oracle
-  strings exactly the way upstream does. The composition rules were verified
-  against the oracle itself: running formatOutOfCountryCallingNumber,
-  formatNationalNumberWithCarrierCode and formatInOriginalFormat over all 247
-  cases in libphonenumber-csharp 9.0.38 reproduces them with zero mismatches.
+  strings exactly the way upstream does. The composition rules are read off
+  the Java source (formatOutOfCountryCallingNumber,
+  formatNationalNumberWithCarrierCode, formatInOriginalFormat); the strings
+  those three methods produce are compared with the oracle only for the hand
+  written cases of the tests above (tools/check_oracle_claims.ps1).
   --------------------------------------------------------------------------- }
 
 procedure TPhoneNumberUtilTests.ReferenceCases_CarrierCodeFreeNationalFormatMatchesTheOracle;
@@ -2580,10 +2596,17 @@ end;
 { ------------------------------------------------------------------
   Entry path of parseHelper and isNumberMatch.
 
-  Every expected value below was computed with the NuGet reference oracle
-  (libphonenumber-csharp 9.0.38 against the productive metadata), never copied
-  out of PhoneNumberUtilTest.java - see "Test Expectations" in AGENTS.md. The
-  test IDEAS do come from upstream.
+  Every expected value below is a NuGet reference oracle value (productive
+  metadata), never copied out of PhoneNumberUtilTest.java - see "Test
+  Expectations" in AGENTS.md. The test IDEAS do come from upstream. tools/check_oracle_claims.ps1 reproduces
+  them on the pinned oracle. Two kinds of exceptions: the hand built records
+  of IsNumberMatch_CompareTwoNumbers and IsNumberMatch_CanonicalisesItsOperands
+  are no oracle values, they follow the Java source and the port's record
+  layout; and the two documented divergences,
+  Parse_SupplementaryCharactersFollowJavaNotTheOracle and
+  Parse_ExtensionLabelsUseTheJavaCaseFoldingClosure, expect the JAVA value where the oracle answers
+  differently - the oracle answer is recorded next to each case and
+  reproduced by the same script.
   ------------------------------------------------------------------ }
 
 function TPhoneNumberUtilTests.CodePoints(
@@ -3002,7 +3025,8 @@ begin
     plus run and runs the whole method again, which gives the international
     prefix of the DEFAULT region its chance.
 
-    All expectations from the NuGet oracle (libphonenumber-csharp 9.0.38). }
+    All expectations are oracle values, reproduced by
+    tools/check_oracle_claims.ps1. }
 
   { The case from the review: a leading plus in front of the NANPA IDD 011,
     dialled in the US. Oracle: cc 64, nsn 33316005, E164 +6433316005, and
@@ -3133,9 +3157,9 @@ begin
     folds onto 's', and U+0131 LATIN SMALL LETTER DOTLESS I and U+0130 LATIN
     CAPITAL LETTER I WITH DOT ABOVE fold onto 'i'.
 
-    The oracle throws NOT_A_NUMBER for every input below
+    The oracle throws NOT_A_NUMBER for each of the three spellings below
     (tools/check_oracle_claims.ps1). Java accepts them, and so does this
-    port. }
+    port. The ordinary spelling at the end parses on the oracle as well. }
   Assert.IsTrue(TPhoneNumberUtil.Parse(
     '+1 650 253 0000 exten' + CodePoints([$017F]) + 'ion 12', 'ZZ',
     Parsed, ParseError), 'long s in "extension"');
@@ -3207,7 +3231,8 @@ begin
 end;
 
 { ---------------------------------------------------------------------------
-  Accessory API (production metadata, values from the NuGet oracle 9.0.41)
+  Accessory API (production metadata, values from the NuGet oracle 9.0.41,
+  reproduced by tools/check_oracle_claims.ps1)
   --------------------------------------------------------------------------- }
 
 procedure TPhoneNumberUtilTests.Accessory_ExampleNumbersMatchTheOracle;
@@ -3761,7 +3786,10 @@ begin
   Assert.IsTrue(TPhoneNumberUtil.IsPossibleNumber('030 123456', 'de'));
   Assert.IsFalse(TPhoneNumberUtil.IsValidNumber('+49 30 12', 'ZZ'));
   Assert.IsTrue(TPhoneNumberUtil.IsPossibleNumber('+49 30 12', 'ZZ'));
-  { A string that does not parse is neither valid nor possible. }
+  { A string that does not parse is neither valid nor possible. Oracle:
+    Parse("abc", "DE") throws NOT_A_NUMBER, Parse("030 123456", "ZZ") throws
+    INVALID_COUNTRY_CODE, IsPossibleNumber("abc", "DE") = False (the oracle
+    has no IsValidNumber(string, string)). }
   Assert.IsFalse(TPhoneNumberUtil.IsValidNumber('abc', 'DE'));
   Assert.IsFalse(TPhoneNumberUtil.IsPossibleNumber('abc', 'DE'));
   Assert.IsFalse(TPhoneNumberUtil.IsValidNumber('030 123456', 'ZZ'));
