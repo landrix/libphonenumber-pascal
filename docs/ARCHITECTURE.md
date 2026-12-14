@@ -182,7 +182,7 @@ region)` parse first and answer `False` for an input that does not parse.
 `tools/generate_metadata.ps1` is a literal port of upstream
 `BuildMetadataFromXml.java`, including its size optimisations (possible-length
 and intl-format compression) and exactly the whitespace normalisation upstream
-applies. It reads four upstream XMLs and writes the following units (counts
+applies. It reads the upstream XMLs below and writes the following units (counts
 and sizes are in the AGENTS.md manifest):
 
 | input | units | consumer |
@@ -207,7 +207,7 @@ Properties:
   `#$XXXX` escapes. Files are only rewritten when their content changes.
 - **Provenance labels**: `metadata-v1`, `testing-metadata-v1`,
   `short-metadata-v1`, `alternate-formats-v1`. `tools/show_metadata_info.ps1`
-  prints label, source file and commit of all four data sets.
+  prints label, source file and commit of every data set.
 - **Regex dialect gate.** Every value upstream passes through `validateRE` is
   compiled with .NET regex as a PCRE proxy, and the upstream `|)` check is
   applied; a failure aborts the run.
@@ -421,7 +421,7 @@ counterpart into a production test. Those suites run against
 them). Take the test IDEA from upstream and recompute the value with the oracle
 or read it off the production XML, and record in the test where it came from.
 
-The one exception: the four ported upstream suites
+The one exception: the ported upstream suites
 (`tests/LibPhoneNumber.UpstreamSuite.*.Tests.pas`) switch the metadata to the
 generated TEST tables in `Setup` (`UseTestingMetadata`) and back in `TearDown`
 (`RestoreProductionMetadata`). They read the same data the Java suite reads, so

@@ -70,7 +70,7 @@ Fixture conventions:
 
 Where expected values come from: see "Test Expectations" in `AGENTS.md`. In
 short, production tests take the test IDEA from upstream and the VALUE from the
-NuGet oracle or the production XML; only the four `UpstreamSuite` units, which
+NuGet oracle or the production XML; only the `UpstreamSuite` units, which
 run on the testing metadata, copy Java values verbatim. Every hand written
 oracle value is a case of `tools/check_oracle_claims.ps1` (data files per
 test unit in `tools/oracle_claims/`); a new one needs a case there.
@@ -124,7 +124,7 @@ Test units:
    after the last match) and the rejection of a negative `maxTries` follow
    the Java Iterator contract and the Java constructor; their cases cover
    only the matches the iteration yields and the oracle's own answer.
-7. The four ported upstream suites - `LibPhoneNumber.UpstreamSuite.Tests.pas`
+7. The ported upstream suites - `LibPhoneNumber.UpstreamSuite.Tests.pas`
    (`PhoneNumberUtilTest`), `.ShortNumber.Tests.pas` (`ShortNumberInfoTest`),
    `.Matcher.Tests.pas` (`PhoneNumberMatcherTest`) and
    `.AsYouTypeFormatter.Tests.pas` (`AsYouTypeFormatterTest`). Their `Setup`
