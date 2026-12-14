@@ -22,8 +22,8 @@ program PhoneNumbersDifferential;
   answers are the shipped ones.
 
   Deliberately NOT linked: LibPhoneNumber.TestingMetadata. The differential
-  runs against the PRODUCTION metadata, which is the only data set the C#
-  oracle has.
+  runs against the PRODUCTION metadata, which is the data set the oracle is
+  used with.
 }
 
 {$APPTYPE CONSOLE}
@@ -60,8 +60,10 @@ const
     'noInternationalDialling'
   );
 
-  { TMetadataNumberType in upstream declaration order; identical to the C#
-    PhoneNumberType enum, which is what makes the answers comparable. }
+  { TMetadataNumberType in upstream declaration order; the names of the C#
+    PhoneNumberType enum in value order are the same
+    (tools/check_oracle_claims.ps1), which is what makes the answers
+    comparable. }
   NumberTypeNames: array[TMetadataNumberType] of string = (
     'FIXED_LINE',
     'MOBILE',

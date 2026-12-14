@@ -12,8 +12,8 @@ world answers can change with a metadata refresh; which upstream release a
 version of this library carries is in [`vendor/versions.md`](../vendor/versions.md)
 and in the release notes.
 
-If you know the Java or C# library, start with
-[Coming from Java or C#](#16-coming-from-java-or-c).
+If you know the Java library, start with
+[Coming from Java](#16-coming-from-java).
 
 Contents:
 
@@ -32,7 +32,7 @@ Contents:
 13. [Comparing numbers](#13-comparing-numbers)
 14. [Strings and Unicode on both compilers](#14-strings-and-unicode-on-both-compilers)
 15. [Thread safety and performance](#15-thread-safety-and-performance)
-16. [Coming from Java or C#](#16-coming-from-java-or-c)
+16. [Coming from Java](#16-coming-from-java)
 17. [Differences from upstream and what is not ported](#17-differences-from-upstream-and-what-is-not-ported)
 18. [FAQ and pitfalls](#18-faq-and-pitfalls)
 19. [Metadata version and updates](#19-metadata-version-and-updates)
@@ -824,7 +824,7 @@ The details, and the rules the units follow internally, are in
 - The metadata is compiled into the executable, which makes it noticeably
   larger than the code alone.
 
-## 16. Coming from Java or C#
+## 16. Coming from Java
 
 | Java | Pascal (unit) |
 | --- | --- |
@@ -862,9 +862,6 @@ The details, and the rules the units follow internally, are in
 | `PhoneNumber.getCountryCode()`, `getNationalNumber()`, `getExtension()` | `N.CountryCode`, `N.NationalNumberDigits` (or the lossy `N.NationalNumber`), `N.Extension` |
 | `hasExtension()` | `N.Extension <> ''` |
 | geocoder, carrier mapper, time zone mapper | not ported |
-
-The C# port (`PhoneNumbers` on NuGet) uses the same names in PascalCase; the
-table applies to it as well.
 
 ## 17. Differences from upstream and what is not ported
 

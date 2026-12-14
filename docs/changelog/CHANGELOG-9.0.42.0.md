@@ -42,9 +42,14 @@ port itself is unchanged.
   inventory counts in `tests/LibPhoneNumber.Metadata.Tests.pas` and
   `tests/LibPhoneNumber.MetadataCore.Tests.pas`, and the `-ExpectedCaseCount`
   default of `tools/run_mass_differential.ps1`, follow.
-- The oracle 9.0.42 carries three C# code fixes (decimal digit normalisation
-  as Java's `Character.digit`, formatting buffer sizes); the reference cases,
-  the AYTF cases and the mass differential are unchanged by them.
+- The oracle 9.0.42 normalises fewer characters to digits: over the BMP its
+  `NormalizeDigitsOnly` takes 370 characters for digits, the decimal digit
+  runs the port's table holds, where 9.0.41 took 609 (U+00B2 SUPERSCRIPT TWO
+  became `2`, for example). No expected value changes: the reference cases,
+  the AYTF cases and the mass differential are unchanged. (Reworded after
+  this release to state only what `tools/check_oracle_claims.ps1` reproduces,
+  with `-PackageVersion 9.0.41`; the original note described C# source
+  changes.)
   `tests/data/aytf_reference_cases.json`, regenerated with
   `tools/generate_aytf_cases.ps1`, differs only in the recorded oracle version.
 - Samples and their golden outputs are unchanged.

@@ -181,7 +181,7 @@ Refresh, as described in `AGENTS.md`, section "Vendor Update Workflow":
 
 1. `tools/refresh_vendor_versions.ps1 -Version {{VERSION}}` (checks out the release tag {{TAG}} in both upstream clones, rewrites `vendor/versions.md`; it stops while the C# tag is missing).
 2. Set `Get-OraclePin` in `tools/oracle_helpers.ps1` to {{VERSION}}, then `tools/refresh_vendor_versions.ps1 -SkipPull`.
-3. `tools/run_update_workflow.ps1 -RunMassDifferential` (without `-FailOnDiff`), read the compare summary and the mass differential findings.
+3. `tools/run_update_workflow.ps1 -RunMassDifferential` (without `-FailOnDiff`), read the compare summary and the mass differential findings. Then `pwsh -NoProfile -File tools/check_oracle_claims.ps1`: a mismatch means the new oracle answers a pinned input differently; update the test comment, the docs naming it and the recorded answer together.
 4. Review the diffs, update the manifest in `AGENTS.md` and the `Unreleased` section of `CHANGELOG.md`, commit.
 5. Verify with `tools/run_update_workflow.ps1 -FailOnDiff -RunMassDifferential`. Release it as `v{{VERSION}}.0` (`AGENTS.md`, section "Releases": the `Unreleased` section becomes `docs/changelog/CHANGELOG-{{VERSION}}.0.md`).
 

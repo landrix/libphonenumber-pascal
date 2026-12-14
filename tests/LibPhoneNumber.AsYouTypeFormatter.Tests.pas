@@ -11,8 +11,9 @@ unit LibPhoneNumber.AsYouTypeFormatter.Tests;
   shipped PhoneNumberMetadata.xml for several territories (see AGENTS.md,
   "Test Expectations"). Only the test IDEAS are taken from upstream; the value
   of every single assertion in the data driven tests below is computed by the
-  C# NuGet oracle (libphonenumber-csharp 9.0.41) against the SHIPPED metadata
-  and stored in tests/data/aytf_reference_cases.json.
+  C# NuGet oracle against the SHIPPED metadata and stored in
+  tests/data/aytf_reference_cases.json, which records the oracle package it
+  was generated with (oraclePackage).
 
   Regenerate that file with:
     pwsh -NoProfile -ExecutionPolicy Bypass -File tools/generate_aytf_cases.ps1

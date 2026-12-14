@@ -1757,7 +1757,8 @@ var
   Parsed: TPhoneNumber;
   ParseError: TPhoneNumberParseError;
 begin
-  // The bound is upstream MAX_LENGTH_FOR_NSN = 17. Java and C# report TOO_LONG from 18 digits on.
+  // The bound is upstream MAX_LENGTH_FOR_NSN = 17. Java and C# report TOO_LONG from 18 digits on
+  // (the C# answers to the 17 and 18 digit inputs below: tools/check_oracle_claims.ps1).
   Assert.IsTrue(TPhoneNumberUtil.Parse('+49 12345678901234567', 'DE', Parsed, ParseError),
     '17 national digits are still accepted.');
   Assert.AreEqual('12345678901234567', Parsed.NationalNumberDigits);
@@ -3071,19 +3072,17 @@ begin
     block in LibPhoneNumber.MetadataCore.
 
     java.util.regex matches CODE POINTS, so a supplementary character is one
-    unit of input for every character class of the parse path.
-    System.Text.RegularExpressions matches UTF-16 CODE UNITS, so .NET sees the
-    two halves of a surrogate pair as two characters that are neither a letter
-    nor a number. Java is the functional source of truth of this port
-    (AGENTS.md), so these two cases pin the JAVA answer and record what the
-    oracle says instead. }
+    unit of input for every character class of the parse path. The oracle
+    answers both cases below differently. Java is the functional source of
+    truth of this port (AGENTS.md), so these two cases pin the JAVA answer and
+    record what the oracle says instead; tools/check_oracle_claims.ps1
+    reproduces every oracle answer of this test. }
 
   { Three MATHEMATICAL BOLD DIGITs, U+1D7CF..U+1D7D1. Java: viable, because
     DIGITS matches all three; then normalize() drops all six code units,
     because Character.digit(char, 10) cannot see a supplementary code point,
-    and nothing is left -> TOO_SHORT_NSN. Oracle: NOT_A_NUMBER, because the
-    six surrogate halves are not digits for .NET either in the viability check
-    or anywhere else. }
+    and nothing is left -> TOO_SHORT_NSN. Oracle: NOT_A_NUMBER; the string
+    is not viable for it. }
   BoldDigits := CodePoints([$D835, $DFCF, $D835, $DFD0, $D835, $DFD1]);
   Assert.IsTrue(IsViablePhoneNumber(BoldDigits),
     'DIGITS matches a supplementary decimal digit.');
@@ -3095,8 +3094,7 @@ begin
   { A trailing GOTHIC LETTER AHSA, U+10330. Java: the character IS a Unicode
     letter, so UNWANTED_END_CHARS does NOT strip it, and VALID_PHONE_NUMBER then rejects
     it because VALID_ALPHA is the ASCII letters only -> NOT_A_NUMBER. Oracle:
-    both halves are stripped as unwanted end characters and the number
-    parses. }
+    the number parses, nsn 6502530000. }
   Gothic := CodePoints([$D800, $DF30]);
   Assert.AreEqual('+1 650 253 0000' + Gothic,
     ExtractPossibleNumber('+1 650 253 0000' + Gothic),
@@ -3106,9 +3104,10 @@ begin
     Parsed, ParseError));
   Assert.AreEqual(Ord(pnpeNotANumber), Ord(ParseError));
 
-  { Where Java and the oracle AGREE, the port agrees with both: a trailing
-    supplementary DIGIT survives extractPossibleNumber and viability and is
-    then dropped by normalize(). Oracle: nsn 6502530000. }
+  { Java and the oracle give the same final answer here, and so does the
+    port. Java: a trailing supplementary DIGIT survives extractPossibleNumber
+    and viability and is then dropped by normalize(). Oracle: nsn
+    6502530000. }
   Assert.IsTrue(TPhoneNumberUtil.Parse(
     '+1 650 253 0000' + CodePoints([$D835, $DFCF]), 'ZZ', Parsed, ParseError));
   Assert.AreEqual('6502530000', Parsed.NationalNumberDigits);
@@ -3134,9 +3133,9 @@ begin
     folds onto 's', and U+0131 LATIN SMALL LETTER DOTLESS I and U+0130 LATIN
     CAPITAL LETTER I WITH DOT ABOVE fold onto 'i'.
 
-    .NET matches case insensitively with ToLowerInvariant, which leaves all
-    three unchanged, so the oracle throws NOT_A_NUMBER for every input below.
-    Java accepts them, and so does this port. }
+    The oracle throws NOT_A_NUMBER for every input below
+    (tools/check_oracle_claims.ps1). Java accepts them, and so does this
+    port. }
   Assert.IsTrue(TPhoneNumberUtil.Parse(
     '+1 650 253 0000 exten' + CodePoints([$017F]) + 'ion 12', 'ZZ',
     Parsed, ParseError), 'long s in "extension"');
@@ -3274,11 +3273,12 @@ var
   I: Integer;
   Number, Example: TPhoneNumber;
 begin
-  { getInvalidExampleNumber exists in Java only - the C# oracle has no
-    counterpart - so this checks the upstream CONTRACT: "the number that is
-    returned will always be able to be parsed and will have the correct
-    country code", it is not valid, and by construction it is a prefix of the
-    fixed line example number. }
+  { getInvalidExampleNumber exists in Java only - the C# oracle's
+    PhoneNumberUtil has no public method whose name contains
+    InvalidExampleNumber (tools/check_oracle_claims.ps1) - so this checks the upstream
+    CONTRACT: "the number that is returned will always be able to be parsed
+    and will have the correct country code", it is not valid, and by
+    construction it is a prefix of the fixed line example number. }
   for I := Low(Regions) to High(Regions) do
   begin
     Assert.IsTrue(TPhoneNumberUtil.TryGetInvalidExampleNumber(Regions[I],

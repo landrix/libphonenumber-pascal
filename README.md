@@ -148,7 +148,7 @@ reports are UTF-16 code units on both compilers. See
 
 - [User guide](docs/GUIDE.md): installation, the units, parsing, validation,
   formatting, as-you-type formatting, short numbers, finding numbers in text,
-  a Java/C# to Pascal mapping, FAQ.
+  a Java to Pascal mapping, FAQ.
 - [Samples](samples/): one small program per task, with their checked output.
 - [Known issues](KNOWN_ISSUES.md) and the [changelog](CHANGELOG.md) (one file
   per release under [`docs/changelog/`](docs/changelog/)).

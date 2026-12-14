@@ -101,9 +101,9 @@ unit LibPhoneNumber.MetadataCore;
      full width tilde and hash). Spelling those into a pattern literal would
      make the source encoding load bearing on two compilers.
   2. They need the Unicode decimal digit class DIGITS and a case
-     insensitive match with UNICODE_CASE. .NET regex, PCRE (Delphi) and
-     TRegExpr (FreePascal) disagree about both, and this port keeps engine
-     dialect differences out of the metadata layer by construction.
+     insensitive match with UNICODE_CASE. What a digit class and a case
+     insensitive match cover is engine specific, and this port keeps engine
+     dialect questions out of the metadata layer by construction.
   3. The grammars are small and closed. EXTN_PATTERNS_FOR_PARSING is six
      concatenations over four tiny character classes and a finite label list;
      VALID_PHONE_NUMBER is two alternatives. Both are scanned exactly, with
@@ -266,9 +266,10 @@ function GetNddPrefixForRegion(const ARegionCode: string;
   anything else. The table behind it holds the code point of the DIGIT ZERO of
   each Nd run; every Unicode Nd block is a contiguous run of ten code points in
   ascending value order, which is what makes the table this small and the
-  lookup exact. It is enumerated from the same Unicode data the C# oracle uses
-  (System.Char.IsDigit / GetNumericValue over the whole BMP), so oracle and
-  port agree by construction; see tools/README.md.
+  lookup exact. It was enumerated with System.Char.IsDigit / GetNumericValue
+  over the whole BMP (tools/README.md), and the oracle's NormalizeDigitsOnly
+  takes exactly these 370 characters, 37 runs of 0..9, for digits
+  (tools/check_oracle_claims.ps1).
 
   Only the BMP is covered. That is not a shortcut: Java walks its input with
   charAt() and calls the CHAR overload of Character.digit, which cannot see a
@@ -513,8 +514,8 @@ function IsViablePhoneNumber(const AValue: string): Boolean;
 
   ANumber is the NON normalised number, exactly like upstream, and the returned
   extension is the raw captured group - a full width digit in the extension
-  survives as a full width digit, which is what upstream does and what the
-  reference oracle confirms. }
+  survives as a full width digit, which is what upstream does; the reference
+  oracle answers the same (tools/check_oracle_claims.ps1). }
 function MaybeStripExtension(var ANumber: string): string;
 
 { Upstream extractPhoneContext(numberToExtractFrom, indexOfPhoneContext).
@@ -841,7 +842,8 @@ end;
   ascending order. Enumerated from the Unicode data of the reference oracle's
   runtime, and verified there: each entry starts a contiguous run of ten code
   points whose numeric values are 0..9, and the 37 runs together are ALL 370
-  BMP characters the oracle reports as decimal digits. }
+  BMP characters the oracle normalises to a digit
+  (tools/check_oracle_claims.ps1). }
 const
   UnicodeDigitZeroCount = 37;
   UnicodeDigitZeros: array[0..UnicodeDigitZeroCount - 1] of Integer = (
@@ -1877,11 +1879,9 @@ end;
   decode surrogate pairs.
 
   Consequence, documented rather than smoothed over: for a supplementary
-  character this port follows JAVA, and the C# reference oracle differs.
-  System.Text.RegularExpressions matches UTF-16 code units, so .NET sees the
-  two halves of a surrogate pair as two characters that are neither a letter
-  nor a number nor a digit. Two observable cases, both pinned by the test
-  suite:
+  character this port follows JAVA, and the C# reference oracle differs. Two
+  observable cases, both pinned by the test suite, with the oracle answers
+  reproduced by tools/check_oracle_claims.ps1:
 
     three MATHEMATICAL BOLD DIGITs (U+1D7CF U+1D7D0 U+1D7D1), region US
       Java  : viable (three DIGITS groups), then normalize() drops all six
@@ -1893,8 +1893,7 @@ end;
       Java  : the letter survives UNWANTED_END_CHARS (it IS a letter), and
               then VALID_PHONE_NUMBER rejects it because VALID_ALPHA is ASCII
               only, so the result is NOT_A_NUMBER
-      oracle: both halves are stripped as unwanted end characters and the
-              number parses
+      oracle: the number parses (nsn 6502530000)
 
   Java is the functional source of truth of this port (see AGENTS.md), so the
   Java answer is what the scanners produce.
@@ -2261,11 +2260,11 @@ var
   so their closure is, and a general table would be Unicode version dependent
   data with no other caller.
 
-  DIVERGENCE FROM THE C# ORACLE, pinned by the test suite: .NET matches case
-  insensitively with ToLower(invariant), and ToLowerInvariant leaves all three
-  of the code points above unchanged, so the oracle rejects an extension label
-  spelled with them while Java (and this port) accepts it. Java is the
-  functional source of truth here; see AGENTS.md. }
+  DIVERGENCE FROM THE C# ORACLE, pinned by the test suite: the oracle fails
+  to parse a number whose extension label is spelled with the three code
+  points above (NOT_A_NUMBER, reproduced by tools/check_oracle_claims.ps1),
+  while Java (and this port) accepts it. Java is the functional source of
+  truth here; see AGENTS.md. }
 function FoldExtnLabelChar(ACh: WideChar): Integer;
 var
   Code: Integer;
@@ -2475,8 +2474,8 @@ begin
 
   { The capturing group of the alternative holds the DIGITS only, never the
     hash sign. It is the raw substring, so a full width digit in the extension
-    stays a full width digit - which is what upstream stores and what the
-    reference oracle confirms. }
+    stays a full width digit - which is what upstream stores; the reference
+    oracle answers the same (tools/check_oracle_claims.ps1). }
   AExtension := string(Copy(AWide, Start, DigitEnd - Start));
   AEnd := I;
   Result := True;

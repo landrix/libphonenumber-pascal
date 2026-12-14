@@ -1300,7 +1300,8 @@ class function TPhoneNumberUtil.ParseHelper(const APhoneNumber,
 const
   // Upstream MAX_LENGTH_FOR_NSN. The national significant number is carried as
   // a string, so this is a pure upstream compatibility bound and no longer a
-  // UInt64 overflow guard: Java and C# report TOO_LONG from 18 digits on.
+  // UInt64 overflow guard: Java reports TOO_LONG from 18 digits on, and so
+  // does the C# oracle (tools/check_oracle_claims.ps1).
   MaxNsnDigits = MaxLengthForNsn;
   // Upstream MAX_INPUT_STRING_LENGTH, the first guard of parseHelper. Java
   // reports it as TOO_LONG, which this port spells pnpeTooLongNsn - the enum
@@ -1718,8 +1719,9 @@ begin
   { The leading zeros of the digits are Java's numberOfLeadingZeros, counted
     the way setItalianLeadingZerosForPhoneNumber counts them (never the last
     digit). Java caps that prefix at ten zeros when it BUILDS the string; the
-    rest is String.valueOf(nationalNumber). The oracle 9.0.41 does the same
-    (Parse("+100000000000650", "ZZ") -> "0000000000650").
+    rest is String.valueOf(nationalNumber). The oracle does the same
+    (Parse("+100000000000650", "ZZ") -> "0000000000650", 9.0.41 to the
+    pinned release; tools/check_oracle_claims.ps1).
 
     Scope: of the PhoneNumberUtil port only this public method applies the
     cap. The other entry points read the record's digits uncapped, so for a

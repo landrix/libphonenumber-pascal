@@ -52,13 +52,12 @@ source commit moves).
   `tests/LibPhoneNumber.AsYouTypeFormatter.Tests.pas`, the `-ExpectedCaseCount`
   default of `tools/run_mass_differential.ps1` and the counts in the tool
   comments follow.
-- The oracle 9.0.43 changes C# code in `PhoneNumberMatcher` (inner match
-  recovery with the six Java INNER_MATCHES patterns, PUB_PAGES tested in
-  `parseAndVerify` and spelled ASCII only, as Java), `PhoneNumberMatch.ToString`,
-  the ordinal ordering of the prefix map storage of the geocoder and carrier
-  mapper, and E164 formatting of a negative country code. No expected value
-  changes: the reference cases, the mass differential and the AYTF cases are
-  unaffected; `tests/data/aytf_reference_cases.json`, regenerated with
+- The oracle 9.0.43 answers the formerly divergent inner match cases of the
+  matcher like Java, where 9.0.42 found no match or another one (reproduced by
+  `tools/check_oracle_claims.ps1`, added after this release, with
+  `-PackageVersion 9.0.42`; this note was reworded then to state only
+  reproduced behaviour). No expected value changes: the reference cases, the
+  mass differential and the AYTF cases are unaffected; `tests/data/aytf_reference_cases.json`, regenerated with
   `tools/generate_aytf_cases.ps1`, differs only in the recorded oracle version.
   The pinned Java-versus-oracle matcher divergences of
   `tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas` keep their Java values;

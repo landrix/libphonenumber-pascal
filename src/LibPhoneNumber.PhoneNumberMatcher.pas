@@ -9,15 +9,16 @@ unit LibPhoneNumber.PhoneNumberMatcher;
   that create a matcher (findNumbers). Java is the source of truth; the C#
   port was used as a translation aid and as the reference oracle for every
   expected value in the test suite WHERE JAVA AND C# AGREE. That
-  qualification matters here and nowhere else in this port: the C#
-  PhoneNumberMatcher is not a literal translation of the Java one. Four
-  documented deviations remain (MATCHING_BRACKETS, PATTERN, the hand written
-  trimming and time stamp suffix checks, and a TIME_STAMPS that allows only
-  one space before the hour); the last one changes an answer and is pinned in
-  a test with the Java value. Up to 9.0.42 the C# extractInnerMatch was an
-  older algorithm, so the inner match expectations are derived from the Java
-  source, which the oracle has confirmed since 9.0.43. The test unit header
-  lists the deviations and those cases.
+  qualification matters here: the oracle answers some matcher inputs
+  differently from Java (a time stamp with
+  several spaces before the hour, a closing bracket directly in front of an
+  opening one or at the end of the candidate, a decimal digit outside the
+  BMP inside the candidate). Those cases are pinned in tests with the Java
+  value, and tools/check_oracle_claims.ps1 reproduces the oracle answers. Up
+  to 9.0.42 the oracle also answered the formerly divergent inner match cases
+  differently, so their expectations are derived from the Java source, which
+  the oracle has confirmed since 9.0.43. The test unit header lists the
+  divergences and those cases.
 
   Notation in the comments of this unit
   -------------------------------------
@@ -123,9 +124,10 @@ unit LibPhoneNumber.PhoneNumberMatcher;
     PUB_PAGES           REGEX, with \d and \s EXPANDED to their Java meaning
     SLASH_SEPARATED     ([0-9] and [ \t\n\x0B\f\r]). Java's \d and \s are
     _DATES              ASCII only unless UNICODE_CHARACTER_CLASS is set,
-    TIME_STAMPS         while .NET's \d is Unicode Nd and its \s is Unicode
-    TIME_STAMPS_SUFFIX  white space unless RegexOptions.ECMAScript is passed,
-                        and TRegExpr brings a third answer again. Writing the
+    TIME_STAMPS         while .NET's \d matches U+0661 and its \s U+00A0
+    TIME_STAMPS_SUFFIX  unless RegexOptions.ECMAScript is passed
+                        (tools/check_oracle_claims.ps1); what the classes
+                        cover is engine specific. Writing the
                         classes out is what makes these four patterns mean the
                         JAVA thing on every engine.
     PATTERN             SCANNER. It needs \p<Nd> over code points, the non

@@ -20,52 +20,52 @@ unit LibPhoneNumber.PhoneNumberMatcher.Tests;
 
   reading PhoneNumberMatch.Start, .RawString and Format(.Number, E164).
 
-  THE ORACLE IS NOT A FAITHFUL PhoneNumberMatcher (important)
-  ----------------------------------------------------------
-  Unlike every other part of this port, the C# PhoneNumberMatcher is NOT a
-  literal translation of the Java one. Verified against
-  vendor/libphonenumber-csharp/csharp/PhoneNumbers/PhoneNumberMatcher.cs at the
-  v9.0.43 tag, the C# class still differs from PhoneNumberMatcher.java in
-  four places:
+  THE ORACLE IS ONLY A PARTIAL REFERENCE HERE (important)
+  -------------------------------------------------------
+  The matcher has inputs on which the oracle answers differently from Java
+  (so does the parser, see AGENTS.md "Test Expectations"). Every such
+  matcher case known is pinned below
+  with the Java value as the expectation and the oracle answer next to it,
+  and tools/check_oracle_claims.ps1 reproduces each oracle answer:
 
-  1. MATCHING_BRACKETS is a structurally different expression built from
-     atomic groups.
-  2. PATTERN is written with \d where Java writes \p<Nd>, again with atomic
-     groups. This is a SOURCE PATTERN difference, not an ASCII versus Unicode
-     one: .NET's \d is Unicode Nd by default (only RegexOptions.ECMAScript
-     narrows it to [0-9]), so the two spellings agree on the digit class and
-     differ in the atomic groups around it.
-  3. TIME_STAMPS_SUFFIX, trimAfterFirstMatch(SECOND_NUMBER_START) and
-     trimAfterFirstMatch(UNWANTED_END_CHARS) are hand written in C# and
-     UNWANTED_END_CHARS is spelled with char.IsLetterOrDigit rather than the
-     upstream [\P<N>&&\P<L>] class.
-  4. TIME_STAMPS allows exactly ONE space before the hour in C#; Java writes
-     " +", one or more. This one was there all along and was only found
-     later. It changes an answer: a time stamp with two spaces before the
-     hour and a minute suffix is rejected by Java and found by the oracle.
+  1. TIME_STAMPS: Java writes " +" before the hour, one or more spaces. A
+     time stamp with two spaces before the hour and a minute suffix is
+     rejected by Java and found by the oracle; with one space both reject it
+     (TimeStamps_SeveralSpacesBeforeTheHour).
+  2. MATCHING_BRACKETS: Java needs at least one non bracket character after
+     the optional INITIAL closing bracket (later bracket pairs may be
+     adjacent). The oracle finds the whole of "(650)(253)0000", whose
+     initial closing bracket stands directly in front of an opening one, and
+     "(6502530000)" in "(6502530000)/x3", which ends in it
+     (MatchingBrackets_ClosingBracketDirectlyBeforeAnOpeningOne,
+     MatchingBrackets_ClosingBracketEndsTheCandidate).
+  3. SUPPLEMENTARY DIGITS: java.util.regex matches code points, so a decimal
+     digit outside the BMP (a surrogate pair) is a \p<Nd> of PATTERN and the
+     candidate runs through it; the parser then drops it. Java finds
+     "65025" + U+1D7CF + "30000" as +16502530000, the oracle finds nothing
+     (SupplementaryDigit_IsPartOfTheCandidate).
 
-  Differences 1 to 3 are not known to change an expected value of this
-  fixture; difference 4 does, and its case is pinned.
+  Where no such case is known, the matcher expectations below are still
+  derived from the Java source wherever oracle and Java could differ.
 
-  History: up to 9.0.42 the C# matcher also had an OLDER extractInnerMatch (a
-  single "GroupSeparator" white space regex that tried only "first group",
-  "without first group" and "without last group" instead of the six Java
-  INNER_MATCHES patterns) and tested PUB_PAGES in extractMatch instead of
-  parseAndVerify. That is why the inner match cases of this fixture were
-  pinned as Java-versus-oracle divergences until then; since 9.0.43 the
-  oracle walks INNER_MATCHES and tests PUB_PAGES like Java, and answers those
-  cases exactly as Java does.
+  History: up to 9.0.42 the oracle also answered the formerly divergent
+  inner match cases of this fixture - those tools/check_oracle_claims.ps1
+  lists as "since 9.0.43" - differently (mostly no match at all), which is
+  why they were pinned as Java-versus-oracle divergences until then; since
+  9.0.43 it answers them exactly as Java does.
+  tools/check_oracle_claims.ps1 -PackageVersion 9.0.42 shows the old
+  answers.
 
   Java is the functional source of truth of this port (AGENTS.md "Source of
   Truth"), so the port follows Java wherever the two differ. The fixture
   below is split into
 
     * cases where oracle and Java agree, and the value is the oracle answer;
-    * the inner match cases near the end (formerly pinned divergences), each
+    * the formerly divergent inner match cases near the end, each
       still derived from the Java source with its Java trace, and answered
       the same way by the oracle since 9.0.43;
-    * a block of PINNED JAVA-VERSUS-ORACLE DIVERGENCES near the end - one
-      case, difference 4 - with the Java trace that produces the expected
+    * a block of PINNED JAVA-VERSUS-ORACLE DIVERGENCES near the end - the
+      cases listed above - with the Java trace that produces the expected
       value and the oracle answer written next to it;
     * one test for the ALTERNATE FORMAT metadata, which pins the upstream
       behaviour of the grouping levels.
@@ -249,6 +249,12 @@ type
     { --- pinned Java versus oracle divergences -------------------------- }
     procedure TimeStamps_SeveralSpacesBeforeTheHour;
 
+    procedure MatchingBrackets_ClosingBracketDirectlyBeforeAnOpeningOne;
+
+    procedure MatchingBrackets_ClosingBracketEndsTheCandidate;
+
+    procedure SupplementaryDigit_IsPartOfTheCandidate;
+
     { --- alternate format metadata ------------------------- }
     procedure AlternateFormatsAreConsultedByTheGroupingCheck;
   end;
@@ -340,9 +346,11 @@ begin
   Assert.AreEqual(Expected, Describe(Matches),
     Format('FindNumbers("%s", "%s")', [AText, ARegion]));
 
-  { The end offset is derived, but it is part of the public contract. }
+  { The end offset is derived, but it is part of the public contract. It
+    counts UTF-16 code units; on FreePascal `string` is UTF-8, so the raw
+    string is measured in its UnicodeString form. }
   for I := 0 to High(Matches) do
-    CheckInt(Matches[I].Start + Length(Matches[I].RawString),
+    CheckInt(Matches[I].Start + Length(UnicodeString(Matches[I].RawString)),
       Matches[I].EndIndex, 'EndIndex');
 end;
 
@@ -892,9 +900,8 @@ begin
     both rejected and only the third attempt - the second find() - carries a
     number.
 
-    ORACLE: 9.0.43 answers the same. Up to 9.0.42 it found no match: its
-    single "first group / without first group / without last group" attempt
-    never reached the third group. }
+    ORACLE: 9.0.43 and 9.0.45 answer the same. Up to 9.0.42 it found no
+    match (tools/check_oracle_claims.ps1). }
   CheckValid('12345 99999 650-253-0000', 'US',
     ['12|650-253-0000|+16502530000']);
 end;
@@ -909,8 +916,8 @@ begin
     out of reach until the third try.
 
     Java derived, like InnerMatch_FindIsRepeatedOnTheSameCandidate. The
-    oracle 9.0.43 spends its budget in the same place and gives the same three
-    answers; up to 9.0.42 its older ExtractInnerMatch spent it elsewhere. }
+    oracle 9.0.43 and 9.0.45 give the same three answers; up to 9.0.42 it
+    found nothing with three tries either (tools/check_oracle_claims.ps1). }
   CheckFind(Text, 'US', pnlValid, 1, []);
   CheckFind(Text, 'US', pnlValid, 2, []);
   CheckFind(Text, 'US', pnlValid, 3, ['12|650-253-0000|+16502530000']);
@@ -1091,11 +1098,11 @@ end;
 { ------------------------------------------------------------------
   INNER MATCHES, FORMERLY PINNED JAVA VERSUS ORACLE DIVERGENCES.
 
-  Every case below exercises PhoneNumberMatcher.extractInnerMatch, which the
-  C# port implemented with an older, different algorithm up to 9.0.42 (see the
-  unit header). The expected value is the JAVA one, derived from the Java
-  source; since 9.0.43 the oracle gives exactly the same answer, and what it
-  answered before is written down next to it.
+  Every case below exercises PhoneNumberMatcher.extractInnerMatch, on which
+  the oracle answered differently up to 9.0.42 (see the unit header). The
+  expected value is the JAVA one, derived from the Java source; since 9.0.43
+  the oracle gives exactly the same answer, and what it answered before is
+  written down next to it. tools/check_oracle_claims.ps1 reproduces both.
   ------------------------------------------------------------------ }
 
 procedure TPhoneNumberMatcherTests.InnerMatch_SlashReleasesTheNumbersOnBothSides;
@@ -1108,8 +1115,7 @@ begin
     numbers are valid in the productive metadata (checked with the oracle).
 
     ORACLE: 9.0.43 answers the same. Up to 9.0.42 it found no matches at
-    all: it had no slash inner match (its single white space separator
-    pattern needed white space), so it never looked inside this candidate. }
+    all. }
   CheckValid('651-234-2345/332-445-1234', 'US',
     ['0|651-234-2345|+16512342345',
      '13|332-445-1234|+13324451234']);
@@ -1123,9 +1129,7 @@ begin
     "(650) 223 3345" is tried and accepted; the next PATTERN find then starts
     at the second bracket.
 
-    ORACLE: 9.0.43 answers the same. Up to 9.0.42 it found no matches: its
-    ExtractInnerMatch cut on white space only, and the first white space
-    separated group "(650)" is not a number. }
+    ORACLE: 9.0.43 answers the same. Up to 9.0.42 it found no matches. }
   CheckValid('(650) 223 3345 (754) 223 3321', 'US',
     ['0|(650) 223 3345|+16502233345',
      '15|(754) 223 3321|+17542233321']);
@@ -1142,7 +1146,7 @@ begin
 
     ORACLE: 9.0.43 answers the same, under VALID and under POSSIBLE. Up to
     9.0.42 it found no match under VALID and "253-0000" at offset 7 under
-    POSSIBLE - both artefacts of the older C# ExtractInnerMatch. }
+    POSSIBLE. }
   CheckValid('((650) 253-0000', 'US', ['1|(650) 253-0000|+16502530000']);
 end;
 
@@ -1168,8 +1172,8 @@ begin
     swallows both numbers into one candidate first.
 
     ORACLE: 9.0.43 answers the same for all four, under VALID and under
-    POSSIBLE. Up to 9.0.42 it found no match at all for any of them, at any
-    leniency - the C# matcher had no wide hyphen inner match. }
+    POSSIBLE. Up to 9.0.42 it found no match at all for any of them under
+    either leniency. }
   CheckWideHyphen($2012, 'FIGURE DASH');
   CheckWideHyphen($2013, 'EN DASH');
   CheckWideHyphen($2015, 'HORIZONTAL BAR');
@@ -1197,7 +1201,8 @@ end;
   PINNED JAVA VERSUS ORACLE DIVERGENCES.
 
   The expected value below is the JAVA one, derived from the Java source; the
-  oracle answer is written down next to it (see the unit header).
+  oracle answer is written down next to it (see the unit header) and
+  reproduced by tools/check_oracle_claims.ps1.
   ------------------------------------------------------------------ }
 
 procedure TPhoneNumberMatcherTests.TimeStamps_SeveralSpacesBeforeTheHour;
@@ -1212,11 +1217,80 @@ begin
 
     ORACLE (9.0.43, the same with 9.0.45): 0|2012-01-02  08|+12012010208
     under VALID and POSSIBLE, while it finds nothing in '2012-01-02 08:00'
-    (ONE space) under either leniency: its TimeStamps pattern has exactly one
-    space before the hour, so the two space candidate is not taken for a time
-    stamp. }
+    (ONE space) under either leniency (tools/check_oracle_claims.ps1). }
   CheckValid('2012-01-02  08:00', 'US', []);
   CheckFind('2012-01-02  08:00', 'US', pnlPossible, UnlimitedTries, []);
+end;
+
+procedure TPhoneNumberMatcherTests.MatchingBrackets_ClosingBracketDirectlyBeforeAnOpeningOne;
+begin
+  { PATTERN takes the whole text as one candidate: "(" is a lead character,
+    ")(" and ")" are VALID_PUNCTUATION between the digit blocks.
+    MATCHING_BRACKETS is
+
+      [open]? (nonParens+ [close])? nonParens+ ([open] nonParens+ [close])<0,3> nonParens*
+
+    so the optional INITIAL closing bracket - the one that closes the
+    leading "(650" here - must be followed by at least one non bracket
+    character; ")(" right after it is rejected (no other split fits either)
+    and parseAndVerify returns null for the whole candidate. extractInnerMatch
+    then walks BRACKET_INNER_MATCH "(\([^(]*)": the empty text before the
+    first group fails MATCHING_BRACKETS, "(650)" loses its unwanted end
+    character and "(650" is too short, "(253)0000" (offset 5) passes the
+    bracket check and parses to the seven digit 2530000 - not valid, but
+    possible (IS_POSSIBLE_LOCAL_ONLY counts as possible). No later inner
+    pattern matches.
+
+    ORACLE (9.0.45): 0|(650)(253)0000|+16502530000 under VALID and POSSIBLE -
+    it accepts the whole candidate (tools/check_oracle_claims.ps1). }
+  CheckValid('(650)(253)0000', 'US', []);
+  CheckFind('(650)(253)0000', 'US', pnlPossible, UnlimitedTries,
+    ['5|(253)0000|+12530000']);
+end;
+
+procedure TPhoneNumberMatcherTests.MatchingBrackets_ClosingBracketEndsTheCandidate;
+begin
+  { PATTERN takes "(6502530000)/x3" (")/x" is VALID_PUNCTUATION), and
+    SECOND_NUMBER_START "[\\/] *x" cuts it to "(6502530000)". MATCHING_BRACKETS
+    (see above) needs a non bracket character after the initial closing
+    bracket, and without that group the closing bracket cannot be matched
+    at all, so the candidate is rejected as a whole. BRACKET_INNER_MATCH finds the group
+    "(6502530000)" at offset 0; the empty text before it fails, and the group
+    loses its unwanted end character ")" to "(6502530000", which passes the
+    bracket check and is a valid number. The rest of the text, "3", is too
+    short to parse.
+
+    ORACLE (9.0.45): 0|(6502530000)|+16502530000 under VALID and POSSIBLE -
+    the same number, but the raw string keeps the closing bracket
+    (tools/check_oracle_claims.ps1). }
+  CheckValid('(6502530000)/x3', 'US', ['0|(6502530000|+16502530000']);
+  CheckFind('(6502530000)/x3', 'US', pnlPossible, UnlimitedTries,
+    ['0|(6502530000|+16502530000']);
+end;
+
+procedure TPhoneNumberMatcherTests.SupplementaryDigit_IsPartOfTheCandidate;
+var
+  Text: string;
+begin
+  { MATHEMATICAL BOLD DIGIT ONE U+1D7CF is a decimal digit (Nd) outside the
+    BMP. java.util.regex matches by CODE POINT, so the \p<Nd> of
+    digitSequence in PATTERN takes the surrogate pair as one digit and the
+    whole text is ONE candidate (twelve UTF-16 code units, eleven code
+    points, well inside the digit block limit). It ends in a digit, has no
+    brackets, no second number start and no publication page, date or time
+    stamp shape. parseAndKeepRawInput: VALID_START_CHAR_PATTERN and
+    VALID_PHONE_NUMBER use \p<Nd> as well, and normalizeDigits walks the text
+    CHAR by char with Character.digit(char, 10), which is -1 for each
+    surrogate half - the pair is dropped and the national number is
+    6502530000, valid for US with nothing before or after the candidate. So
+    VALID and POSSIBLE both find the whole text at offset 0.
+
+    ORACLE (9.0.45): no match under VALID and POSSIBLE
+    (tools/check_oracle_claims.ps1). }
+  Text := '65025' + SupplementaryCp($1D7CF) + '30000';
+  CheckValid(Text, 'US', ['0|' + Text + '|+16502530000']);
+  CheckFind(Text, 'US', pnlPossible, UnlimitedTries,
+    ['0|' + Text + '|+16502530000']);
 end;
 
 { ------------------------------------------------------------------

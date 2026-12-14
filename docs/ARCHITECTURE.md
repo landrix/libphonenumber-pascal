@@ -111,7 +111,7 @@ prefix (CO of the testing metadata, the nine production non geographical
 entities) is upstream's compiled `""`, a zero length match, so a number that
 does not start with 0 counts as `FROM_NUMBER_WITH_IDD` and its first digits
 are read as a calling code (`123456` in CO of the testing metadata parses as
-`+1 23456`, as in Java and in the C# oracle loaded with the testing XML). The
+`+1 23456`, as in Java). The
 regex layer itself keeps its contract that an empty pattern never matches;
 `ParsePrefixAsIdd` answers the empty pattern without an engine. A malformed
 prefix pattern is compiled through `TryCompilePattern` before the number is
@@ -160,8 +160,10 @@ facade. Port decisions:
 - `getExampleNumberForType(type)` walks the supported regions in this port's
   order; upstream walks a `HashSet`, so which region answers is unspecified
   there too.
-- `getInvalidExampleNumber` has no C# counterpart; its production test checks
-  the upstream contract (parses, right calling code, not valid).
+- `getInvalidExampleNumber`: the oracle's `PhoneNumberUtil` has no public
+  method whose name contains `InvalidExampleNumber`
+  (`tools/check_oracle_claims.ps1`); its production test checks the upstream
+  contract (parses, right calling code, not valid).
 
 The validation, typing and region methods that upstream offers on a
 `PhoneNumber` are record taking overloads on the facade as well:
@@ -382,26 +384,31 @@ package is restored into the git-ignored cache `tools/.nuget-oracle/` through a
 generated `net8.0` host project; the vendor C# source is never built. The
 scripts therefore need PowerShell 7.
 
-Known places where the oracle is NOT the reference:
+Known places where the oracle is NOT the reference. Every oracle answer
+quoted for them is reproduced by `tools/check_oracle_claims.ps1`, which runs
+the pinned package on each pinned input and fails when an answer changes:
 
-1. **Code points versus code units.** .NET regex matches UTF-16 code units,
-   java.util.regex code points. The scanners follow Java; two supplementary
-   character cases and the three extra case foldings of the extension labels
-   (U+017F, U+0131, U+0130) are pinned as Java-versus-oracle divergences.
-2. **The C# `PhoneNumberMatcher` is not a literal translation of the Java one.**
-   It differs in four places (a different `MATCHING_BRACKETS`, a different
-   `PATTERN`, hand written `TIME_STAMPS_SUFFIX` / `trimAfterFirstMatch` /
-   `UNWANTED_END_CHARS`, and a `TIME_STAMPS` that allows only one space before
-   the hour, which changes an answer and is pinned as a Java-versus-oracle
-   divergence); see the header of
-   `tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas`. Release 9.0.43 removed
-   two further differences, an older `extractInnerMatch` and `PUB_PAGES`
-   tested in `extractMatch`; the inner match cases that were pinned as
-   divergences because of them keep their Java derivation, and the oracle now
-   gives the same answers. Matcher tests use the oracle where it agrees with
-   Java and derive the rest from Java; the mass differential leaves the
-   matcher out.
-3. **`getInvalidExampleNumber`** has no C# counterpart.
+1. **Code points and case folding in the parser.** java.util.regex matches
+   code points, and the oracle answers inputs with supplementary characters
+   differently from Java. The scanners follow Java; two
+   supplementary character cases and the three extra case foldings of the
+   extension labels (U+017F, U+0131, U+0130) are pinned as Java-versus-oracle
+   divergences.
+2. **The matcher.** The oracle answers some `FindNumbers` inputs differently
+   from Java: a time stamp with several spaces before the hour, a candidate
+   with a closing bracket directly in front of an opening one or at its end
+   (`MATCHING_BRACKETS`), and a decimal digit outside the BMP inside a
+   candidate (java.util.regex matches code points). Each is pinned as a
+   Java-versus-oracle divergence; see the header of
+   `tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas`. Up to 9.0.42 the
+   oracle also answered the formerly divergent inner match cases (those
+   `tools/check_oracle_claims.ps1` lists as "since 9.0.43") differently; they
+   keep their Java derivation, and since 9.0.43 the oracle gives the same
+   answers.
+   Matcher tests use the oracle where it agrees with Java and derive the rest
+   from Java; the mass differential leaves the matcher out.
+3. **`getInvalidExampleNumber`**: the oracle's `PhoneNumberUtil` has no public
+   method whose name contains `InvalidExampleNumber`.
 
 ## Test strategy
 

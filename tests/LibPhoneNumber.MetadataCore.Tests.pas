@@ -2359,8 +2359,9 @@ end;
 
 procedure TMetadataCoreTests.UnicodeDecimalDigits_CoverTheBmpNdRuns;
 const
-  { The Nd runs the reference oracle reports for the BMP; the port stores the
-    DIGIT ZERO of each one. }
+  { The Nd runs the reference oracle reports for the BMP
+    (tools/check_oracle_claims.ps1); the port stores the DIGIT ZERO of each
+    one. }
   ZeroCodePoints: array[0..36] of Integer = (
     $0030, $0660, $06F0, $07C0, $0966, $09E6, $0A66, $0AE6, $0B66, $0BE6,
     $0C66, $0CE6, $0D66, $0DE6, $0E50, $0ED0, $0F20, $1040, $1090, $17E0,
@@ -2454,8 +2455,9 @@ procedure TMetadataCoreTests
 begin
   { A LONE surrogate is a code point of the general category Cs, neither a
     letter nor a number, so UNWANTED_END_CHARS strips it like any other
-    trailing junk. java.util.regex and the .NET oracle agree on Cs; the value
-    is not copied from a test suite. The surrogate aware RTL overloads RAISE
+    trailing junk. The oracle strips it as well
+    (tools/check_oracle_claims.ps1); the value is not copied from a test
+    suite. The surrogate aware RTL overloads RAISE
     on such a code unit, which is what this test pins against: until the
     FreePascal runtime gate's character sweep found it, ExtractPossibleNumber
     threw EArgumentOutOfRangeException here. }

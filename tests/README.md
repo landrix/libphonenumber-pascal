@@ -103,13 +103,17 @@ Test units:
 6. `LibPhoneNumber.PhoneNumberMatcher.Tests.pas` - `FindNumbers` and the four
    leniency levels; its mass gate builds "Call me at <international> or
    <national>." from the FIXED_LINE example number of a fixed set of regions. READ ITS
-   HEADER BEFORE CHANGING AN EXPECTATION: the C# `PhoneNumberMatcher` is not a
-   literal translation of the Java one, so the oracle is only a partial
-   reference there. The inner match cases are derived from the Java source;
-   up to oracle 9.0.42 they were Java-versus-oracle divergences, since 9.0.43
-   the oracle answers them like Java. The one case where the two still
-   disagree (a time stamp with several spaces before the hour) is pinned as a
-   Java-versus-oracle divergence.
+   HEADER BEFORE CHANGING AN EXPECTATION: the oracle answers some matcher
+   inputs differently from Java, so it is only a partial reference there.
+   The inner match cases are derived from the Java source; up to oracle
+   9.0.42 the formerly divergent ones (those `tools/check_oracle_claims.ps1`
+   lists as "since 9.0.43") were Java-versus-oracle divergences, since 9.0.43
+   the oracle answers them like Java. The cases where the two still disagree
+   (a time stamp with several spaces before the hour, a closing bracket
+   directly in front of an opening one or at the end of the candidate, a
+   decimal digit outside the BMP inside the candidate) are pinned as
+   Java-versus-oracle divergences; `tools/check_oracle_claims.ps1` reproduces
+   the oracle answers.
 7. The four ported upstream suites - `LibPhoneNumber.UpstreamSuite.Tests.pas`
    (`PhoneNumberUtilTest`), `.ShortNumber.Tests.pas` (`ShortNumberInfoTest`),
    `.Matcher.Tests.pas` (`PhoneNumberMatcherTest`) and

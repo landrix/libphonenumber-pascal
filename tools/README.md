@@ -84,16 +84,19 @@ Upstream release check:
 
 Reference oracle helper:
 
-`oracle_helpers.ps1` is dot-sourced by `generate_reference_cases.ps1`,
-`generate_aytf_cases.ps1`, `run_mass_differential.ps1` and
-`refresh_vendor_versions.ps1`. It carries the four things all of them need, once:
+`oracle_helpers.ps1` is dot-sourced by every script that loads the oracle
+(`generate_reference_cases.ps1`, `generate_aytf_cases.ps1`,
+`run_mass_differential.ps1`, `check_oracle_claims.ps1`) and by the two that
+only need the pin (`refresh_vendor_versions.ps1`, `check_upstream_release.ps1`).
+It carries the four things the loaders need, once:
 
 1. `Get-OraclePin` - THE canonical package id, version and target framework.
-   Change the oracle pin THERE, nowhere else. The three generators declare their
+   Change the oracle pin THERE, nowhere else. The loaders declare their
    `-PackageId`/`-PackageVersion`/`-TargetFramework` as empty strings and resolve
-   them through `Resolve-OraclePinValue`, and `refresh_vendor_versions.ps1` reads
-   the same function, so `vendor/versions.md` cannot record a version the
-   generators do not load.
+   them through `Resolve-OraclePinValue`; `refresh_vendor_versions.ps1` and
+   `check_upstream_release.ps1` read the same function, so `vendor/versions.md`
+   cannot record a version the loaders do not load, and the release check
+   compares upstream with the version actually pinned.
 2. `Get-OracleCacheRoot` - the git-ignored cache `tools/.nuget-oracle/`.
 3. `Get-OracleAssemblyPath` - cache layout `<root>/<id>.<version>.<tfm>/publish`
    with an `.oracle-complete` marker, plus the `dotnet publish` restore.
@@ -112,6 +115,7 @@ Current utility:
 5. `extract_upstream_length_rules.ps1` extracts possible national lengths from upstream metadata into `tools/snapshots/upstream_length_rules.json`, per region and per calling code. Its token parser is a literal port of `BuildMetadataFromXml.parsePossibleLengthStringToSet` and THROWS on every deviation (only `\d+` or a bracketed, ascending range spanning at least three values; no empty, duplicate or non numeric token).
 6. `compare_generated_metadata_with_upstream.ps1` diffs the two and writes `tools/snapshots/generated_vs_upstream_diff.json`. It compares per TERRITORY, over the whole length SET and in both directions. Clean state: all four counters zero.
 6a. `run_mass_differential.ps1` builds and runs `differential/PhoneNumbersDifferential.dpr` and compares its answers against the C# oracle over the example number corpus and the API set listed in its header (sizes in the `AGENTS.md` manifest); findings go to the versioned `tests/data/mass_differential_findings.json`. Needs `pwsh` and the oracle package. `-FailOnFindings` turns a finding into a failure. Three corpus guards run BEFORE the result is accepted, because "zero findings" is meaningless if nothing was compared: the probe's self reported case count must match what it emitted, the corpus must have exactly `-ExpectedCaseCount` entries (bump it with the metadata baseline), and the compared field count must match what the per case outcomes imply. Each throws, and none of them is covered by `-FailOnFindings`.
+6a1. `check_oracle_claims.ps1` reproduces the statements about the oracle's (and .NET's) behaviour made in comments, docs and release notes: each pinned Java-versus-oracle divergence (matcher and parser), the formerly divergent inner match cases, and the further oracle answers quoted there (a missing method, the decimal digit set, a few parse results). Not covered yet: the hand written test expectations recorded as computed with the oracle. Each case names the place that quotes it, the Java/port value and the recorded oracle answer; the script runs the pinned package on the input and exits 1 when an answer differs - a fixed or changed divergence, to be revisited in the test, the docs and the table together. `pwsh` only, no restore (`-NoRestore`, run `generate_reference_cases.ps1` first when the cache is missing); `-PackageVersion` checks another cached release, which is how the history notes ("up to 9.0.42 ...") are reproduced. Run it on every refresh (`AGENTS.md`, "Vendor Update Workflow"); it is not part of the workflow, because the quick check has no oracle. A statement about the oracle that is not backed here or by a generated expectation does not belong in the repository.
 6b. `run_benchmark.ps1` builds and runs `benchmark/PhoneNumbersBenchmark.dpr`: parse, `IsValidNumber` and `Format(INTERNATIONAL)` over the same corpus. Documentation, not a gate; it is not part of the workflow.
 6c. `-WorkDir` of both scripts, like the one of `check_fpc_compile.ps1`, names the PARENT directory of the scratch space. Each script creates and removes only its own `libphonenumber-<tool>-<pid>` subdirectory below it and never deletes the directory it was given; `-KeepWorkDir` retains it and prints the path (which is what `-SkipBuild` then reuses).
 7. `run_update_workflow.ps1` runs the standard chain in one command:
@@ -225,4 +229,4 @@ for ($i = 0; $i -le 0xFFFF; $i++) {
 ($zeros | ForEach-Object { '$' + $_.ToString('X4') }) -join ', '
 ```
 
-Two properties make the compact table exact, and both are asserted by `UnicodeDecimalDigits_CoverTheBmpNdRuns` in `tests/LibPhoneNumber.MetadataCore.Tests.pas`: every entry starts a run of ten consecutive code points with the numeric values 0..9, and the 37 runs together are all 370 BMP characters the oracle reports as decimal digits.
+Two properties make the compact table exact, and both are asserted by `UnicodeDecimalDigits_CoverTheBmpNdRuns` in `tests/LibPhoneNumber.MetadataCore.Tests.pas`: every entry starts a run of ten consecutive code points with the numeric values 0..9, and the 37 runs together are all 370 BMP characters the oracle reports as decimal digits (`check_oracle_claims.ps1` checks that the oracle's `NormalizeDigitsOnly` takes exactly these runs for digits).

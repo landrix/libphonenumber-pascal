@@ -1,12 +1,15 @@
 <#
   Shared helpers for the C# NuGet reference oracle.
 
-  Four scripts need the oracle: generate_reference_cases.ps1,
-  generate_aytf_cases.ps1 and run_mass_differential.ps1 load it, and
-  refresh_vendor_versions.ps1 has to record which package version that was.
-  Before this file each of them carried its own copy of the pin, the cache
-  layout, the restore and the version gate - four places that had to agree and
-  no mechanism that made them.
+  The scripts that LOAD the oracle (generate_reference_cases.ps1,
+  generate_aytf_cases.ps1, run_mass_differential.ps1, check_oracle_claims.ps1)
+  use all of this file; the scripts that only need the pin
+  (refresh_vendor_versions.ps1 records it in vendor/versions.md,
+  check_upstream_release.ps1 compares upstream releases with it) read
+  Get-OraclePin. Before this file the oracle consumers of the time (the
+  first three loaders and refresh_vendor_versions.ps1) each carried their own
+  copy of the pin, the cache layout, the restore and the version gate -
+  places that had to agree and no mechanism that made them.
 
   This file is the single source of all four:
 
@@ -40,8 +43,8 @@ function Resolve-OraclePinValue {
   <#
     Returns $Value when the caller supplied one, otherwise the canonical pin
     value of $Name (PackageId, PackageVersion or TargetFramework). This is what
-    lets the four scripts declare their parameters as "" instead of repeating
-    the pin as a parameter default.
+    lets the scripts that load the oracle declare their parameters as ""
+    instead of repeating the pin as a parameter default.
   #>
   param(
     [string]$Value,

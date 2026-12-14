@@ -34,11 +34,10 @@ unit LibPhoneNumber.Regex;
 
   Replacement semantics
   ---------------------
-  The engines disagree about replacement templates: .NET understands $1, the
-  braced group form, $&, $_ and $$ and silently keeps an unrecognised $ as a
-  literal, TRegExpr brings a third dialect again, and java.util.regex throws on
-  a $ that is not followed by a group number. Rather than hoping that all three
-  agree on the metadata templates, the template is expanded HERE by
+  Every engine has a replacement template dialect of its own, and
+  java.util.regex throws on a $ that is not followed by a group number.
+  Rather than relying on an engine's dialect for the metadata templates, the
+  template is expanded HERE by
   ExpandJavaReplacement, a literal port of
   java.util.regex.Matcher.appendReplacement:
 

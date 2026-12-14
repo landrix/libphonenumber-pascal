@@ -111,12 +111,14 @@ Short number metadata (CR, KR, NZ, TW):
   `tests/data/aytf_reference_cases.json`, regenerated with
   `tools/generate_aytf_cases.ps1`, differs only in the recorded oracle
   version. Samples and their golden outputs are unchanged.
-- The oracle 9.0.44 changes C# code outside the matcher: the RFC3966 domain
-  name check as upstream, `IsViablePhoneNumber` requires the whole input
-  (`\z`, a trailing line feed no longer passes), and the country code retry
-  strips every leading plus sign, as Java (the port already did both). The C#
-  `PhoneNumberMatcher` is unchanged, so the documented matcher differences
-  stand.
+- The oracle 9.0.44 answers two inputs differently from 9.0.43, now as Java
+  (the port already did both): `IsViablePhoneNumber` rejects a number
+  followed by a line feed, and `++00 49 30 1234567` (DE) parses to
+  +49301234567, where 9.0.43 reported INVALID_COUNTRY_CODE.
+  (`tools/check_oracle_claims.ps1 -PackageVersion 9.0.43`, added after this
+  release, reproduces both; this note was reworded then to state only
+  reproduced behaviour.) The pinned matcher divergences give the same oracle
+  answers as with 9.0.43.
 - New `tools/check_readme_quickstart.ps1`: the ```` ```pascal ```` block of
   the `## Quick start` section of `README.md` must be `samples/QuickStart.dpr`
   verbatim (line ends normalised, a final line end ignored, everything else
@@ -127,11 +129,13 @@ Short number metadata (CR, KR, NZ, TW):
   and the quick check run it once, with the Delphi samples run, and so do
   both CI jobs (the Windows `quick-check` job, where the Delphi samples are
   then skipped, and the `freepascal` job).
-- The matcher documentation follows the oracle 9.0.43: the C#
-  `PhoneNumberMatcher` no longer has its older `extractInnerMatch` and no
-  longer tests `PUB_PAGES` in `extractMatch`, so three of the five documented
-  differences remain. A fourth, never documented before, is added: the C#
-  `TIME_STAMPS` allows exactly one space before the hour, Java one or more.
+- The matcher documentation follows the oracle 9.0.43, which answers the
+  formerly divergent inner match cases like Java (up to 9.0.42 it found no
+  match or another one for them). A divergence never documented before is added: with two spaces
+  before the hour the oracle finds a number in a time stamp that Java
+  rejects (Java accepts one or more spaces there). (Reworded after this
+  release to state only behaviour that `tools/check_oracle_claims.ps1`
+  reproduces; the original note described the C# source.)
   The header of `tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas`, the
   matcher unit header, `AGENTS.md`, `docs/ARCHITECTURE.md`, `tests/README.md` and
   `tools/run_mass_differential.ps1` say so. The five former divergence tests

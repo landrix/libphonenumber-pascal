@@ -391,10 +391,7 @@ function GetLengthOfNationalDestinationCode(ACountryCode: Integer;
   zeros as digits, so the flag is derived the way the parser sets it: the
   national significant number has at least two digits and starts with '0'.
   That is exactly what upstream parse() produces, and for a hand built Java
-  number with italianLeadingZero = true the digits carry the zero as well.
-  (The C# oracle spells the same flag HasNumberOfLeadingZeros; its parser sets
-  NumberOfLeadingZeros to the count of leading zeros, i.e. non zero exactly
-  when Java sets italianLeadingZero.) }
+  number with italianLeadingZero = true the digits carry the zero as well. }
 function GetLengthOfGeographicalAreaCode(ACountryCode: Integer;
   const ANationalNumber, ARawInput: string): Integer;
 

@@ -56,10 +56,10 @@ param(
   whole corpus. Each of them throws; none of them is covered by
   -FailOnFindings, which only counts divergences.
 
-  Not covered here: PhoneNumberMatcher / FindNumbers. The C# matcher is not a
-  literal translation of the Java one (four documented deviations, see the
-  header of tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas), so the
-  oracle is not an arbiter for it.
+  Not covered here: PhoneNumberMatcher / FindNumbers. The oracle answers some
+  matcher inputs differently from Java (the pinned divergences in the header
+  of tests/LibPhoneNumber.PhoneNumberMatcher.Tests.pas, reproduced by
+  tools/check_oracle_claims.ps1), so the oracle is not an arbiter for it.
 
   Runtime is minutes, which is why run_update_workflow.ps1 only runs this with
   -RunMassDifferential.
